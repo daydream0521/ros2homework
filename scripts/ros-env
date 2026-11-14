@@ -5,6 +5,7 @@ ws="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source /opt/ros/humble/setup.bash
 prefix="$ws/upstream/opt/ros/humble"
 if [[ -d "$prefix" ]]; then
+  export PYTHONPATH="$prefix/lib/python3.10/site-packages${PYTHONPATH:+:$PYTHONPATH}"
   export AMENT_PREFIX_PATH="$prefix${AMENT_PREFIX_PATH:+:$AMENT_PREFIX_PATH}"
 fi
 if [[ -f "$ws/install/local_setup.bash" ]]; then

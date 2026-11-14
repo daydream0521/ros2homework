@@ -1,0 +1,899 @@
+[INFO] [launch]: All log files can be found below /home/ros2/.ros/log/2026-11-14-16-43-54-113353-ros2-virtual-machine-17143
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [17169]
+[INFO] [robot_state_publisher-2]: process started with pid [17171]
+[INFO] [spawn_entity.py-3]: process started with pid [17173]
+[INFO] [component_container_isolated-4]: process started with pid [17175]
+[INFO] [mission_manager-5]: process started with pid [17177]
+[INFO] [rviz2-6]: process started with pid [17179]
+[component_container_isolated-4] [INFO] [1794645838.702069913] [nav2_container]: Load Library: /opt/ros/humble/lib/libmap_server_core.so
+[mission_manager-5] [INFO] [1794645838.741326472] [mission_manager]: Loaded 4 locations
+[robot_state_publisher-2] [INFO] [1794645838.791421272] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1794645838.791592405] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1794645838.791605210] [robot_state_publisher]: got segment base_scan
+[robot_state_publisher-2] [INFO] [1794645838.791860372] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1794645838.791979086] [robot_state_publisher]: got segment camera_rgb_frame
+[robot_state_publisher-2] [INFO] [1794645838.792004785] [robot_state_publisher]: got segment camera_rgb_optical_frame
+[robot_state_publisher-2] [INFO] [1794645838.792013832] [robot_state_publisher]: got segment caster_back_left_link
+[robot_state_publisher-2] [INFO] [1794645838.792021026] [robot_state_publisher]: got segment caster_back_right_link
+[robot_state_publisher-2] [INFO] [1794645838.792027718] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-2] [INFO] [1794645838.792034682] [robot_state_publisher]: got segment wheel_left_link
+[robot_state_publisher-2] [INFO] [1794645838.792041504] [robot_state_publisher]: got segment wheel_right_link
+[component_container_isolated-4] [INFO] [1794645838.841265941] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::CostmapFilterInfoServer>
+[component_container_isolated-4] [INFO] [1794645838.841573231] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapSaver>
+[component_container_isolated-4] [INFO] [1794645838.841594582] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-4] [INFO] [1794645838.841614299] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-4] [INFO] [1794645838.939982863] [map_server]: 
+[component_container_isolated-4] 	map_server lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1794645838.940127696] [map_server]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1794645838.942450328] [nav2_container]: Load Library: /opt/ros/humble/lib/libcontroller_server_core.so
+[component_container_isolated-4] [INFO] [1794645838.976252565] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-4] [INFO] [1794645838.976363004] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-4] [INFO] [1794645839.040107386] [controller_server]: 
+[component_container_isolated-4] 	controller_server lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1794645839.065643430] [controller_server]: Creating controller server
+[component_container_isolated-4] [INFO] [1794645839.110257715] [local_costmap.local_costmap]: 
+[component_container_isolated-4] 	local_costmap lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1794645839.116942554] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1794645839.127101360] [nav2_container]: Load Library: /opt/ros/humble/lib/libamcl_core.so
+[component_container_isolated-4] [INFO] [1794645839.135464507] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[component_container_isolated-4] [INFO] [1794645839.135506236] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[component_container_isolated-4] [INFO] [1794645839.177141128] [amcl]: 
+[component_container_isolated-4] 	amcl lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1794645839.181414386] [amcl]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/amcl' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1794645839.190124825] [nav2_container]: Load Library: /opt/ros/humble/lib/libsmoother_server_core.so
+[component_container_isolated-4] [INFO] [1794645839.194062691] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-4] [INFO] [1794645839.194358209] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-4] [INFO] [1794645839.235331325] [smoother_server]: 
+[component_container_isolated-4] 	smoother_server lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1794645839.246143080] [smoother_server]: Creating smoother server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1794645839.256968958] [nav2_container]: Load Library: /opt/ros/humble/lib/libnav2_lifecycle_manager_core.so
+[component_container_isolated-4] [INFO] [1794645839.262663485] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-4] [INFO] [1794645839.264320958] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-4] [INFO] [1794645839.354450477] [lifecycle_manager_localization]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1794645839.377953843] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container_isolated-4] [INFO] [1794645839.379209352] [nav2_container]: Load Library: /opt/ros/humble/lib/libplanner_server_core.so
+[component_container_isolated-4] [INFO] [1794645839.384445077] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-4] [INFO] [1794645839.384690922] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-4] [INFO] [1794645839.432157864] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-4] [INFO] [1794645839.432231273] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[component_container_isolated-4] [INFO] [1794645839.432973827] [map_server]: Configuring
+[component_container_isolated-4] [INFO] [1794645839.433076391] [map_io]: Loading yaml file: /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/maps/hospital.yaml
+[component_container_isolated-4] [INFO] [1794645839.444384149] [map_io]: resolution: 0.05
+[component_container_isolated-4] [INFO] [1794645839.445151831] [map_io]: origin[0]: -5.94
+[component_container_isolated-4] [INFO] [1794645839.445164705] [map_io]: origin[1]: -3.95
+[component_container_isolated-4] [INFO] [1794645839.445171929] [map_io]: origin[2]: 0
+[component_container_isolated-4] [INFO] [1794645839.445178922] [map_io]: free_thresh: 0.25
+[component_container_isolated-4] [INFO] [1794645839.445185264] [map_io]: occupied_thresh: 0.65
+[component_container_isolated-4] [INFO] [1794645839.445194952] [map_io]: mode: trinary
+[component_container_isolated-4] [INFO] [1794645839.445203438] [map_io]: negate: 0
+[component_container_isolated-4] [INFO] [1794645839.456131971] [map_io]: Loading image_file: /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/maps/hospital.pgm
+[component_container_isolated-4] [INFO] [1794645839.493046618] [map_io]: Read map /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/maps/hospital.pgm: 237 X 158 map @ 0.05 m/cell
+[component_container_isolated-4] [INFO] [1794645839.539908247] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[component_container_isolated-4] [INFO] [1794645839.540398669] [amcl]: Configuring
+[component_container_isolated-4] [INFO] [1794645839.540529797] [amcl]: initTransforms
+[component_container_isolated-4] [INFO] [1794645839.553982402] [planner_server]: 
+[component_container_isolated-4] 	planner_server lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1794645839.564057800] [planner_server]: Creating
+[component_container_isolated-4] [INFO] [1794645839.616260766] [amcl]: initPubSub
+[component_container_isolated-4] [INFO] [1794645839.658980052] [amcl]: Subscribed to map topic.
+[component_container_isolated-4] [INFO] [1794645839.693110462] [global_costmap.global_costmap]: 
+[component_container_isolated-4] 	global_costmap lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1794645839.701120226] [global_costmap.global_costmap]: Creating Costmap
+[component_container_isolated-4] [INFO] [1794645839.709762455] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[component_container_isolated-4] [INFO] [1794645839.710065558] [map_server]: Activating
+[component_container_isolated-4] [INFO] [1794645839.710255708] [map_server]: Creating bond (map_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794645839.713847116] [amcl]: Received a 237 X 158 map @ 0.050 m/pix
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1794645839.733195428] [nav2_container]: Load Library: /opt/ros/humble/lib/libbehavior_server_core.so
+[component_container_isolated-4] [INFO] [1794645839.752187225] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-4] [INFO] [1794645839.752262257] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-4] [INFO] [1794645839.827455721] [behavior_server]: 
+[component_container_isolated-4] 	behavior_server lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1794645839.837670012] [lifecycle_manager_localization]: Server map_server connected with bond.
+[component_container_isolated-4] [INFO] [1794645839.837720578] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[component_container_isolated-4] [INFO] [1794645839.841879259] [amcl]: Activating
+[component_container_isolated-4] [INFO] [1794645839.841927600] [amcl]: initialPoseReceived
+[component_container_isolated-4] [INFO] [1794645839.842992686] [amcl]: Setting pose (0.000000): -4.500 0.000 0.000
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1794645839.843706896] [amcl]: Creating bond (amcl) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794645839.849270965] [nav2_container]: Load Library: /opt/ros/humble/lib/libbt_navigator_core.so
+[component_container_isolated-4] [INFO] [1794645839.855253696] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-4] [INFO] [1794645839.856169458] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-4] [INFO] [1794645839.950556315] [bt_navigator]: 
+[component_container_isolated-4] 	bt_navigator lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1794645839.950728981] [bt_navigator]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1794645839.959934696] [nav2_container]: Load Library: /opt/ros/humble/lib/libwaypoint_follower_core.so
+[component_container_isolated-4] [INFO] [1794645839.962125649] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-4] [INFO] [1794645839.962416719] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-4] [INFO] [1794645839.970737024] [lifecycle_manager_localization]: Server amcl connected with bond.
+[component_container_isolated-4] [INFO] [1794645839.972704003] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-4] [INFO] [1794645839.972730774] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[component_container_isolated-4] [INFO] [1794645840.073024633] [waypoint_follower]: 
+[component_container_isolated-4] 	waypoint_follower lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1794645840.078468155] [waypoint_follower]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1794645840.095074472] [nav2_container]: Load Library: /opt/ros/humble/lib/libvelocity_smoother_core.so
+[component_container_isolated-4] [INFO] [1794645840.096356638] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-4] [INFO] [1794645840.097618293] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-4] [INFO] [1794645840.199678885] [velocity_smoother]: 
+[component_container_isolated-4] 	velocity_smoother lifecycle node launched. 
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1794645840.209372120] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-4] [INFO] [1794645840.209481156] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-4] [INFO] [1794645840.290219765] [lifecycle_manager_navigation]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1794645840.302583150] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container_isolated-4] [INFO] [1794645840.388581112] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-4] [INFO] [1794645840.388921265] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[component_container_isolated-4] [INFO] [1794645840.389514289] [controller_server]: Configuring controller interface
+[component_container_isolated-4] [INFO] [1794645840.395702658] [controller_server]: getting goal checker plugins..
+[component_container_isolated-4] [INFO] [1794645840.396123954] [controller_server]: Controller frequency set to 20.0000Hz
+[component_container_isolated-4] [INFO] [1794645840.396193396] [local_costmap.local_costmap]: Configuring
+[component_container_isolated-4] [INFO] [1794645840.422034102] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[component_container_isolated-4] [INFO] [1794645840.448064657] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[component_container_isolated-4] [INFO] [1794645840.514020446] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[component_container_isolated-4] [INFO] [1794645840.514125184] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-4] [INFO] [1794645840.523279833] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-4] [INFO] [1794645840.576449458] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[component_container_isolated-4] [INFO] [1794645840.589236063] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[component_container_isolated-4] [INFO] [1794645840.595192294] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[component_container_isolated-4] [INFO] [1794645840.606271591] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[component_container_isolated-4] [INFO] [1794645840.626213304] [controller_server]: Setting transform_tolerance to 0.200000
+[component_container_isolated-4] [INFO] [1794645840.717552295] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[component_container_isolated-4] [INFO] [1794645840.725252192] [controller_server]: Critic plugin initialized
+[component_container_isolated-4] [INFO] [1794645840.726658672] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[component_container_isolated-4] [INFO] [1794645840.731553867] [controller_server]: Critic plugin initialized
+[component_container_isolated-4] [INFO] [1794645840.732735290] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[component_container_isolated-4] [INFO] [1794645840.733887719] [controller_server]: Critic plugin initialized
+[component_container_isolated-4] [INFO] [1794645840.735997729] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[component_container_isolated-4] [INFO] [1794645840.737459332] [controller_server]: Critic plugin initialized
+[component_container_isolated-4] [INFO] [1794645840.740155409] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[component_container_isolated-4] [INFO] [1794645840.742615420] [controller_server]: Critic plugin initialized
+[component_container_isolated-4] [INFO] [1794645840.744469255] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[component_container_isolated-4] [INFO] [1794645840.748714051] [controller_server]: Critic plugin initialized
+[component_container_isolated-4] [INFO] [1794645840.749767763] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[component_container_isolated-4] [INFO] [1794645840.754586694] [controller_server]: Critic plugin initialized
+[component_container_isolated-4] [INFO] [1794645840.754818683] [controller_server]: Controller Server has FollowPath  controllers available.
+[component_container_isolated-4] [INFO] [1794645840.809253250] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[component_container_isolated-4] [INFO] [1794645840.809732406] [smoother_server]: Configuring smoother server
+[component_container_isolated-4] [INFO] [1794645840.874100091] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[component_container_isolated-4] [INFO] [1794645840.883279116] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[component_container_isolated-4] [INFO] [1794645841.040050617] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[component_container_isolated-4] [INFO] [1794645841.041592134] [planner_server]: Configuring
+[component_container_isolated-4] [INFO] [1794645841.041661936] [global_costmap.global_costmap]: Configuring
+[component_container_isolated-4] [INFO] [1794645841.079174259] [global_costmap.global_costmap]: Using plugin "static_layer"
+[component_container_isolated-4] [INFO] [1794645841.099480391] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[component_container_isolated-4] [INFO] [1794645841.104530810] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[component_container_isolated-4] [INFO] [1794645841.104563902] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[component_container_isolated-4] [INFO] [1794645841.120106178] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[rviz2-6] [INFO] [1794645841.146212206] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-6] [INFO] [1794645841.155627512] [rviz2]: OpenGl version: 4.3 (GLSL 4.3)
+[component_container_isolated-4] [INFO] [1794645841.210462011] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[component_container_isolated-4] [INFO] [1794645841.210567811] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-4] [INFO] [1794645841.257927683] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[rviz2-6] [INFO] [1794645841.400502484] [rviz2]: Stereo is NOT SUPPORTED
+[component_container_isolated-4] [INFO] [1794645841.691836473] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[component_container_isolated-4] [INFO] [1794645841.696364253] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[component_container_isolated-4] [INFO] [1794645841.692875527] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 237 X 158 at 0.050000 m/pix
+[component_container_isolated-4] [INFO] [1794645841.712499099] [planner_server]: Planner Server has GridBased  planners available.
+[component_container_isolated-4] [INFO] [1794645841.765208474] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[component_container_isolated-4] [INFO] [1794645841.766211030] [behavior_server]: Configuring
+[component_container_isolated-4] [INFO] [1794645841.786224388] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[component_container_isolated-4] [INFO] [1794645841.789382208] [behavior_server]: Configuring spin
+[component_container_isolated-4] [INFO] [1794645841.818628424] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[component_container_isolated-4] [INFO] [1794645841.820353906] [behavior_server]: Configuring backup
+[spawn_entity.py-3] [INFO] [1794645841.819251090] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1794645841.820398009] [spawn_entity]: Loading entity XML from file /home/ros2/hospital_robot_ws/upstream/opt/ros/humble/share/turtlebot3_gazebo/models/turtlebot3_waffle_pi/model.sdf
+[spawn_entity.py-3] [INFO] [1794645841.839323160] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1794645841.840286862] [spawn_entity]: Waiting for service /spawn_entity
+[component_container_isolated-4] [INFO] [1794645841.845862154] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[component_container_isolated-4] [INFO] [1794645841.848805209] [behavior_server]: Configuring drive_on_heading
+[component_container_isolated-4] [INFO] [1794645841.873985756] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[component_container_isolated-4] [INFO] [1794645841.877146121] [behavior_server]: Configuring assisted_teleop
+[component_container_isolated-4] [INFO] [1794645841.913281471] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[component_container_isolated-4] [INFO] [1794645841.917763495] [behavior_server]: Configuring wait
+[component_container_isolated-4] [INFO] [1794645841.942815150] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[component_container_isolated-4] [INFO] [1794645841.944267387] [bt_navigator]: Configuring
+[component_container_isolated-4] [INFO] [1794645842.714579163] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[component_container_isolated-4] [INFO] [1794645842.714943533] [waypoint_follower]: Configuring
+[component_container_isolated-4] [INFO] [1794645842.781724224] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[component_container_isolated-4] [INFO] [1794645842.789821614] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[component_container_isolated-4] [INFO] [1794645842.790978770] [velocity_smoother]: Configuring velocity smoother
+[component_container_isolated-4] [INFO] [1794645842.815073186] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[component_container_isolated-4] [INFO] [1794645842.815288944] [controller_server]: Activating
+[component_container_isolated-4] [INFO] [1794645842.815330844] [local_costmap.local_costmap]: Activating
+[component_container_isolated-4] [INFO] [1794645842.815350621] [local_costmap.local_costmap]: Checking transform
+[component_container_isolated-4] [INFO] [1794645842.815371581] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-4] [INFO] [1794645843.316415253] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-3] [INFO] [1794645843.414486887] [spawn_entity]: Calling service /spawn_entity
+[component_container_isolated-4] [INFO] [1794645843.815947591] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [INFO] [1794645843.927397404] [turtlebot3_imu]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+[component_container_isolated-4] [INFO] [1794645844.316234389] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[rviz2-6] [INFO] [1794645844.318250642] [rviz2]: Trying to create a map of size 237 x 158 using 1 swatches
+[spawn_entity.py-3] [INFO] [1794645844.324074803] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [waffle_pi]
+[rviz2-6] [ERROR] [1794645844.338676672] [rviz2]: Vertex Program:rviz/glsl120/indexed_8bit_image.vert Fragment Program:rviz/glsl120/indexed_8bit_image.frag GLSL link result : 
+[rviz2-6] active samplers with a different type refer to the same texture image unit
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 17173]
+[gzserver-1] [INFO] [1794645844.691524632] [camera_driver]: Publishing camera info to [/camera/camera_info]
+[gzserver-1] [INFO] [1794645844.799183248] [turtlebot3_diff_drive]: Wheel pair 1 separation set to [0.287000m]
+[gzserver-1] [INFO] [1794645844.799267207] [turtlebot3_diff_drive]: Wheel pair 1 diameter set to [0.066000m]
+[gzserver-1] [INFO] [1794645844.815830744] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+[component_container_isolated-4] [INFO] [1794645844.818525870] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [INFO] [1794645844.831977563] [turtlebot3_diff_drive]: Advertise odometry on [/odom]
+[gzserver-1] [INFO] [1794645844.854448699] [turtlebot3_diff_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[gzserver-1] [INFO] [1794645844.922670549] [turtlebot3_joint_state]: Going to publish joint [wheel_left_joint]
+[gzserver-1] [INFO] [1794645844.922729130] [turtlebot3_joint_state]: Going to publish joint [wheel_right_joint]
+[component_container_isolated-4] [INFO] [1794645845.201180080] [amcl]: createLaserObject
+[component_container_isolated-4] [INFO] [1794645845.316159621] [local_costmap.local_costmap]: start
+[component_container_isolated-4] [INFO] [1794645845.533184908] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794645845.659225777] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[component_container_isolated-4] [INFO] [1794645845.659340193] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[component_container_isolated-4] [INFO] [1794645845.667305273] [smoother_server]: Activating
+[component_container_isolated-4] [INFO] [1794645845.667376047] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794645845.786041703] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[component_container_isolated-4] [INFO] [1794645845.786122085] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[component_container_isolated-4] [INFO] [1794645845.788691513] [planner_server]: Activating
+[component_container_isolated-4] [INFO] [1794645845.788756656] [global_costmap.global_costmap]: Activating
+[component_container_isolated-4] [INFO] [1794645845.788772927] [global_costmap.global_costmap]: Checking transform
+[component_container_isolated-4] [INFO] [1794645845.788813995] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.852000 but the earliest data is at time 1.372000, when looking up transform from frame [base_link] to frame [map]
+[component_container_isolated-4] [INFO] [1794645846.289194080] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.328000 but the earliest data is at time 1.372000, when looking up transform from frame [base_link] to frame [map]
+[component_container_isolated-4] [INFO] [1794645846.789631366] [global_costmap.global_costmap]: start
+[component_container_isolated-4] [INFO] [1794645847.844129862] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[component_container_isolated-4] [INFO] [1794645847.850186755] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794645847.969743547] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[component_container_isolated-4] [INFO] [1794645847.969807869] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[component_container_isolated-4] [INFO] [1794645847.970245211] [behavior_server]: Activating
+[component_container_isolated-4] [INFO] [1794645847.970277983] [behavior_server]: Activating spin
+[component_container_isolated-4] [INFO] [1794645847.970304834] [behavior_server]: Activating backup
+[component_container_isolated-4] [INFO] [1794645847.970320143] [behavior_server]: Activating drive_on_heading
+[component_container_isolated-4] [INFO] [1794645847.970334941] [behavior_server]: Activating assisted_teleop
+[component_container_isolated-4] [INFO] [1794645847.970347645] [behavior_server]: Activating wait
+[component_container_isolated-4] [INFO] [1794645847.970365649] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794645848.091358064] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[component_container_isolated-4] [INFO] [1794645848.091534087] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[component_container_isolated-4] [INFO] [1794645848.092310485] [bt_navigator]: Activating
+[component_container_isolated-4] [INFO] [1794645848.497935563] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794645848.627310983] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[component_container_isolated-4] [INFO] [1794645848.627389020] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[component_container_isolated-4] [INFO] [1794645848.628040482] [waypoint_follower]: Activating
+[component_container_isolated-4] [INFO] [1794645848.628193952] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794645848.745846397] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[component_container_isolated-4] [INFO] [1794645848.745969369] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[component_container_isolated-4] [INFO] [1794645848.747238734] [velocity_smoother]: Activating
+[component_container_isolated-4] [INFO] [1794645848.747325448] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794645848.864093652] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[component_container_isolated-4] [INFO] [1794645848.864198229] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-4] [INFO] [1794645848.864212797] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[rviz2-6] [INFO] [1794645855.594926531] [rviz]: Message Filter dropping message: frame 'base_scan' at time 0.372 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-6] [INFO] [1794646310.345978689] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [rviz2-6]: process has finished cleanly [pid 17179]
+[component_container_isolated-4] [INFO] [1794646369.466589389] [bt_navigator]: Begin navigating from current location (-4.48, -0.00) to (-3.60, 2.45)
+[component_container_isolated-4] [INFO] [1794646369.488467196] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1794646369.488697308] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[component_container_isolated-4] [INFO] [1794646370.539904291] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1794646370.801152138] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1794646371.589339700] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1794646372.553709498] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[component_container_isolated-4] [INFO] [1794646372.590167754] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1794646373.590340014] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1794646373.806986137] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646373.929303755] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.170982290] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.210988605] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.244252340] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.261571499] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.281271687] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.374634941] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.456260029] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.496469100] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.506266447] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.524955689] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.556292200] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.586328680] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.591781163] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1794646374.617995732] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.639603876] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [INFO] [1794646374.653505309] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1794646374.663446866] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.714625505] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.826812318] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.854408496] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646374.920989006] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646375.169357916] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646375.206828709] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646375.217877783] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646375.228475539] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1794646375.231357961] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646375.282184163] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1794646375.287636312] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646375.318808284] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1794646375.343557341] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646375.353031591] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646375.369721586] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1794646375.391463492] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1794646375.466397929] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646375.472771848] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646375.533671482] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646375.592259825] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646375.654986189] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646375.662965261] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1794646375.690062693] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1794646376.689620979] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1794646377.739489368] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1794646378.739119381] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1794646379.789177379] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1794646380.789419249] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1794646381.803481205] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1794646381.839956623] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1794646382.889869291] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1794646383.402861156] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1794646383.889434361] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [ERROR] [1794646383.896478535] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646383.896601355] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646383.946581232] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646383.946696578] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646383.993172608] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646383.993231388] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.047128438] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.047238986] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.094353607] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.095223120] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.145576407] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.145777926] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.199620768] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.199730184] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.243429851] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.243537393] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.294985774] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.295093566] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.345029104] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.345091121] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.396559764] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.396619606] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.444485504] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.444551477] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.495617960] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.495728728] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.545724218] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.545788970] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.597249593] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.597355102] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.643334371] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.643399774] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.694156083] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.694264447] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.743486477] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.743603787] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.793683531] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.793838693] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.843343628] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.843404993] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.893238831] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.894169799] [tf_help]: Data time: 507s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [INFO] [1794646384.941873642] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [ERROR] [1794646384.951936124] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.952025011] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646384.996961677] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646384.997069209] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.042814935] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.042883063] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.095487090] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.095548666] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.144190542] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.144301741] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.205737178] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.205845672] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.243560091] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.243771688] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.293850887] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.293915950] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.344457579] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.344570632] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.393228051] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.393332226] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.450011712] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.450072316] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.496428935] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.496491092] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.544048436] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.544154856] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.599262419] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.599558355] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.644010237] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.644123089] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.694148377] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.694262902] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.745249888] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.745363231] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.796209070] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.796317594] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646385.843220217] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.843326477] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [WARN] [1794646385.903114831] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646385.903166278] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[component_container_isolated-4] [ERROR] [1794646385.903430485] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [INFO] [1794646385.904015804] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [ERROR] [1794646385.904489414] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [WARN] [1794646385.906229420] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[component_container_isolated-4] [ERROR] [1794646385.942379501] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.942680045] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [WARN] [1794646385.961825932] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [ERROR] [1794646385.996992497] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646385.997243368] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.042922226] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.043176694] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [WARN] [1794646386.092585536] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [ERROR] [1794646386.099029969] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.099079001] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.150437114] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.150549415] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.195232332] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.195305529] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.242770540] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.242833959] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.293144256] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.295450958] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.343668313] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.343732193] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.396261796] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.396439550] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.444845618] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.444966966] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.492933040] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.493041785] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.542756741] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.542864393] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.601571760] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.601877795] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.642463898] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.642568925] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.693602539] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.693670236] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.746460198] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.746525190] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.795881234] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.795947027] [tf_help]: Data time: 508s 200000000ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [WARN] [1794646386.799341933] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.2500 Hz
+[component_container_isolated-4] [INFO] [1794646386.841983675] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [ERROR] [1794646386.851863931] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.851917632] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.895747097] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.895855000] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.945372557] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.945439532] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646386.993205888] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646386.993266973] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.055332277] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.055966928] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.100169845] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.100290552] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.143079814] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.143197965] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.195412831] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.195478424] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.244870516] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.244939155] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.297065491] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.297144219] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.345775514] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.347618275] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.393849330] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.393918510] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.444045443] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.444854653] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.504090220] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.504197071] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.546347803] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.546460305] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.599751251] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.599813648] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.644653020] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.644715387] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.696373145] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.696455920] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.746765837] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.746826981] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.793974999] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.794041213] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.843819561] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.845644759] [tf_help]: Data time: 510s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [INFO] [1794646387.889450819] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [ERROR] [1794646387.895829900] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.895876838] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.947828398] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.947892759] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646387.994394313] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646387.994456510] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.043490882] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.043570401] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.096225201] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.096289852] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.147468092] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.150104344] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.195577227] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.195877200] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.245080660] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.245148747] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.298362838] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.298430435] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.344807257] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.344866889] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.400566730] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.400631722] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.442211964] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.443645085] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.493567346] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.493674858] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.548379860] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.548494615] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.594218290] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.594334267] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.652104385] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.652166812] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.692907298] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.692978782] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.744078243] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.744165607] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.795147116] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.795255640] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.845914191] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.846044596] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [WARN] [1794646388.855129639] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646388.855315157] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646388.855335455] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646388.872341927] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [ERROR] [1794646388.895593294] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.895706827] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.944666691] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.944734959] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646388.998196365] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646388.998304849] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.043466790] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.043580573] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.098893759] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.098956607] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.143233465] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.144255063] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.196668574] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.196772609] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.243201940] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.243265890] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.295495585] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.295556710] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.346972905] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.347194101] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.397360682] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.397524699] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.443438543] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.443502062] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.494073973] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.494156999] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.545630593] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.545750448] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.594012802] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.594076522] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.643268521] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.643328434] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.693988050] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.694052541] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [ERROR] [1794646389.744785494] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.745306102] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [WARN] [1794646389.811011946] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646389.811153732] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646389.811177166] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [WARN] [1794646389.815371233] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [ERROR] [1794646389.816651409] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-4] [ERROR] [1794646389.817027525] [tf_help]: Data time: 511s 0ns, Transform time: 506s 108000000ns
+[component_container_isolated-4] [INFO] [1794646389.839245614] [controller_server]: Goal was canceled. Stopping the robot.
+[component_container_isolated-4] [INFO] [1794646389.839313100] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[component_container_isolated-4] [INFO] [1794646389.840186290] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1794646389.841704832] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646389.843284278] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646390.803251234] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646390.803341343] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646390.803362503] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646390.814189308] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646391.799873113] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646391.800005401] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646391.800027733] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646391.814761956] [behavior_server]: Running spin
+[component_container_isolated-4] [INFO] [1794646391.814969766] [behavior_server]: Turning 1.57 for spin behavior.
+[component_container_isolated-4] [WARN] [1794646391.918074077] [behavior_server]: Collision Ahead - Exiting Spin
+[component_container_isolated-4] [WARN] [1794646391.918134751] [behavior_server]: spin failed
+[component_container_isolated-4] [WARN] [1794646391.918153065] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646391.945143243] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1794646397.146155563] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [WARN] [1794646397.177595578] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646397.177884981] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646397.179050260] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646397.194229704] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646397.798233102] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646397.798316018] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646397.798340694] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646397.814974450] [behavior_server]: Running backup
+[component_container_isolated-4] [INFO] [1794646397.815157764] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[component_container_isolated-4] [ERROR] [1794646397.892935709] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 505.310000 but the earliest data is at time 511.512000, when looking up transform from frame [base_link] to frame [odom]
+[component_container_isolated-4] 
+[component_container_isolated-4] [ERROR] [1794646397.894902863] [behavior_server]: Current footprint not available.
+[component_container_isolated-4] [WARN] [1794646397.895070908] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1794646397.895098731] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1794646397.895116354] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646397.904099878] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1794646397.905232146] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646398.797915864] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646398.798049716] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646398.798069934] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646398.818608712] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646398.825513333] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646399.797211197] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646399.797476906] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646399.797501372] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646399.814320353] [behavior_server]: Running spin
+[component_container_isolated-4] [INFO] [1794646399.814494500] [behavior_server]: Turning 1.57 for spin behavior.
+[component_container_isolated-4] [ERROR] [1794646399.981139145] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 505.310000 but the earliest data is at time 513.512000, when looking up transform from frame [base_link] to frame [odom]
+[component_container_isolated-4] 
+[component_container_isolated-4] [ERROR] [1794646399.981285720] [behavior_server]: Current footprint not available.
+[component_container_isolated-4] [WARN] [1794646399.981546109] [behavior_server]: Collision Ahead - Exiting Spin
+[component_container_isolated-4] [WARN] [1794646399.981574603] [behavior_server]: spin failed
+[component_container_isolated-4] [WARN] [1794646399.981723112] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646399.995591067] [behavior_server]: Running wait
+[component_container_isolated-4] [WARN] [1794646400.054895627] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1794646405.297235862] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [WARN] [1794646405.325183394] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646405.325312055] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646405.325331712] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646405.344278986] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646405.797608876] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646405.797693485] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646405.797710016] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646405.815246309] [behavior_server]: Running backup
+[component_container_isolated-4] [ERROR] [1794646405.826067398] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 505.310000 but the earliest data is at time 519.116000, when looking up transform from frame [base_link] to frame [odom]
+[component_container_isolated-4] 
+[component_container_isolated-4] [ERROR] [1794646405.826238880] [behavior_server]: Current footprint not available.
+[component_container_isolated-4] [WARN] [1794646405.826371429] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1794646405.826398109] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1794646405.826414670] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646405.844017839] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1794646405.845178640] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646406.799121887] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646406.799259986] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646406.799280174] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646406.814014082] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646407.807965466] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646407.808046718] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646407.808063670] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646407.826782136] [behavior_server]: Running spin
+[component_container_isolated-4] [INFO] [1794646407.826946966] [behavior_server]: Turning 1.57 for spin behavior.
+[component_container_isolated-4] [ERROR] [1794646408.003398045] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 505.310000 but the earliest data is at time 521.316000, when looking up transform from frame [base_link] to frame [odom]
+[component_container_isolated-4] 
+[component_container_isolated-4] [ERROR] [1794646408.003573103] [behavior_server]: Current footprint not available.
+[component_container_isolated-4] [WARN] [1794646408.003703719] [behavior_server]: Collision Ahead - Exiting Spin
+[component_container_isolated-4] [WARN] [1794646408.003729237] [behavior_server]: spin failed
+[component_container_isolated-4] [WARN] [1794646408.003745016] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646408.016300021] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1794646413.216995214] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [WARN] [1794646413.246226450] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646413.246383134] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646413.246409985] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646413.254081398] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646413.806650991] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646413.806734868] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (-3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646413.806751870] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [WARN] [1794646413.834152336] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [ERROR] [1794646413.835484959] [bt_navigator]: Goal failed
+[mission_manager-5] [INFO] [1794646470.991094463] [mission_manager]: SENT nurse_station
+[mission_manager-5] [INFO] [1794646471.008015865] [mission_manager]: ACTIVE nurse_station
+[component_container_isolated-4] [INFO] [1794646471.011073468] [bt_navigator]: Begin navigating from current location (-4.07, 3.35) to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646471.018066193] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646471.018142075] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646471.018311905] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [WARN] [1794646471.046863064] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.071863492] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1794646471.076603008] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646471.102623244] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.177193022] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.278018352] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.379911270] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.407036394] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.424060112] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.460807868] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.490959862] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.570884149] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.597879523] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.686129042] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.727644087] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.752633324] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.808496207] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646471.808797809] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646471.808821003] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646471.830477719] [behavior_server]: Running backup
+[component_container_isolated-4] [WARN] [1794646471.839106026] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.849953403] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.868888987] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [ERROR] [1794646471.878072059] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 505.310000 but the earliest data is at time 582.134000, when looking up transform from frame [base_link] to frame [odom]
+[component_container_isolated-4] 
+[component_container_isolated-4] [ERROR] [1794646471.878175975] [behavior_server]: Current footprint not available.
+[component_container_isolated-4] [WARN] [1794646471.881392527] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.881585826] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1794646471.881623637] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1794646471.881640228] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [WARN] [1794646471.886611321] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1794646471.887921554] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1794646471.889829050] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646471.908429931] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646471.929152329] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1794646472.795195003] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646472.795336249] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646472.795356868] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646472.807161295] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646473.798686487] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646473.798765926] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646473.798784070] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646473.819042995] [behavior_server]: Running spin
+[component_container_isolated-4] [INFO] [1794646473.819153673] [behavior_server]: Turning 1.57 for spin behavior.
+[component_container_isolated-4] [ERROR] [1794646473.930325196] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 505.310000 but the earliest data is at time 584.136000, when looking up transform from frame [base_link] to frame [odom]
+[component_container_isolated-4] 
+[component_container_isolated-4] [ERROR] [1794646473.930621363] [behavior_server]: Current footprint not available.
+[component_container_isolated-4] [WARN] [1794646473.930752259] [behavior_server]: Collision Ahead - Exiting Spin
+[component_container_isolated-4] [WARN] [1794646473.930776565] [behavior_server]: spin failed
+[component_container_isolated-4] [WARN] [1794646473.930791173] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646473.948996395] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1794646479.249653244] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [WARN] [1794646479.277721745] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646479.277854154] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646479.277873049] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646479.299821264] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646479.801287991] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646479.801466707] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646479.801487476] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646479.817780615] [behavior_server]: Running backup
+[component_container_isolated-4] [ERROR] [1794646479.924984099] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 505.310000 but the earliest data is at time 589.736000, when looking up transform from frame [base_link] to frame [odom]
+[component_container_isolated-4] 
+[component_container_isolated-4] [ERROR] [1794646479.925126918] [behavior_server]: Current footprint not available.
+[component_container_isolated-4] [WARN] [1794646479.926110642] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1794646479.926151629] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1794646479.926174141] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646479.939493673] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1794646479.940025027] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646480.807730167] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646480.810057439] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646480.810103405] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646480.828087484] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646481.799977684] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646481.800107719] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646481.800127707] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646481.821009364] [behavior_server]: Running spin
+[component_container_isolated-4] [INFO] [1794646481.821173313] [behavior_server]: Turning 1.57 for spin behavior.
+[component_container_isolated-4] [ERROR] [1794646481.943787011] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 505.310000 but the earliest data is at time 591.752000, when looking up transform from frame [base_link] to frame [odom]
+[component_container_isolated-4] 
+[component_container_isolated-4] [ERROR] [1794646481.943942002] [behavior_server]: Current footprint not available.
+[component_container_isolated-4] [WARN] [1794646481.944088458] [behavior_server]: Collision Ahead - Exiting Spin
+[component_container_isolated-4] [WARN] [1794646481.944114266] [behavior_server]: spin failed
+[component_container_isolated-4] [WARN] [1794646481.944130497] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646481.961548402] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1794646487.262886131] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [WARN] [1794646487.287462199] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646487.287586343] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646487.287605959] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646487.307447115] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646487.799021883] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646487.799288785] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646487.799308262] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646487.817499133] [behavior_server]: Running backup
+[component_container_isolated-4] [ERROR] [1794646487.874660653] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 505.310000 but the earliest data is at time 597.358000, when looking up transform from frame [base_link] to frame [odom]
+[component_container_isolated-4] 
+[component_container_isolated-4] [ERROR] [1794646487.874812409] [behavior_server]: Current footprint not available.
+[component_container_isolated-4] [WARN] [1794646487.874950048] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[component_container_isolated-4] [WARN] [1794646487.874981146] [behavior_server]: backup failed
+[component_container_isolated-4] [WARN] [1794646487.874999851] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646487.887339429] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1794646487.888361542] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646488.800763223] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646488.800897977] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646488.800918405] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646488.817295264] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646489.800738811] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646489.800820775] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646489.800837176] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646489.819064031] [behavior_server]: Running spin
+[component_container_isolated-4] [INFO] [1794646489.819301608] [behavior_server]: Turning 1.57 for spin behavior.
+[component_container_isolated-4] [ERROR] [1794646489.941763908] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 505.310000 but the earliest data is at time 599.360000, when looking up transform from frame [base_link] to frame [odom]
+[component_container_isolated-4] 
+[component_container_isolated-4] [ERROR] [1794646489.941925492] [behavior_server]: Current footprint not available.
+[component_container_isolated-4] [WARN] [1794646489.942082618] [behavior_server]: Collision Ahead - Exiting Spin
+[component_container_isolated-4] [WARN] [1794646489.942109338] [behavior_server]: spin failed
+[component_container_isolated-4] [WARN] [1794646489.942125048] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646489.963239949] [behavior_server]: Running wait
+[component_container_isolated-4] [INFO] [1794646495.163572166] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [WARN] [1794646495.188950209] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646495.189020581] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646495.189036050] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1794646495.209138649] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1794646495.801916217] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[component_container_isolated-4] [WARN] [1794646495.802036623] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[component_container_isolated-4] [WARN] [1794646495.802056020] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [WARN] [1794646495.826410827] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-4] [ERROR] [1794646495.827641723] [bt_navigator]: Goal failed
+[mission_manager-5] [INFO] [1794646495.828466212] [mission_manager]: ABORTED nurse_station
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[robot_state_publisher-2] [INFO] [1794646541.913940183] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [mission_manager-5]: process has finished cleanly [pid 17177]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 17171]
+[component_container_isolated-4] [INFO] [1794646541.915981785] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container_isolated-4] [INFO] [1794646541.916061355] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[component_container_isolated-4] [INFO] [1794646541.916135204] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[mission_manager-5] [INFO] [1794646541.916366930] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container_isolated-4] [INFO] [1794646542.757248165] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[component_container_isolated-4] [INFO] [1794646542.757359655] [velocity_smoother]: Deactivating
+[component_container_isolated-4] [INFO] [1794646542.757383580] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794646542.767633028] [velocity_smoother]: Cleaning up
+[component_container_isolated-4] [INFO] [1794646542.767697750] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794646542.767711176] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[component_container_isolated-4] [INFO] [1794646542.767740891] [waypoint_follower]: Deactivating
+[component_container_isolated-4] [INFO] [1794646542.767755729] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794646542.779241224] [waypoint_follower]: Cleaning up
+[component_container_isolated-4] [INFO] [1794646542.851663524] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794646542.858191599] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[component_container_isolated-4] [INFO] [1794646542.858559225] [bt_navigator]: Deactivating
+[component_container_isolated-4] [INFO] [1794646542.858591747] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794646542.868878144] [bt_navigator]: Cleaning up
+[component_container_isolated-4] [INFO] [1794646543.155718880] [bt_navigator]: Completed Cleaning up
+[component_container_isolated-4] [INFO] [1794646543.155849375] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794646543.155867549] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[component_container_isolated-4] [INFO] [1794646543.155950726] [behavior_server]: Deactivating
+[component_container_isolated-4] [INFO] [1794646543.155997123] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794646543.166804912] [behavior_server]: Cleaning up
+[component_container_isolated-4] [INFO] [1794646543.193411153] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794646543.193511182] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[component_container_isolated-4] [INFO] [1794646543.193987027] [planner_server]: Deactivating
+[component_container_isolated-4] [INFO] [1794646543.194029948] [global_costmap.global_costmap]: Deactivating
+[INFO] [gzserver-1]: process has finished cleanly [pid 17169]
+[component_container_isolated-4] [INFO] [1794646543.791770528] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[component_container_isolated-4] [INFO] [1794646543.791845519] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794646543.802719013] [planner_server]: Cleaning up
+[component_container_isolated-4] [INFO] [1794646543.827583164] [global_costmap.global_costmap]: Cleaning up
+[component_container_isolated-4] [INFO] [1794646543.837428083] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[component_container_isolated-4] [INFO] [1794646543.837544342] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[component_container_isolated-4] [INFO] [1794646543.857713266] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794646543.857857027] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[component_container_isolated-4] [INFO] [1794646543.857972655] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[component_container_isolated-4] [INFO] [1794646543.887064204] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[component_container_isolated-4] [INFO] [1794646543.887180733] [controller_server]: Deactivating
+[component_container_isolated-4] [INFO] [1794646543.887236688] [local_costmap.local_costmap]: Deactivating
+[component_container_isolated-4] [INFO] [1794646543.918606492] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1794646543.929590324] [controller_server]: Cleaning up
+[component_container_isolated-4] [INFO] [1794646543.930745638] [local_costmap.local_costmap]: Cleaning up
+[ERROR] [component_container_isolated-4]: process[component_container_isolated-4] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [component_container_isolated-4]: sending signal 'SIGTERM' to process[component_container_isolated-4]
+[ERROR] [component_container_isolated-4]: process[component_container_isolated-4] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[INFO] [component_container_isolated-4]: sending signal 'SIGKILL' to process[component_container_isolated-4]
+[ERROR] [component_container_isolated-4]: process has died [pid 17175, exit code -9, cmd '/opt/ros/humble/lib/rclcpp_components/component_container_isolated --ros-args --log-level info --ros-args -r __node:=nav2_container --params-file /tmp/launch_params_fwq78jw0 --params-file /tmp/launch_params_304tp0xf -r /tf:=tf -r /tf_static:=tf_static'].

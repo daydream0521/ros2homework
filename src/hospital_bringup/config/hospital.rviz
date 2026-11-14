@@ -28,6 +28,9 @@ Visualization Manager:
         Value: /robot_description
         Durability Policy: Transient Local
     - Class: rviz_default_plugins/Path
+      Color: 40; 255; 90
+      Line Style: Billboards
+      Line Width: 0.065
       Name: Nav2 Path
       Enabled: true
       Topic:
@@ -40,7 +43,9 @@ Visualization Manager:
     - Class: rviz_default_plugins/Interact
     - Class: rviz_default_plugins/MoveCamera
     - Class: rviz_default_plugins/SetInitialPose
-    - Class: nav2_rviz_plugins/GoalTool
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Value: /goal_pose
   Views:
     Current:
       Class: rviz_default_plugins/TopDownOrtho

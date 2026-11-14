@@ -1,0 +1,20 @@
+[1.940s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/ros2/hospital_robot_ws/upstream/opt/ros/humble' in the environment variable AMENT_PREFIX_PATH doesn't contain any 'local_setup.*' files.
+Starting >>> hospital_mission
+--- stderr: hospital_mission
+/home/ros2/hospital_robot_ws/src/hospital_mission/src/mission_manager.cpp: In constructor ‘MissionManager::MissionManager()’:
+/home/ros2/hospital_robot_ws/src/hospital_mission/src/mission_manager.cpp:21:67: warning: converting to ‘const ParameterDescriptor’ {aka ‘const rcl_interfaces::msg::ParameterDescriptor_<std::allocator<void> >’} from initializer list would use explicit constructor ‘rcl_interfaces::msg::ParameterDescriptor_<ContainerAllocator>::ParameterDescriptor_(rosidl_runtime_cpp::MessageInitialization) [with ContainerAllocator = std::allocator<void>]’
+   21 |     const auto names = declare_parameter<std::vector<std::string>>("locations", {});
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/ros2/hospital_robot_ws/src/hospital_mission/src/mission_manager.cpp:21:67: note: in C++11 and above a default constructor can be explicit
+/home/ros2/hospital_robot_ws/src/hospital_mission/src/mission_manager.cpp:23:57: warning: converting to ‘const ParameterDescriptor’ {aka ‘const rcl_interfaces::msg::ParameterDescriptor_<std::allocator<void> >’} from initializer list would use explicit constructor ‘rcl_interfaces::msg::ParameterDescriptor_<ContainerAllocator>::ParameterDescriptor_(rosidl_runtime_cpp::MessageInitialization) [with ContainerAllocator = std::allocator<void>]’
+   23 |       auto pose = declare_parameter<std::vector<double>>(name, {});
+      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/home/ros2/hospital_robot_ws/src/hospital_mission/src/mission_manager.cpp:23:57: note: in C++11 and above a default constructor can be explicit
+---
+[Processing: hospital_mission]
+Finished <<< hospital_mission [58.0s]
+Starting >>> hospital_bringup
+Finished <<< hospital_bringup [2.33s]
+
+Summary: 2 packages finished [1min 2s]
+  1 package had stderr output: hospital_mission

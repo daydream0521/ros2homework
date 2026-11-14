@@ -23,7 +23,7 @@ def generate_launch_description():
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(nav2 / 'launch/bringup_launch.py')),
             launch_arguments={
-                'slam': 'false', 'map': LaunchConfiguration('map'),
+                'slam': 'False', 'map': LaunchConfiguration('map'),
                 'params_file': str(share / 'config/nav2.yaml'),
                 'use_sim_time': 'true', 'autostart': 'true', 'use_composition': 'True',
             }.items()),
