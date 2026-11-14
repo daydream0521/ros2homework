@@ -1,0 +1,36 @@
+from pathlib import Path
+
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.conditions import IfCondition
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+
+
+def generate_launch_description():
+    share = Path(get_package_share_directory('hospital_bringup'))
+    nav2 = Path(get_package_share_directory('nav2_bringup'))
+    mission = Path(get_package_share_directory('hospital_mission'))
+    return LaunchDescription([
+        DeclareLaunchArgument('gui', default_value='true'),
+        DeclareLaunchArgument('rviz', default_value='true'),
+        DeclareLaunchArgument('map', default_value=str(share / 'maps/hospital.yaml')),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(str(share / 'launch/simulation.launch.py')),
+            launch_arguments={'gui': LaunchConfiguration('gui')}.items()),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(str(nav2 / 'launch/bringup_launch.py')),
+            launch_arguments={
+                'slam': 'false', 'map': LaunchConfiguration('map'),
+                'params_file': str(share / 'config/nav2.yaml'),
+                'use_sim_time': 'true', 'autostart': 'true', 'use_composition': 'True',
+            }.items()),
+        Node(package='hospital_mission', executable='mission_manager',
+             parameters=[str(mission / 'config/locations.yaml')], output='screen'),
+        Node(package='rviz2', executable='rviz2',
+             arguments=['-d', str(share / 'config/hospital.rviz')],
+             parameters=[{'use_sim_time': True}],
+             condition=IfCondition(LaunchConfiguration('rviz')), output='screen'),
+    ])

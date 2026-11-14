@@ -1,5 +1,5 @@
 <sdf version="1.6"><world name="hospital">
-<include><uri>model://sun</uri></include><include><uri>model://ground_plane</uri></include>
+<light name="sun" type="directional"><cast_shadows>true</cast_shadows><pose>0 0 10 0 0 0</pose><diffuse>0.9 0.9 0.9 1</diffuse><direction>-0.4 0.3 -1</direction></light><model name="floor"><static>true</static><pose>0 0 -0.05 0 0 0</pose><link name="floor"><collision name="floor"><geometry><box><size>30 30 0.1</size></box></geometry></collision><visual name="floor"><geometry><box><size>30 30 0.1</size></box></geometry><material><ambient>.55 .55 .55 1</ambient><diffuse>.55 .55 .55 1</diffuse></material></visual></link></model>
 <physics name="hospital_physics" type="ode"><max_step_size>0.002</max_step_size><real_time_update_rate>500</real_time_update_rate></physics>
 <gui><camera name="overview"><pose>0 -8 13 0 1.02 1.57</pose></camera></gui>
 <model name="south"><static>true</static><pose>0 -4 0.5 0 0 0</pose><link name="body"><collision name="collision"><geometry><box><size>12 0.18 1</size></box></geometry></collision><visual name="visual"><geometry><box><size>12 0.18 1</size></box></geometry><material><ambient>.75 .8 .85 1</ambient><diffuse>.75 .8 .85 1</diffuse></material></visual></link></model>
