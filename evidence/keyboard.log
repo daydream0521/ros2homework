@@ -1,0 +1,41 @@
+BEFORE
+x: -4.499087613342676
+y: -9.130223017329624e-06
+z: 0.008660673168151698
+---
+
+Control Your TurtleBot3!
+---------------------------
+Moving around:
+        w
+   a    s    d
+        x
+
+w/x : increase/decrease linear velocity (Burger : ~ 0.22, Waffle and Waffle Pi : ~ 0.26)
+a/d : increase/decrease angular velocity (Burger : ~ 2.84, Waffle and Waffle Pi : ~ 1.82)
+
+space key, s : force stop
+
+CTRL-C to quit
+
+currently:	linear velocity 0.01	 angular velocity 0.0 
+currently:	linear velocity 0.02	 angular velocity 0.0 
+currently:	linear velocity 0.03	 angular velocity 0.0 
+currently:	linear velocity 0.04	 angular velocity 0.0 
+currently:	linear velocity 0.05	 angular velocity 0.0 
+currently:	linear velocity 0.060000000000000005	 angular velocity 0.0 
+currently:	linear velocity 0.0	 angular velocity 0.0 
+Traceback (most recent call last):
+  File "/home/ros2/hospital_robot_ws/upstream/opt/ros/humble/lib/turtlebot3_teleop/teleop_keyboard", line 33, in <module>
+    sys.exit(load_entry_point('turtlebot3-teleop==2.3.6', 'console_scripts', 'teleop_keyboard')())
+  File "/home/ros2/hospital_robot_ws/upstream/opt/ros/humble/lib/python3.10/site-packages/turtlebot3_teleop/script/teleop_keyboard.py", line 161, in main
+    key = get_key(settings)
+  File "/home/ros2/hospital_robot_ws/upstream/opt/ros/humble/lib/python3.10/site-packages/turtlebot3_teleop/script/teleop_keyboard.py", line 86, in get_key
+    rlist, _, _ = select.select([sys.stdin], [], [], 0.1)
+KeyboardInterrupt
+
+AFTER
+x: -4.356589136902952
+y: -0.0001517032662537352
+z: 0.008722774745378064
+---
