@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# ROS Humble plus the local workspace and optional unprivileged TurtleBot3 packages.
+set -e
+ws="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+source /opt/ros/humble/setup.bash
+prefix="$ws/upstream/opt/ros/humble"
+if [[ -d "$prefix" ]]; then
+  export AMENT_PREFIX_PATH="$prefix${AMENT_PREFIX_PATH:+:$AMENT_PREFIX_PATH}"
+fi
+if [[ -f "$ws/install/local_setup.bash" ]]; then
+  source "$ws/install/local_setup.bash"
+fi
+export TURTLEBOT3_MODEL=waffle_pi
+exec "$@"
