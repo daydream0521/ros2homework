@@ -16,6 +16,7 @@ def generate_launch_description():
     mission = Path(get_package_share_directory('hospital_mission'))
     return LaunchDescription([
         DeclareLaunchArgument('gui', default_value='true'),
+        DeclareLaunchArgument('use_composition', default_value='True'),
         DeclareLaunchArgument('camera_rate', default_value='0'),
         DeclareLaunchArgument('mission_config', default_value=str(mission / 'config/locations.yaml')),
         DeclareLaunchArgument('person_guard', default_value='false'),
@@ -29,7 +30,7 @@ def generate_launch_description():
             launch_arguments={
                 'slam': 'False', 'map': LaunchConfiguration('map'),
                 'params_file': str(share / 'config/nav2.yaml'),
-                'use_sim_time': 'true', 'autostart': 'true', 'use_composition': 'True',
+                'use_sim_time': 'true', 'autostart': 'true', 'use_composition': LaunchConfiguration('use_composition'),
             }.items()),
         Node(package='hospital_mission', executable='mission_manager',
              parameters=[LaunchConfiguration('mission_config'), {'person_guard': ParameterValue(LaunchConfiguration('person_guard'), value_type=bool)}], output='screen'),

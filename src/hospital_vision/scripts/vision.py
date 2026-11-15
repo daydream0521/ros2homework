@@ -68,6 +68,7 @@ class Vision(Node):
         self.pending = self.traffic
         self.count = 0
         self.last_frame = None
+        self.person_sector = None
         sticky = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.output = self.create_publisher(String, '/vision/detections', 10)
         self.annotated = self.create_publisher(Image, '/vision/image', 2)
@@ -170,23 +171,40 @@ class Vision(Node):
             valid = [val for val in samples if math.isfinite(val) and scan.range_min <= val <= scan.range_max]
             if len(valid) >= 3:
                 distance.append(valid[1])
+                if valid[1] == min(distance):
+                    self.person_sector = (low, high)
         return min(distance, default=None)
+
+    def sector_clear(self, observed_at):
+        if self.person_sector is None or self.scan is None:
+            return False
+        if abs(observed_at - stamp(self.scan.header)) > self.scan_age:
+            return False
+        low, high = self.person_sector
+        angles = self.scan.angle_min + np.arange(len(self.scan.ranges))*self.scan.angle_increment
+        angles = (angles + np.pi) % (2*np.pi) - np.pi
+        ranges = np.asarray(self.scan.ranges)[(low <= angles) & (angles <= high)]
+        usable = ranges[(ranges >= self.scan.range_min) & ~np.isnan(ranges)]
+        return len(usable) >= 3 and np.count_nonzero(usable <= self.pause + .18) < 2
 
     def update_traffic(self, distance, has_person):
         wanted = 'CLEAR'
         if distance is not None:
-            if distance <= self.pause:
+            if distance <= self.pause + (.18 if self.traffic == 'HOLD' else 0):
                 wanted = 'HOLD'
             elif distance <= self.slow:
                 wanted = 'SLOW'
         elif has_person and self.traffic != 'CLEAR':
             # Missing scan does not certify that an observed person moved away.
             return
+        if self.traffic == 'HOLD' and wanted == 'CLEAR' and not self.sector_clear(self.last_frame):
+            self.count = 0
+            return
         if wanted == self.pending:
             self.count += 1
         else:
             self.pending, self.count = wanted, 1
-        if wanted != self.traffic and self.count >= (self.clear_frames if wanted == 'CLEAR' else 2):
+        if wanted != self.traffic and self.count >= (self.clear_frames if wanted == 'CLEAR' or self.traffic == 'HOLD' else 2):
             self.traffic = wanted
             self.guard.publish(String(data=wanted))
             self.get_logger().info(f'TRAFFIC {wanted} front_scan_m={distance}')

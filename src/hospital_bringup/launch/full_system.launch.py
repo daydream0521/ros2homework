@@ -26,7 +26,7 @@ def generate_launch_description():
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(bringup / 'launch/navigation.launch.py')),
             launch_arguments=({key: LaunchConfiguration(value) for key, value in {
-                'gui': 'gui', 'rviz': 'rviz', 'person_guard': 'vision', 'mission_config': 'mission_config'}.items()} | {'camera_rate': '8'}).items()),
+                'gui': 'gui', 'rviz': 'rviz', 'person_guard': 'vision', 'mission_config': 'mission_config'}.items()} | {'camera_rate': '6', 'use_composition': 'False'}).items()),
         Node(package='hospital_vision', executable='vision', name='hospital_vision',
              parameters=[LaunchConfiguration('vision_config'), {'model_path': LaunchConfiguration('model')}],
              condition=IfCondition(LaunchConfiguration('vision')), output='screen'),
