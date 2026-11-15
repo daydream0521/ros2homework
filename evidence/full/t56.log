@@ -1,0 +1,63 @@
+0.00s STATUS SENT nurse_station
+0.01s STATUS ACTIVE nurse_station
+0.02s TRAFFIC CLEAR odom_v=-4.3852917330457444e-05 limit=0.0
+1.02s SPEED odom_v=0.2604501173236442 limit=0.0
+GAZEBO_SPAWN gazebo_msgs.srv.SpawnEntity_Response(success=True, status_message='SpawnEntity: Successfully spawned entity [hospital_person]')
+2.01s TRAFFIC SLOW odom_v=0.2626692873154857 limit=0.0
+2.04s SPEED odom_v=0.2604757194100731 limit=0.09
+3.06s STATUS PAUSING nurse_station
+3.06s SPEED odom_v=0.09123281453431689 limit=0.09
+3.06s TRAFFIC HOLD odom_v=0.09123281453431689 limit=0.09
+3.08s STATUS PAUSED nurse_station
+4.08s SPEED odom_v=0.00028174765577393743 limit=0.09
+5.09s SPEED odom_v=-0.00023983327450489321 limit=0.09
+SIGHT {"stamp": 77.698, "frame_id": "camera_rgb_optical_frame", "region": "corridor", "task_area": "nurse_station", "detections": [{"class": "person", "confidence": 0.3019, "bbox_xyxy": [494, 1, 639, 297]}], "front_scan_m": 1.0307519435882568, "traffic": "HOLD", "inference_ms": 70.06}
+6.12s SPEED odom_v=0.00041857126455403337 limit=0.09
+GAZEBO_DELETE gazebo_msgs.srv.DeleteEntity_Response(success=True, status_message='Successfully deleted entity [hospital_person]')
+7.12s SPEED odom_v=-0.00013105439737587406 limit=0.09
+7.66s TRAFFIC CLEAR odom_v=0.0003204274451362826 limit=0.09
+7.68s STATUS RESUMING nurse_station
+7.68s STATUS SENT nurse_station
+7.68s STATUS ACTIVE nurse_station
+8.15s SPEED odom_v=0.22695715148359097 limit=0.0
+9.18s SPEED odom_v=0.26077864580164845 limit=0.0
+10.20s SPEED odom_v=0.2354077636296369 limit=0.0
+11.20s SPEED odom_v=0.2589987071524892 limit=0.0
+12.23s SPEED odom_v=0.2783126483892462 limit=0.0
+13.23s SPEED odom_v=0.2588760451133837 limit=0.0
+14.23s SPEED odom_v=0.26016555649545187 limit=0.0
+15.26s SPEED odom_v=0.23628564626357992 limit=0.0
+16.27s SPEED odom_v=0.23672663830651994 limit=0.0
+17.29s SPEED odom_v=0.25979135015451504 limit=0.0
+18.30s SPEED odom_v=0.25990652683158594 limit=0.0
+19.30s SPEED odom_v=0.2603857298126395 limit=0.0
+20.32s SPEED odom_v=0.2598346279563102 limit=0.0
+21.40s SPEED odom_v=0.2585561503701262 limit=0.0
+22.41s SPEED odom_v=0.23655006552820798 limit=0.0
+23.43s SPEED odom_v=0.2597208256244709 limit=0.0
+24.43s SPEED odom_v=0.2602823393232114 limit=0.0
+25.46s SPEED odom_v=0.2597917644019469 limit=0.0
+26.49s SPEED odom_v=0.26038256625460116 limit=0.0
+27.52s SPEED odom_v=0.25987481698541653 limit=0.0
+28.53s SPEED odom_v=0.26019707855076873 limit=0.0
+29.55s SPEED odom_v=0.26035030306493673 limit=0.0
+30.58s SPEED odom_v=0.2555627712593216 limit=0.0
+31.59s SPEED odom_v=0.260656115591056 limit=0.0
+32.59s SPEED odom_v=0.25978470621133787 limit=0.0
+33.60s SPEED odom_v=0.26024454628653415 limit=0.0
+34.64s SPEED odom_v=0.26020144763746766 limit=0.0
+35.65s SPEED odom_v=0.26023246036546044 limit=0.0
+36.65s SPEED odom_v=0.26189585239282853 limit=0.0
+37.65s SPEED odom_v=0.26049382079857714 limit=0.0
+38.67s SPEED odom_v=0.26042182890920473 limit=0.0
+39.68s SPEED odom_v=0.2603275567509441 limit=0.0
+40.71s SPEED odom_v=0.25977755990616713 limit=0.0
+41.73s SPEED odom_v=0.26039228199163983 limit=0.0
+42.76s SPEED odom_v=0.26004484064150357 limit=0.0
+43.77s SPEED odom_v=0.21309854352770785 limit=0.0
+44.77s SPEED odom_v=0.16576071272515608 limit=0.0
+45.81s SPEED odom_v=0.0006209940869419964 limit=0.0
+46.83s SPEED odom_v=0.0007167773047392187 limit=0.0
+46.88s STATUS SUCCEEDED nurse_station
+TRAFFIC_SEQUENCE ['CLEAR', 'SLOW', 'HOLD', 'CLEAR']
+RESULT SUCCEEDED nurse_station DETECTION_COUNTS {'person': 9, 'tie': 2}

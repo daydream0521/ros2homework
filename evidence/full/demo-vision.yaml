@@ -1,0 +1,14 @@
+hospital_vision:
+  ros__parameters:
+    use_sim_time: true
+    confidence: 0.30
+    inference_hz: 4.0
+    slow_distance: 1.80
+    pause_distance: 1.12
+    clear_frames: 10
+    scan_max_age: 0.5
+    regions: [supply_area, nurse_station, ward_a, ward_b]
+    supply_area: [-5.8, -0.1, 1.45, 3.85]
+    nurse_station: [0.1, 5.8, 1.45, 3.85]
+    ward_a: [-5.8, -0.1, -3.85, -1.45]
+    ward_b: [0.1, 5.8, -3.85, -1.45]
