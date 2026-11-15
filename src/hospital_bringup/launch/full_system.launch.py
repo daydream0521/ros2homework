@@ -1,0 +1,40 @@
+import os
+from pathlib import Path
+
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.conditions import IfCondition
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+
+
+def generate_launch_description():
+    bringup = Path(get_package_share_directory('hospital_bringup'))
+    vision = Path(get_package_share_directory('hospital_vision'))
+    mission = Path(get_package_share_directory('hospital_mission'))
+    actions = [
+        DeclareLaunchArgument('gui', default_value='true'),
+        DeclareLaunchArgument('rviz', default_value='true'),
+        DeclareLaunchArgument('vision', default_value='true'),
+        DeclareLaunchArgument('person', default_value='true'),
+        DeclareLaunchArgument('mission_config', default_value=str(mission / 'config/locations.yaml')),
+        DeclareLaunchArgument('model', default_value=os.environ.get(
+            'HOSPITAL_YOLO_MODEL', str(Path.home() / 'hospital_robot_ws/runtime/yolox-nano.onnx'))),
+        DeclareLaunchArgument('vision_config', default_value=str(vision / 'config/vision.yaml')),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(str(bringup / 'launch/navigation.launch.py')),
+            launch_arguments=({key: LaunchConfiguration(value) for key, value in {
+                'gui': 'gui', 'rviz': 'rviz', 'person_guard': 'vision', 'mission_config': 'mission_config'}.items()} | {'camera_rate': '8'}).items()),
+        Node(package='hospital_vision', executable='vision', name='hospital_vision',
+             parameters=[LaunchConfiguration('vision_config'), {'model_path': LaunchConfiguration('model')}],
+             condition=IfCondition(LaunchConfiguration('vision')), output='screen'),
+    ]
+    for asset in ('person', 'chair'):
+        actions.append(Node(
+            package='gazebo_ros', executable='spawn_entity.py',
+            arguments=['-entity', f'hospital_{asset}', '-file', str(bringup / f'worlds/{asset}.sdf')],
+            condition=IfCondition(LaunchConfiguration('person' if asset == 'person' else 'vision')),
+            output='screen'))
+    return LaunchDescription(actions)

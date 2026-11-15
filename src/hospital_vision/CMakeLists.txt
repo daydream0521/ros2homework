@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.8)
+project(hospital_vision)
+find_package(ament_cmake REQUIRED)
+install(PROGRAMS scripts/vision.py DESTINATION lib/${PROJECT_NAME} RENAME vision)
+install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
+ament_package()

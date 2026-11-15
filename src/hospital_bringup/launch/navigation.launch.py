@@ -7,6 +7,7 @@ from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
@@ -15,11 +16,14 @@ def generate_launch_description():
     mission = Path(get_package_share_directory('hospital_mission'))
     return LaunchDescription([
         DeclareLaunchArgument('gui', default_value='true'),
+        DeclareLaunchArgument('camera_rate', default_value='0'),
+        DeclareLaunchArgument('mission_config', default_value=str(mission / 'config/locations.yaml')),
+        DeclareLaunchArgument('person_guard', default_value='false'),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('map', default_value=str(share / 'maps/hospital.yaml')),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(share / 'launch/simulation.launch.py')),
-            launch_arguments={'gui': LaunchConfiguration('gui')}.items()),
+            launch_arguments={'gui': LaunchConfiguration('gui'), 'camera_rate': LaunchConfiguration('camera_rate')}.items()),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(nav2 / 'launch/bringup_launch.py')),
             launch_arguments={
@@ -28,7 +32,7 @@ def generate_launch_description():
                 'use_sim_time': 'true', 'autostart': 'true', 'use_composition': 'True',
             }.items()),
         Node(package='hospital_mission', executable='mission_manager',
-             parameters=[str(mission / 'config/locations.yaml')], output='screen'),
+             parameters=[LaunchConfiguration('mission_config'), {'person_guard': ParameterValue(LaunchConfiguration('person_guard'), value_type=bool)}], output='screen'),
         Node(package='rviz2', executable='rviz2',
              arguments=['-d', str(share / 'config/hospital.rviz')],
              parameters=[{'use_sim_time': True}],

@@ -12,4 +12,7 @@ if [[ -f "$ws/install/local_setup.bash" ]]; then
   source "$ws/install/local_setup.bash"
 fi
 export TURTLEBOT3_MODEL=waffle_pi
+if [[ -d "$ws/runtime/ort" ]]; then
+  export PYTHONPATH="$ws/runtime/ort${PYTHONPATH:+:$PYTHONPATH}"
+fi
 exec "$@"

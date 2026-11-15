@@ -1,12 +1,34 @@
 from pathlib import Path
+import tempfile
+import xml.etree.ElementTree as ET
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, SetEnvironmentVariable
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction, RegisterEventHandler, SetEnvironmentVariable
+from launch.event_handlers import OnShutdown
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import EnvironmentVariable, LaunchConfiguration
 from launch_ros.actions import Node
+
+
+def spawn_robot(context, tb3):
+    rate = float(LaunchConfiguration('camera_rate').perform(context))
+    if rate == 0:
+        return [IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(str(tb3 / 'launch/spawn_turtlebot3.launch.py')),
+            launch_arguments={'x_pose': '-4.5', 'y_pose': '0.0'}.items())]
+    model = ET.parse(tb3 / 'models/turtlebot3_waffle_pi/model.sdf')
+    model.find(".//sensor[@type='camera']/update_rate").text = str(rate)
+    with tempfile.NamedTemporaryFile(prefix='hospital-waffle-', suffix='.sdf', delete=False) as stream:
+        model.write(stream)
+        path = Path(stream.name)
+    return [
+        RegisterEventHandler(OnShutdown(on_shutdown=[
+            OpaqueFunction(function=lambda context: path.unlink(missing_ok=True))])),
+        Node(package='gazebo_ros', executable='spawn_entity.py', output='screen',
+             arguments=['-entity', 'waffle_pi', '-file', str(path), '-x', '-4.5', '-z', '0.01']),
+    ]
 
 
 def generate_launch_description():
@@ -15,6 +37,7 @@ def generate_launch_description():
     gazebo = Path(get_package_share_directory('gazebo_ros')) / 'launch'
     urdf = (tb3 / 'urdf/turtlebot3_waffle_pi.urdf').read_text()
     return LaunchDescription([
+        DeclareLaunchArgument('camera_rate', default_value='0'),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('world', default_value=str(share / 'worlds/hospital.world')),
         SetEnvironmentVariable('TURTLEBOT3_MODEL', 'waffle_pi'),
@@ -28,7 +51,5 @@ def generate_launch_description():
             condition=IfCondition(LaunchConfiguration('gui'))),
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              parameters=[{'use_sim_time': True, 'robot_description': urdf}], output='screen'),
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(str(tb3 / 'launch/spawn_turtlebot3.launch.py')),
-            launch_arguments={'x_pose': '-4.5', 'y_pose': '0.0'}.items()),
+        OpaqueFunction(function=spawn_robot, args=[tb3]),
     ])
