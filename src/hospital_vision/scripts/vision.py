@@ -35,6 +35,7 @@ class Vision(Node):
     def __init__(self):
         super().__init__('hospital_vision')
         self.confidence = self.declare_parameter('confidence', .30).value
+        self.person_confidence = self.declare_parameter('person_confidence', .22).value
         hz = self.declare_parameter('inference_hz', 4.0).value
         self.slow = self.declare_parameter('slow_distance', 1.8).value
         self.pause = self.declare_parameter('pause_distance', 1.12).value
@@ -130,21 +131,23 @@ class Vision(Node):
         pred = self.net.run(None, {self.input: feed.transpose(2, 0, 1)[None].astype(np.float32)})[0][0]
         pred[:, :2] = (pred[:, :2] + self.grid) * self.strides
         pred[:, 2:4] = np.exp(pred[:, 2:4]) * self.strides
-        classes = np.argmax(pred[:, 5:], axis=1)
-        scores = pred[:, 4] * pred[np.arange(len(pred)), 5 + classes]
-        keep = scores >= self.confidence
-        pred, scores, classes = pred[keep], scores[keep], classes[keep]
+        scores = pred[:, 4:5] * pred[:, 5:]
+        primary = np.argmax(scores, axis=1)
         out = []
-        for category in np.unique(classes):
-            group = np.flatnonzero(classes == category)
+        for category in np.unique(np.append(primary, 0)):
+            threshold = self.person_confidence if category == 0 else self.confidence
+            group = np.flatnonzero((scores[:, category] >= threshold) &
+                                   ((primary == category) | (category == 0)))
+            if not len(group):
+                continue
             boxes = (pred[group, :4] / scale).copy()
             boxes[:, :2] -= boxes[:, 2:] / 2
-            selected = cv2.dnn.NMSBoxes(boxes.tolist(), scores[group].tolist(), self.confidence, .45)
+            selected = cv2.dnn.NMSBoxes(boxes.tolist(), scores[group, category].tolist(), threshold, .45)
             for index in np.asarray(selected, dtype=int).reshape(-1):
                 x, y, bw, bh = boxes[index]
                 rect = [int(np.clip(v, 0, limit - 1)) for v, limit in
                         zip((x, y, x+bw, y+bh), (w,h,w,h))]
-                out.append({'class': LABELS[int(category)], 'confidence': round(float(scores[group[index]]), 4),
+                out.append({'class': LABELS[int(category)], 'confidence': round(float(scores[group[index], category]), 4),
                             'bbox_xyxy': rect})
         return out
 
@@ -204,7 +207,7 @@ class Vision(Node):
             self.count += 1
         else:
             self.pending, self.count = wanted, 1
-        if wanted != self.traffic and self.count >= (self.clear_frames if wanted == 'CLEAR' or self.traffic == 'HOLD' else 2):
+        if wanted != self.traffic and self.count >= (self.clear_frames if wanted == 'CLEAR' or self.traffic == 'HOLD' else 1):
             self.traffic = wanted
             self.guard.publish(String(data=wanted))
             self.get_logger().info(f'TRAFFIC {wanted} front_scan_m={distance}')

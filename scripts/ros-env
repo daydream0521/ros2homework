@@ -12,6 +12,7 @@ if [[ -f "$ws/install/local_setup.bash" ]]; then
   source "$ws/install/local_setup.bash"
 fi
 export TURTLEBOT3_MODEL=waffle_pi
+export HOSPITAL_YOLO_MODEL="${HOSPITAL_YOLO_MODEL:-$ws/runtime/yolox-nano.onnx}"
 if [[ -d "$ws/runtime/ort" ]]; then
   export PYTHONPATH="$ws/runtime/ort${PYTHONPATH:+:$PYTHONPATH}"
 fi

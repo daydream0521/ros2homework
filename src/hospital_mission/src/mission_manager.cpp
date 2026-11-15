@@ -1,3 +1,4 @@
+#include <chrono>
 #include <cmath>
 #include <functional>
 #include <map>
@@ -6,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "nav_msgs/msg/odometry.hpp"
 #include "nav2_msgs/action/navigate_to_pose.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "rclcpp_action/rclcpp_action.hpp"
@@ -61,6 +63,32 @@ public:
       }
     });
     if (declare_parameter("person_guard", false)) {
+      odom_ = create_subscription<nav_msgs::msg::Odometry>(
+        "/odom", rclcpp::SensorDataQoS(), [this](const nav_msgs::msg::Odometry & msg) {
+          if (!waiting_stop_) {
+            return;
+          }
+          const auto & twist = msg.twist.twist;
+          if (std::abs(twist.linear.x) >= 0.015 || std::abs(twist.angular.z) >= 0.03) {
+            quiet_samples_ = 0;
+            return;
+          }
+          if (++quiet_samples_ < 3) {
+            return;
+          }
+          waiting_stop_ = false;
+          paused_ = true;
+          report("PAUSED", label());
+          if (!held_) {
+            report("RESUMING", label());
+            send();
+          }
+        });
+      stop_timer_ = create_wall_timer(std::chrono::milliseconds(200), [this]() {
+        if (waiting_stop_ && std::chrono::steady_clock::now() > stop_deadline_) {
+          finish("FAILED_STOP_UNCONFIRMED");
+        }
+      });
       guard_ = create_subscription<String>("/vision/traffic", rclcpp::QoS(1).transient_local(),
         [this](const String & msg) {
           const bool was_held = held_;
@@ -68,7 +96,7 @@ public:
             held_ = true;
             if (goal_) {
               cancel_goal();
-            } else if (!route_.empty() && !sending_ && !was_held) {
+            } else if (!route_.empty() && !sending_ && !waiting_stop_ && !was_held) {
               report("PAUSED", label());
               paused_ = true;
             }
@@ -132,7 +160,7 @@ private:
     }
     route_.clear();
     goal_.reset();
-    sending_ = cancelling_ = paused_ = user_cancel_ = false;
+    sending_ = cancelling_ = paused_ = user_cancel_ = waiting_stop_ = false;
     region_->publish(String().set__data(""));
   }
 
@@ -187,12 +215,9 @@ private:
       if (user_cancel_) {
         finish("CANCELED");
       } else if (result.code == rclcpp_action::ResultCode::CANCELED && requested) {
-        paused_ = true;
-        report("PAUSED", label());
-        if (!held_) {
-          report("RESUMING", label());
-          send();
-        }
+        waiting_stop_ = true;
+        quiet_samples_ = 0;
+        stop_deadline_ = std::chrono::steady_clock::now() + std::chrono::seconds(8);
       } else if (result.code == rclcpp_action::ResultCode::SUCCEEDED) {
         if (task_ != route_[step_]) {
           report("ARRIVED", label());
@@ -227,6 +252,11 @@ private:
   }
 
   bool held_{false}, paused_{false}, sending_{false}, cancelling_{false}, user_cancel_{false};
+  bool waiting_stop_{false};
+  unsigned quiet_samples_{0};
+  std::chrono::steady_clock::time_point stop_deadline_;
+  rclcpp::TimerBase::SharedPtr stop_timer_;
+  rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr odom_;
   std::size_t step_{0};
   std::string task_;
   std::vector<std::string> route_, patrol_;

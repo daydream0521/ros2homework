@@ -23,6 +23,9 @@ def main():
     parser.add_argument('--single', action='store_true')
     parser.add_argument('--release-person', action='store_true')
     parser.add_argument('--deploy-person', type=Path)
+    parser.add_argument('--observe-seconds', type=float, default=0.0)
+    parser.add_argument('--deploy-distance', type=float, default=1.55)
+    parser.add_argument('--release-delay', type=float, default=3.0)
     parser.add_argument('--record', type=Path)
     parser.add_argument('--cancel', action='store_true')
     parser.add_argument('--output', required=True)
@@ -40,11 +43,20 @@ def main():
     speed_limit = None
     detections = {}
     captured = set()
+    frame_requests = {}
     requested_at = 0.0
 
     def image(msg):
         nonlocal frame
         frame = msg
+        key = round(msg.header.stamp.sec + msg.header.stamp.nanosec/1e9, 6)
+        for label in frame_requests.pop(key, []):
+            save_detection(msg, label)
+
+    def save_detection(msg, label):
+        cv2.imwrite(str(output / f'camera-{label}.png'),
+                    np.frombuffer(msg.data, np.uint8).reshape(msg.height, msg.width, 3))
+        captured.add(label)
 
     def odom(msg):
         nonlocal speed, pose
@@ -68,10 +80,15 @@ def main():
         for item in data['detections']:
             label = item['class']
             detections[label] = detections.get(label, 0) + 1
-            if label not in captured and frame is not None and label in {'person','chair','bench','couch','bed'}:
-                captured.add(label)
-                cv2.imwrite(str(output / f'camera-{label}.png'),
-                            np.frombuffer(frame.data, np.uint8).reshape(frame.height, frame.width, 3))
+            if label not in captured and label in {'person','chair','bench','couch','bed'}:
+                key = round(data['stamp'], 6)
+                if frame is not None and key == round(
+                        frame.header.stamp.sec + frame.header.stamp.nanosec/1e9, 6):
+                    save_detection(frame, label)
+                else:
+                    frame_requests.setdefault(key, []).append(label)
+                    if len(frame_requests) > 30:
+                        frame_requests.pop(next(iter(frame_requests)))
                 print('SIGHT ' + json.dumps(data), flush=True)
 
     sticky = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -96,8 +113,8 @@ def main():
         yaw = 2*math.atan2(q.z, q.w)
         req = SpawnEntity.Request(
             name='hospital_person', xml=ET.tostring(sdf.getroot(), encoding='unicode'))
-        req.initial_pose.position.x = pose.position.x + 1.55*math.cos(yaw)
-        req.initial_pose.position.y = pose.position.y + 1.55*math.sin(yaw)
+        req.initial_pose.position.x = pose.position.x + args.deploy_distance*math.cos(yaw)
+        req.initial_pose.position.y = pose.position.y + args.deploy_distance*math.sin(yaw)
         req.initial_pose.orientation.z = math.sin((yaw + math.pi)/2)
         req.initial_pose.orientation.w = math.cos((yaw + math.pi)/2)
         future = spawn.call_async(req)
@@ -112,8 +129,9 @@ def main():
     for _ in range(12):
         rclpy.spin_once(node, timeout_sec=.2)
     requested_at = time.monotonic()
-    target.publish(String(data=args.task))
-    deadline = requested_at + 260
+    if not args.observe_seconds:
+        target.publish(String(data=args.task))
+    deadline = requested_at + (args.observe_seconds or 260)
     terminal = None
     last_sample = requested_at
     try:
@@ -147,7 +165,7 @@ def main():
                 last_sample = now
             if args.release_person and any(s.startswith('PAUSED ') for s in statuses):
                 paused_at = paused_at or now
-                if removed is None and now-paused_at >= 3 and delete.service_is_ready():
+                if removed is None and now-paused_at >= args.release_delay and delete.service_is_ready():
                     removed = delete.call_async(DeleteEntity.Request(name='hospital_person'))
                 if removed and removed.done():
                     print('GAZEBO_DELETE ' + str(removed.result()), flush=True)
@@ -170,7 +188,7 @@ def main():
             writer.release()
         node.destroy_node()
         rclpy.try_shutdown()
-    return 0 if terminal else 1
+    return 0 if terminal or detections else 1
 
 
 if __name__ == '__main__':

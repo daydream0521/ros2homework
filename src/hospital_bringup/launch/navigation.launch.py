@@ -18,6 +18,7 @@ def generate_launch_description():
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('use_composition', default_value='True'),
         DeclareLaunchArgument('camera_rate', default_value='0'),
+        DeclareLaunchArgument('nav_params', default_value=str(share / 'config/nav2.yaml')),
         DeclareLaunchArgument('mission_config', default_value=str(mission / 'config/locations.yaml')),
         DeclareLaunchArgument('person_guard', default_value='false'),
         DeclareLaunchArgument('rviz', default_value='true'),
@@ -29,7 +30,7 @@ def generate_launch_description():
             PythonLaunchDescriptionSource(str(nav2 / 'launch/bringup_launch.py')),
             launch_arguments={
                 'slam': 'False', 'map': LaunchConfiguration('map'),
-                'params_file': str(share / 'config/nav2.yaml'),
+                'params_file': LaunchConfiguration('nav_params'),
                 'use_sim_time': 'true', 'autostart': 'true', 'use_composition': LaunchConfiguration('use_composition'),
             }.items()),
         Node(package='hospital_mission', executable='mission_manager',

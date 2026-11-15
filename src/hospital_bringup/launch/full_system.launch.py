@@ -8,6 +8,7 @@ from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from nav2_common.launch import RewrittenYaml
 
 
 def generate_launch_description():
@@ -18,6 +19,7 @@ def generate_launch_description():
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('vision', default_value='true'),
+        DeclareLaunchArgument('camera_rate', default_value='6'),
         DeclareLaunchArgument('person', default_value='true'),
         DeclareLaunchArgument('mission_config', default_value=str(mission / 'config/locations.yaml')),
         DeclareLaunchArgument('model', default_value=os.environ.get(
@@ -26,7 +28,10 @@ def generate_launch_description():
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(bringup / 'launch/navigation.launch.py')),
             launch_arguments=({key: LaunchConfiguration(value) for key, value in {
-                'gui': 'gui', 'rviz': 'rviz', 'person_guard': 'vision', 'mission_config': 'mission_config'}.items()} | {'camera_rate': '6', 'use_composition': 'False'}).items()),
+                'gui': 'gui', 'rviz': 'rviz', 'person_guard': 'vision', 'mission_config': 'mission_config'}.items()} | {'camera_rate': LaunchConfiguration('camera_rate'), 'use_composition': 'False',
+                                  'nav_params': RewrittenYaml(
+                                      source_file=str(bringup / 'config/nav2.yaml'), root_key=None,
+                                      param_rewrites={'default_server_timeout': '250'}, convert_types=True)}).items()),
         Node(package='hospital_vision', executable='vision', name='hospital_vision',
              parameters=[LaunchConfiguration('vision_config'), {'model_path': LaunchConfiguration('model')}],
              condition=IfCondition(LaunchConfiguration('vision')), output='screen'),

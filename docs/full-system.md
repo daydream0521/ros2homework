@@ -39,20 +39,24 @@ bash scripts/ros-env ros2 topic pub --once /mission/control std_msgs/msg/String 
 ## 实现与答辩要点
 
 - **相机到语义。** Waffle Pi 的真实 RGB 帧送入 YOLOX Nano。带框图保留 ROS 图像时间戳。语义节点把 AMCL 给出的机器人地图位置划入房间矩形区域，并记录类别、置信度、时间和当前任务阶段。巡检每个区域、每个类别保存一次最高置信度观测。观测区域是机器人所在的位置，输出没有目标地图坐标。
-- **语义到运动。** YOLOX 的人员框结合相机内参转换为 LiDAR 前向角区，在时间匹配的扫描中取稳健近距样本。该值是角区扫描距离，场景有遮挡时仍可能包含其他障碍。通过 `/speed_limit` 下发限速，近距离由任务节点取消当前 Action，取消完成后进入暂停。清空需要连续观测和对应角区 LiDAR 通行条件。恢复重发当前阶段，Nav2 控制器始终负责速度指令。
+- **语义到运动。** YOLOX 的人员框结合相机内参转换为 LiDAR 前向角区，在时间匹配的扫描中取稳健近距样本。该值是角区扫描距离，场景有遮挡时仍可能包含其他障碍。通过 `/speed_limit` 下发限速，近距离由任务节点取消当前 Action，取消完成后进入等待里程计确认停稳后发布暂停。清空需要连续观测和对应角区 LiDAR 通行条件。恢复重发当前阶段，Nav2 控制器始终负责速度指令。
 - **任务与结果。** YAML 配置四个地点及巡检路线。配送按物资区、目标病房、护士站依次执行。在病房到达时记录模拟交付。收到 Nav2 失败结果则停止后续阶段，人工取消也经同一个 Action 客户端执行。单目标仍使用原状态语义，多点任务附带阶段和区域。
 - **验收演示。** 先展示相机框和降速，接着展示 `PAUSING`、`PAUSED`、`RESUMING` 和真实到达，再展示配送阶段、巡检结果与失败分支。人员模型移除由 Gazebo 服务完成，检测和状态来自真实节点。
 
 ```bash
-# 完整系统启动时指定 person:=false。用独立的测试 ROS 域。
+# 完整系统演示使用实测配置。用独立的测试 ROS 域。
+bash scripts/ros-env ros2 launch hospital_bringup full_system.launch.py person:=false camera_rate:=8 vision_config:="$PWD/evidence/full/demo-vision.yaml"
+# 另一个同域终端等 Nav2 active 后执行
 bash scripts/ros-env python3 scripts/check_full.py nurse_station --single \
-  --deploy-person src/hospital_bringup/worlds/person.sdf --release-person \
-  --output evidence/full/screenshots --record runtime/traffic-final.avi
+  --deploy-person src/hospital_bringup/worlds/person.sdf --release-person --release-delay 0.8 \
+  --output evidence/full/screenshots --record runtime/traffic-demo.avi
 bash scripts/ros-env python3 scripts/check_full.py "deliver ward_b" \
   --output evidence/full/screenshots --record runtime/delivery.avi
 bash scripts/ros-env python3 scripts/check_full.py patrol \
   --output evidence/full/screenshots --record runtime/patrol.avi
 ```
+
+实测日志和图像见 [验收记录](../evidence/full/验收记录.md)。录制合成文件为 [演示视频](../evidence/full/hospital-full-demo.mp4)。
 
 ## 依赖与授权
 
