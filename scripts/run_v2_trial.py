@@ -19,11 +19,14 @@ def main():
     parser.add_argument('--scenario', choices=['crossing', 'blocking'])
     parser.add_argument('--timeout', type=float, default=240.)
     parser.add_argument('--early-cancel', action='store_true')
+    parser.add_argument('--urgent', choices=['ward_a', 'ward_b'])
+    parser.add_argument('--cancel-urgent', action='store_true')
     args = parser.parse_args()
     rclpy.init()
     node = rclpy.create_node('hospital_v2_trial')
     task = node.create_publisher(String, '/mission/' + ('target' if args.single else 'task'), 10)
     scenario = node.create_publisher(String, '/scenario/control', 10)
+    urgent = node.create_publisher(String, '/mission/task', 10)
     control = node.create_publisher(String, '/mission/control', 10)
     nav = ActionClient(node, NavigateToPose, '/navigate_to_pose')
     clock = node.get_clock()
@@ -33,6 +36,7 @@ def main():
     sent = False
     triggered = False
     cancelled = False
+    preempted = False
 
     def elapsed():
         return (clock.now() - begin).nanoseconds / 1e9
@@ -52,7 +56,8 @@ def main():
         while time.monotonic() < deadline:
             rclpy.spin_once(node, timeout_sec=.1)
             if not sent:
-                if not (odom and nav.server_is_ready() and task.get_subscription_count()):
+                if not (clock.now().nanoseconds > 0 and odom and nav.server_is_ready() and
+                        task.get_subscription_count()):
                     continue
                 if args.scenario and not scenario.get_subscription_count():
                     continue
@@ -66,12 +71,17 @@ def main():
                 scenario.publish(String(data='start ' + args.scenario))
                 triggered = True
                 print(f'{elapsed():.2f} INPUT start {args.scenario}', flush=True)
-            if args.early_cancel and not cancelled and elapsed() >= 5.:
+            if args.urgent and not preempted and 'ACTIVE patrol stage=2/3 area=ward_b' in statuses:
+                urgent.publish(String(data='urgent ' + args.urgent))
+                preempted = True
+                print(f'{elapsed():.2f} INPUT urgent {args.urgent}', flush=True)
+            if not cancelled and ((args.early_cancel and elapsed() >= 5.) or
+                    (args.cancel_urgent and any(s.startswith('ACTIVE urgent ') for s in statuses))):
                 control.publish(String(data='cancel'))
                 cancelled = True
                 print(f'{elapsed():.2f} INPUT cancel', flush=True)
             terminal = next((s for s in statuses if s.endswith(' ' + args.mission) and
-                             s.split(' ', 1)[0] in {'SUCCEEDED', 'ABORTED', 'CANCELED',
+                             s.split(' ', 1)[0] in {'SUCCEEDED', 'ABORTED', 'CANCELED', 'CANCELED_SUSPENDED',
                                                     'FAILED_STOP_UNCONFIRMED', 'FAILED_HANDOFF_TIMEOUT',
                                                     'BLOCKED', 'REJECTED_BY_NAV2',
                                                     'REJECTED_NAV_UNAVAILABLE'}), None)

@@ -4,6 +4,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -69,6 +70,8 @@ public:
         start(msg.data, patrol_);
       } else if (msg.data == "deliver ward_a" || msg.data == "deliver ward_b") {
         start(msg.data, {"supply_area", msg.data.substr(8), "nurse_station"});
+      } else if (dynamic_ && (msg.data == "urgent ward_a" || msg.data == "urgent ward_b")) {
+        urgent(msg.data);
       } else {
         report("REJECTED_UNKNOWN", msg.data);
       }
@@ -80,11 +83,11 @@ public:
       user_cancel_ = true;
       if (goal_) {
         cancel_goal();
-      } else if (!sending_ && !checking_path_) {
+      } else if (!sending_ && !checking_path_ && !waiting_stop_) {
         finish("CANCELED");
       }
     });
-    if (declare_parameter("person_guard", false)) {
+    if (declare_parameter("person_guard", false) || dynamic_) {
       odom_ = create_subscription<nav_msgs::msg::Odometry>(
         "/odom", rclcpp::SensorDataQoS(), [this](const nav_msgs::msg::Odometry & msg) {
           if (!waiting_stop_) {
@@ -99,6 +102,13 @@ public:
             return;
           }
           waiting_stop_ = false;
+          if (user_cancel_) {
+            finish("CANCELED");
+            return;
+          }
+          if (activate_urgent()) {
+            return;
+          }
           paused_ = true;
           report("PAUSED", label());
           if (dynamic_ && held_) {
@@ -112,6 +122,10 @@ public:
       stop_timer_ = create_wall_timer(std::chrono::milliseconds(200), [this]() {
         if (waiting_stop_ && std::chrono::steady_clock::now() > stop_deadline_) {
           finish("FAILED_STOP_UNCONFIRMED");
+        }
+        if (departure_ && held_ && goal_ && (now() - departure_started_).seconds() > 5.) {
+          departure_ = false;
+          cancel_goal();
         }
         if (dynamic_ && paused_ && held_ && !route_.empty() && !checking_path_ &&
           (!detour_active_ || !departure_) && (now() - hold_started_).seconds() >= blockage_wait_)
@@ -136,6 +150,9 @@ public:
           } else if (msg.data == "CLEAR" || msg.data == "SLOW") {
             held_ = false;
             departure_ = false;
+            if (activate_urgent()) {
+              return;
+            }
             if (was_held && paused_ && !checking_path_ && !sending_ && !goal_ && !route_.empty()) {
               report("RESUMING", label());
               send();
@@ -259,6 +276,9 @@ private:
       report("REJECTED_NAV_UNAVAILABLE", task);
       return;
     }
+    if (held_) {
+      hold_started_ = now();
+    }
     task_ = task;
     route_ = std::move(route);
     step_ = 0;
@@ -268,19 +288,92 @@ private:
     send();
   }
 
+  void urgent(const std::string & task)
+  {
+    if (!queued_urgent_.empty() || task_.rfind("urgent ", 0) == 0) {
+      report("REJECTED_BUSY", task);
+      return;
+    }
+    if (!locations_.count("supply_area") || !locations_.count(task.substr(7)) ||
+      !locations_.count("nurse_station"))
+    {
+      report("REJECTED_UNKNOWN", task);
+      return;
+    }
+    if (route_.empty()) {
+      start(task, {"supply_area", task.substr(7), "nurse_station"});
+      return;
+    }
+    queued_urgent_ = task;
+    report("URGENT_QUEUED", task);
+    if (goal_ && !held_) {
+      cancel_goal();
+    } else {
+      activate_urgent();
+    }
+  }
+
+  bool activate_urgent()
+  {
+    if (queued_urgent_.empty() || held_ || goal_ || sending_ || waiting_stop_ ||
+      checking_path_ || user_cancel_)
+    {
+      return false;
+    }
+    if (!route_.empty()) {
+      report("TASK_SUSPENDED", label());
+      suspended_ = Suspended{task_, std::move(route_), step_};
+      route_.clear();
+    }
+    auto next = std::move(queued_urgent_);
+    queued_urgent_.clear();
+    bypass_.clear();
+    detour_active_ = departure_ = have_pose_ = false;
+    last_plan_.poses.clear();
+    report("URGENT_STARTED", next);
+    start(next, {"supply_area", next.substr(7), "nurse_station"});
+    return true;
+  }
+
   void finish(const std::string & result)
   {
     report(result, task_);
     if (task_ == "patrol") {
       report("PATROL_FINISHED", result);
     }
+    const bool drop_queue = user_cancel_ || result == "FAILED_STOP_UNCONFIRMED";
     route_.clear();
+    task_.clear();
     bypass_.clear();
     detour_active_ = departure_ = have_pose_ = false;
     last_plan_.poses.clear();
     goal_.reset();
     sending_ = cancelling_ = paused_ = user_cancel_ = waiting_stop_ = false;
     region_->publish(String().set__data(""));
+    if (drop_queue) {
+      if (suspended_) {
+        report("CANCELED_SUSPENDED", suspended_->name);
+        if (suspended_->name == "patrol") {
+          report("PATROL_FINISHED", "CANCELED");
+        }
+        suspended_.reset();
+      }
+      if (!queued_urgent_.empty()) {
+        report("CANCELED_QUEUED", queued_urgent_);
+        queued_urgent_.clear();
+      }
+      return;
+    }
+    if (suspended_) {
+      task_ = std::move(suspended_->name);
+      route_ = std::move(suspended_->route);
+      step_ = suspended_->step;
+      suspended_.reset();
+      report("TASK_RESTORED", label());
+      send();
+    } else {
+      activate_urgent();
+    }
   }
 
   void cancel_goal()
@@ -289,7 +382,8 @@ private:
       return;
     }
     cancelling_ = true;
-    report(user_cancel_ ? "CANCEL_REQUESTED" : "PAUSING", label());
+    report(user_cancel_ ? "CANCEL_REQUESTED" :
+      (!held_ && !queued_urgent_.empty() ? "PREEMPTING" : "PAUSING"), label());
     client_->async_cancel_goal(goal_, [this](auto response) {
       if (response->goals_canceling.empty() && goal_) {
         report("CANCEL_NOT_ACCEPTED", label());
@@ -327,7 +421,7 @@ private:
       }
       goal_ = handle;
       report("ACTIVE", label());
-      if ((held_ && !departure_) || user_cancel_) {
+      if ((held_ && !departure_) || user_cancel_ || !queued_urgent_.empty()) {
         cancel_goal();
       }
     };
@@ -335,7 +429,7 @@ private:
       const bool requested = cancelling_;
       goal_.reset();
       cancelling_ = false;
-      if (user_cancel_) {
+      if (user_cancel_ && (!dynamic_ || result.code != rclcpp_action::ResultCode::CANCELED)) {
         finish("CANCELED");
       } else if (result.code == rclcpp_action::ResultCode::CANCELED && requested) {
         waiting_stop_ = true;
@@ -349,18 +443,20 @@ private:
             detour_active_ = false;
             report("DETOUR_COMPLETED", label());
           }
-          send();
+          if (!activate_urgent()) {
+            send();
+          }
           return;
         }
         if (task_ != route_[step_]) {
           report("ARRIVED", label());
-          if (task_.rfind("deliver ", 0) == 0 && step_ == 1) {
+          if ((task_.rfind("deliver ", 0) == 0 || task_.rfind("urgent ", 0) == 0) && step_ == 1) {
             report("DELIVERED", label());
           }
         }
         if (++step_ == route_.size()) {
           finish("SUCCEEDED");
-        } else {
+        } else if (!activate_urgent()) {
           send();
         }
       } else {
@@ -384,6 +480,14 @@ private:
     }
   }
 
+  struct Suspended
+  {
+    std::string name;
+    std::vector<std::string> route;
+    std::size_t step;
+  };
+  std::optional<Suspended> suspended_;
+  std::string queued_urgent_;
   bool dynamic_{false}, detour_enabled_{false}, checking_path_{false};
   bool detour_active_{false}, departure_{false}, have_pose_{false};
   double blockage_wait_{8.0};

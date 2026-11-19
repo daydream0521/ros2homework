@@ -66,6 +66,7 @@ class Vision(Node):
         self.image = self.scan = self.info = self.pose = None
         self.task_area = ''
         self.patrol = False
+        self.patrol_suspended = False
         self.observations = {}
         self.last_observed = {}
         self.traffic = 'CLEAR'
@@ -112,7 +113,12 @@ class Vision(Node):
         if msg.data == 'PATROL_STARTED patrol':
             self.patrol = True
             self.observations.clear()
+        elif msg.data.startswith('TASK_SUSPENDED patrol '):
+            self.patrol_suspended = True
+        elif msg.data.startswith('TASK_RESTORED patrol '):
+            self.patrol_suspended = False
         elif msg.data.startswith('PATROL_FINISHED '):
+            self.patrol_suspended = False
             report = json.dumps({'result': msg.data.split(' ', 1)[1],
                                  'findings': list(self.observations.values())})
             self.patrol_report.publish(String(data=report))
@@ -276,7 +282,7 @@ class Vision(Node):
         for item in detections:
             key = (region, item['class'])
             obs = {'stamp': self.last_frame, 'region': region, 'task_area': self.task_area, **item}
-            if self.patrol and (key not in self.observations or
+            if self.patrol and not self.patrol_suspended and (key not in self.observations or
                                 item['confidence'] > self.observations[key]['confidence']):
                 self.observations[key] = obs
             if self.last_frame - self.last_observed.get(key, -100) >= 2:

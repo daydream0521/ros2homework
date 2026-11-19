@@ -40,8 +40,9 @@ for key in RMW_IMPLEMENTATION ROS_LOCALHOST_ONLY; do
     dds+=(-e "$key=${!key}")
   fi
 done
-if [[ "$mode" != phase-a ]]; then
-  launch_args+=(mode:="$mode" pedestrian:="${V2_PEDESTRIAN:-true}" detour:="${V2_DETOUR:-true}")
+launch_args+=(mode:="$mode" pedestrian:="${V2_PEDESTRIAN:-true}" detour:="${V2_DETOUR:-true}")
+if [[ -v V2_MISSION_CONFIG ]]; then
+  launch_args+=(mission_config:="$V2_MISSION_CONFIG")
 fi
 printf -v launch '%q ' "${render[@]}" bash scripts/ros-env ros2 launch hospital_bringup dynamic_hospital.launch.py "${launch_args[@]}"
 tmux new-session -d "${dds[@]}" -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -e "QT_QPA_PLATFORM=xcb" -e GAZEBO_MODEL_DATABASE_URI= -s "$session" "$launch > $(printf '%q' "$out/system.log") 2>&1"

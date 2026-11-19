@@ -1,0 +1,31 @@
+0.00 INPUT patrol
+0.00 PATROL_STARTED patrol
+0.00 SENT patrol stage=1/3 area=ward_a
+0.00 ACTIVE patrol stage=1/3 area=ward_a
+13.00 ARRIVED patrol stage=1/3 area=ward_a
+13.00 SENT patrol stage=2/3 area=ward_b
+13.00 ACTIVE patrol stage=2/3 area=ward_b
+13.00 INPUT urgent ward_a
+13.00 URGENT_QUEUED urgent ward_a
+13.00 PREEMPTING patrol stage=2/3 area=ward_b
+13.50 TASK_SUSPENDED patrol stage=2/3 area=ward_b
+13.50 URGENT_STARTED urgent ward_a
+13.50 SENT urgent ward_a stage=1/3 area=supply_area
+13.50 ACTIVE urgent ward_a stage=1/3 area=supply_area
+36.20 ARRIVED urgent ward_a stage=1/3 area=supply_area
+36.20 SENT urgent ward_a stage=2/3 area=ward_a
+36.20 ACTIVE urgent ward_a stage=2/3 area=ward_a
+58.90 ARRIVED urgent ward_a stage=2/3 area=ward_a
+58.90 DELIVERED urgent ward_a stage=2/3 area=ward_a
+58.90 SENT urgent ward_a stage=3/3 area=nurse_station
+58.90 ACTIVE urgent ward_a stage=3/3 area=nurse_station
+106.20 ARRIVED urgent ward_a stage=3/3 area=nurse_station
+106.20 SUCCEEDED urgent ward_a
+106.20 TASK_RESTORED patrol stage=2/3 area=ward_b
+106.20 SENT patrol stage=2/3 area=ward_b
+106.20 ACTIVE patrol stage=2/3 area=ward_b
+130.30 ARRIVED patrol stage=2/3 area=ward_b
+130.30 SENT patrol stage=3/3 area=nurse_station
+130.30 ACTIVE patrol stage=3/3 area=nurse_station
+152.70 ARRIVED patrol stage=3/3 area=nurse_station
+152.70 SUCCEEDED patrol

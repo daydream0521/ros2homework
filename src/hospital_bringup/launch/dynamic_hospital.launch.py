@@ -13,6 +13,7 @@ def generate_launch_description():
     share = Path(get_package_share_directory('hospital_bringup'))
     mission = Path(get_package_share_directory('hospital_mission'))
     return LaunchDescription([
+        DeclareLaunchArgument('mission_config', default_value=str(mission / 'config/locations_dynamic.yaml')),
         DeclareLaunchArgument('mode', default_value='v2', choices=['baseline', 'v2']),
         DeclareLaunchArgument('detour', default_value='true'),
         DeclareLaunchArgument('camera_rate', default_value='4'),
@@ -26,7 +27,7 @@ def generate_launch_description():
             launch_arguments={'gui': LaunchConfiguration('gui'), 'rviz': LaunchConfiguration('rviz'),
                               'vision': LaunchConfiguration('vision'), 'person': 'false',
                               'camera_rate': LaunchConfiguration('camera_rate'), 'camera_width': '480',
-                              'mission_config': str(mission / 'config/locations_dynamic.yaml'),
+                              'mission_config': LaunchConfiguration('mission_config'),
                               'dynamic_passage': PythonExpression(["'", LaunchConfiguration('mode'), "' == 'v2'"]),
                               'detour_enabled': LaunchConfiguration('detour'),
                               'map': str(share / 'maps/hospital_dynamic.yaml'),
