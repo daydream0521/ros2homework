@@ -11,7 +11,7 @@ def summarize(folder):
     commands = [e for e in data if e['kind'] == 'mission']
     first = next((e['t'] for e in commands if e['status'].startswith(('SENT ', 'PAUSED '))), None)
     terminal = [e for e in commands if e['status'].split()[0] in
-                ('SUCCEEDED', 'ABORTED', 'CANCELED', 'BLOCKED', 'FAILED_HANDOFF_TIMEOUT')]
+                ('SUCCEEDED', 'ABORTED', 'CANCELED', 'CANCELED_SUSPENDED', 'BLOCKED', 'FAILED_HANDOFF_TIMEOUT')]
     end = terminal[-1]['t'] if terminal else data[-1]['t']
     samples = [e for e in data if e['kind'] == 'sample' and
                (first is None or first <= e['t'] <= end)]
@@ -27,12 +27,16 @@ def summarize(folder):
         elif paused is not None and state in ('RESUMING', 'DETOUR_STARTED', 'BLOCKED', 'CANCELED'):
             waits.append(row['t'] - paused)
             paused = None
+    if paused is not None:
+        waits.append(end - paused)
     return dict(
         result=terminal[-1]['status'] if terminal else 'no mission terminal observed',
         duration_s=round(end-first, 2) if first is not None and terminal else None,
         min_center_distance_m=min((round(e['center_distance'], 3) for e in close), default=None),
         lidar_agreement_samples=len(near_scan),
         lethal_grid_samples=sum(e.get('local_cost_near_person') == 100 for e in near_scan),
+        person_x_span_m=round(max(e['person'][0] for e in close)-min(e['person'][0] for e in close), 3)
+        if close else None,
         person_y_span_m=round(max(e['person'][1] for e in close)-min(e['person'][1] for e in close), 3)
         if close else None,
         pauses=sum(e['status'].startswith('PAUSED ') for e in commands),

@@ -1,0 +1,18 @@
+0.00 INPUT patrol
+0.00 PATROL_STARTED patrol
+0.10 SENT patrol stage=1/3 area=ward_a
+0.10 ACTIVE patrol stage=1/3 area=ward_a
+12.90 ARRIVED patrol stage=1/3 area=ward_a
+12.90 SENT patrol stage=2/3 area=ward_b
+12.90 ACTIVE patrol stage=2/3 area=ward_b
+12.90 INPUT urgent ward_a
+12.90 URGENT_QUEUED urgent ward_a
+12.90 PREEMPTING patrol stage=2/3 area=ward_b
+13.40 TASK_SUSPENDED patrol stage=2/3 area=ward_b
+13.40 URGENT_STARTED urgent ward_a
+13.40 SENT urgent ward_a stage=1/3 area=supply_area
+13.40 ACTIVE urgent ward_a stage=1/3 area=supply_area
+13.40 INPUT cancel
+13.40 CANCEL_REQUESTED urgent ward_a stage=1/3 area=supply_area
+13.50 CANCELED urgent ward_a
+13.50 CANCELED_SUSPENDED patrol

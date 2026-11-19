@@ -15,11 +15,13 @@ class Pedestrian(Node):
         self.delay = self.declare_parameter('start_delay', 0.).value
         self.routes = {name: self.declare_parameter(name, [0., 0., 0., 0.]).value
                        for name in ('crossing', 'blocking')}
-        self.route = self.routes['crossing']
+        self.selected = 'crossing'
+        self.route = self.routes[self.selected]
+        self.position = tuple(self.route[:2])
         self.elapsed = 0.
         self.last_time = self.get_clock().now()
         self.running = False
-        self.dirty = False
+        self.dirty = True
         self.pending = None
         self.client = self.create_client(SetEntityState, '/gazebo/set_entity_state')
         self.status = self.create_publisher(String, '/scenario/status', 10)
@@ -33,13 +35,18 @@ class Pedestrian(Node):
     def control(self, msg):
         command = msg.data.split()
         if len(command) == 2 and command[0] == 'start' and command[1] in self.routes:
-            self.route = self.routes[command[1]]
+            self.selected = command[1]
+            self.route = self.routes[self.selected]
             self.elapsed, self.running, self.dirty = 0., True, True
         elif command == ['pause']:
             self.running = False
         elif command == ['resume']:
             self.running = True
+        elif command == ['release']:
+            self.route = (*self.position, *self.routes['crossing'][2:])
+            self.elapsed, self.running, self.dirty = self.delay, True, True
         elif command == ['reset']:
+            self.route = self.routes[self.selected]
             self.elapsed, self.running, self.dirty = 0., False, True
         else:
             self.report('UNKNOWN ' + msg.data)
@@ -64,11 +71,11 @@ class Pedestrian(Node):
         self.last_time = now
         x0, y0, x1, y1 = self.route
         duration = math.hypot(x1-x0, y1-y0) / self.speed
-        fraction = min(1., max(0., (self.elapsed - self.delay) / duration))
+        fraction = min(1., max(0., (self.elapsed - self.delay) / duration)) if duration else 1.
         req = SetEntityState.Request()
         req.state.name = 'hospital_pedestrian'
-        req.state.pose.position.x = x0 + fraction * (x1-x0)
-        req.state.pose.position.y = y0 + fraction * (y1-y0)
+        self.position = (x0 + fraction * (x1-x0), y0 + fraction * (y1-y0))
+        req.state.pose.position.x, req.state.pose.position.y = self.position
         req.state.pose.orientation.z = 1.
         self.pending = self.client.call_async(req)
         self.dirty = False

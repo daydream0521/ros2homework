@@ -33,7 +33,7 @@ class Observer(Node):
         self.video = None
         self.tf = {}
         self.camera_at = None
-        self.image_events = set()
+        self.image_events = {}
         self.create_subscription(ModelStates, '/gazebo/model_states', self.models_cb, qos_profile_sensor_data)
         self.create_subscription(Odometry, '/odom', self.odom_cb, qos_profile_sensor_data)
         self.create_subscription(LaserScan, '/scan', self.scan_cb, qos_profile_sensor_data)
@@ -74,7 +74,7 @@ class Observer(Node):
     def mission_cb(self, msg):
         self.phase = msg.data
         self.write('mission', status=msg.data)
-        self.image_events.add(msg.data.split()[0])
+        self.image_events[msg.data.split()[0]] = msg.data
 
     def scenario_cb(self, msg):
         self.scenario = msg.data
@@ -83,7 +83,7 @@ class Observer(Node):
     def detections_cb(self, msg):
         data = json.loads(msg.data)
         if self.traffic != data['traffic']:
-            self.image_events.add('TRAFFIC_' + data['traffic'])
+            self.image_events['TRAFFIC_' + data['traffic']] = 'TRAFFIC ' + data['traffic']
         self.traffic = data['traffic']
         self.write('vision', detections=data['detections'], distance=data['front_scan_m'], traffic=self.traffic)
 
@@ -133,10 +133,14 @@ class Observer(Node):
             self.video = cv2.VideoWriter(str(self.output / 'camera.avi'),
                                         cv2.VideoWriter_fourcc(*'MJPG'), 5., (640, 480))
         self.video.write(frame)
-        for name in self.image_events:
+        for name, event in self.image_events.items():
             path = self.output / f'{name}.png'
             if not path.exists():
-                cv2.imwrite(str(path), frame)
+                snapshot = frame.copy()
+                cv2.rectangle(snapshot, (0, 427), (640, 452), (25, 25, 25), -1)
+                cv2.putText(snapshot, event[:94], (8, 449), cv2.FONT_HERSHEY_SIMPLEX,
+                            .45, (255,255,255), 1)
+                cv2.imwrite(str(path), snapshot)
         self.image_events.clear()
 
     def close(self):

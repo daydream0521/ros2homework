@@ -40,11 +40,20 @@ for key in RMW_IMPLEMENTATION ROS_LOCALHOST_ONLY; do
     dds+=(-e "$key=${!key}")
   fi
 done
-launch_args+=(mode:="$mode" pedestrian:="${V2_PEDESTRIAN:-true}" detour:="${V2_DETOUR:-true}")
-if [[ -v V2_MISSION_CONFIG ]]; then
-  launch_args+=(mission_config:="$V2_MISSION_CONFIG")
+if [[ "$mode" == original ]]; then
+  entry=full_system.launch.py
+  launch_args+=(person:=false)
+else
+  entry=dynamic_hospital.launch.py
+  launch_args+=(mode:="$mode" pedestrian:="${V2_PEDESTRIAN:-true}" detour:="${V2_DETOUR:-true}")
+  if [[ -v V2_MISSION_CONFIG ]]; then
+    launch_args+=(mission_config:="$V2_MISSION_CONFIG")
+  fi
+  if [[ -v V2_PEDESTRIAN_CONFIG ]]; then
+    launch_args+=(pedestrian_config:="$V2_PEDESTRIAN_CONFIG")
+  fi
 fi
-printf -v launch '%q ' "${render[@]}" bash scripts/ros-env ros2 launch hospital_bringup dynamic_hospital.launch.py "${launch_args[@]}"
+printf -v launch '%q ' "${render[@]}" bash scripts/ros-env ros2 launch hospital_bringup "$entry" "${launch_args[@]}"
 tmux new-session -d "${dds[@]}" -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -e "QT_QPA_PLATFORM=xcb" -e GAZEBO_MODEL_DATABASE_URI= -s "$session" "$launch > $(printf '%q' "$out/system.log") 2>&1"
 for _ in $(seq 1 60); do
   if grep -q 'lifecycle_manager_navigation.*Managed nodes are active' "$out/system.log" &&

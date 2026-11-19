@@ -103,3 +103,8 @@ Nav2 使用半径 0.23 m、膨胀半径 0.48 m 和最高前进速度 0.26 m/s。
 ## 55 秒演示录制
 
 在 Ubuntu 图形桌面先打开导航、Gazebo 窗口和状态终端，等 Nav2 进入 active。安装 FFmpeg 后执行 `bash scripts/record_demo.sh`。录制使用 X11 桌面，55 秒自动结束。录制开始后立即发布 `nurse_station`，保留路径绕过橙色推车及状态变为 `SUCCEEDED` 的画面。发布前可用约 3 秒展示 Gazebo 全景，切到 RViz 后保持运行画面，再切到状态终端。若还需展示建图，可将实测建图窗口的短片段剪入，总时长控制在 60 秒以内。
+
+
+## 动态医院 V2
+
+V2 启动入口为 `dynamic_hospital.launch.py`。独立场景增加北侧连接通道和可连续移动的行人。任务节点支持受阻等待与绕行、紧急配送抢占、巡检断点恢复和交付确认。运行命令、接口和实验复现方法见 [V2 使用说明](docs/dynamic-hospital-v2.md)，实测结果见 [V2 验收记录](evidence/v2/验收记录.md)。

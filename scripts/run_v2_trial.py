@@ -19,6 +19,7 @@ def main():
     parser.add_argument('--scenario', choices=['crossing', 'blocking'])
     parser.add_argument('--trigger-x', type=float, default=-4.06)
     parser.add_argument('--scenario-when-active')
+    parser.add_argument('--release-after-stop', action='store_true')
     parser.add_argument('--timeout', type=float, default=240.)
     parser.add_argument('--early-cancel', action='store_true')
     parser.add_argument('--urgent', choices=['ward_a', 'ward_b'])
@@ -42,6 +43,8 @@ def main():
     triggered = False
     cancelled = False
     preempted = False
+    release_at = None
+    released = False
     confirmed = set()
     confirmation_due = {}
 
@@ -82,6 +85,13 @@ def main():
                 scenario.publish(String(data='start ' + args.scenario))
                 triggered = True
                 print(f'{elapsed():.2f} INPUT start {args.scenario}', flush=True)
+            if args.release_after_stop and triggered and not released:
+                if release_at is None and any(s.startswith('PAUSED ') for s in statuses):
+                    release_at = elapsed() + 1.5
+                if release_at is not None and elapsed() >= release_at:
+                    scenario.publish(String(data='release'))
+                    released = True
+                    print(f'{elapsed():.2f} INPUT release', flush=True)
             if args.urgent and not preempted and 'ACTIVE patrol stage=2/3 area=ward_b' in statuses:
                 urgent.publish(String(data='urgent ' + args.urgent))
                 preempted = True
