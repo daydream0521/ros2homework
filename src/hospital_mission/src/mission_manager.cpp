@@ -45,6 +45,7 @@ public:
     }
     dynamic_ = declare_parameter("dynamic_passage", false);
     detour_enabled_ = declare_parameter("detour_enabled", false);
+    confirmation_timeout_ = declare_parameter("confirmation_timeout_s", 18.0);
     blockage_wait_ = declare_parameter("blockage_wait_s", 8.0);
     detour_route_ = declare_parameter("detour_route", std::vector<std::string>{});
     if (dynamic_) {
@@ -77,7 +78,14 @@ public:
       }
     });
     control_ = create_subscription<String>("/mission/control", 10, [this](const String & msg) {
-      if (msg.data != "cancel" || route_.empty() || user_cancel_) {
+      if (msg.data != "cancel" || user_cancel_) {
+        return;
+      }
+      if (route_.empty()) {
+        if (!queued_urgent_.empty()) {
+          report("CANCELED_QUEUED", queued_urgent_);
+          queued_urgent_.clear();
+        }
         return;
       }
       user_cancel_ = true;
@@ -87,6 +95,18 @@ public:
         finish("CANCELED");
       }
     });
+    if (dynamic_) {
+      confirmation_ = create_subscription<String>("/mission/confirm", 10,
+        [this](const String & msg) {
+          if (handoff_ticket_.empty() || msg.data != handoff_ticket_ || now() >= handoff_deadline_) {
+            report("CONFIRMATION_REJECTED", msg.data);
+            return;
+          }
+          report("CONFIRMATION_ACCEPTED", label() + " ticket=" + handoff_ticket_);
+          report("DELIVERED", label());
+          leave_handoff(false);
+        });
+    }
     if (declare_parameter("person_guard", false) || dynamic_) {
       odom_ = create_subscription<nav_msgs::msg::Odometry>(
         "/odom", rclcpp::SensorDataQoS(), [this](const nav_msgs::msg::Odometry & msg) {
@@ -123,6 +143,10 @@ public:
         if (waiting_stop_ && std::chrono::steady_clock::now() > stop_deadline_) {
           finish("FAILED_STOP_UNCONFIRMED");
         }
+        if (!handoff_ticket_.empty() && now() >= handoff_deadline_) {
+          report("HANDOFF_TIMEOUT", label() + " ticket=" + handoff_ticket_);
+          leave_handoff(true);
+        }
         if (departure_ && held_ && goal_ && (now() - departure_started_).seconds() > 5.) {
           departure_ = false;
           cancel_goal();
@@ -143,7 +167,8 @@ public:
             }
             if (goal_ && !departure_) {
               cancel_goal();
-            } else if (!route_.empty() && !sending_ && !waiting_stop_ && !was_held) {
+            } else if (!route_.empty() && !sending_ && !waiting_stop_ && !was_held &&
+            handoff_ticket_.empty()) {
               report("PAUSED", label());
               paused_ = true;
             }
@@ -153,7 +178,8 @@ public:
             if (activate_urgent()) {
               return;
             }
-            if (was_held && paused_ && !checking_path_ && !sending_ && !goal_ && !route_.empty()) {
+            if (was_held && paused_ && !checking_path_ && !sending_ && !goal_ && !route_.empty() &&
+              handoff_ticket_.empty()) {
               report("RESUMING", label());
               send();
             }
@@ -268,7 +294,7 @@ private:
         return;
       }
     }
-    if (!route_.empty()) {
+    if (!route_.empty() || !queued_urgent_.empty()) {
       report("REJECTED_BUSY", task);
       return;
     }
@@ -286,6 +312,23 @@ private:
       report("PATROL_STARTED", task_);
     }
     send();
+  }
+
+  void begin_handoff()
+  {
+    handoff_deadline_ = now() + rclcpp::Duration::from_seconds(confirmation_timeout_);
+    handoff_ticket_ = std::to_string(now().nanoseconds()) + "-" + std::to_string(++handoff_number_);
+    report("AWAITING_CONFIRMATION", label() + " ticket=" + handoff_ticket_);
+  }
+
+  void leave_handoff(bool timed_out)
+  {
+    handoff_ticket_.clear();
+    handoff_timed_out_ = timed_out;
+    ++step_;
+    if (!activate_urgent()) {
+      send();
+    }
   }
 
   void urgent(const std::string & task)
@@ -322,9 +365,11 @@ private:
     }
     if (!route_.empty()) {
       report("TASK_SUSPENDED", label());
-      suspended_ = Suspended{task_, std::move(route_), step_};
+      suspended_ = Suspended{task_, std::move(route_), step_, handoff_timed_out_};
       route_.clear();
     }
+    handoff_ticket_.clear();
+    handoff_timed_out_ = false;
     auto next = std::move(queued_urgent_);
     queued_urgent_.clear();
     bypass_.clear();
@@ -341,6 +386,8 @@ private:
     if (task_ == "patrol") {
       report("PATROL_FINISHED", result);
     }
+    handoff_ticket_.clear();
+    handoff_timed_out_ = false;
     const bool drop_queue = user_cancel_ || result == "FAILED_STOP_UNCONFIRMED";
     route_.clear();
     task_.clear();
@@ -368,6 +415,7 @@ private:
       task_ = std::move(suspended_->name);
       route_ = std::move(suspended_->route);
       step_ = suspended_->step;
+      handoff_timed_out_ = suspended_->handoff_timed_out;
       suspended_.reset();
       report("TASK_RESTORED", label());
       send();
@@ -451,11 +499,17 @@ private:
         if (task_ != route_[step_]) {
           report("ARRIVED", label());
           if ((task_.rfind("deliver ", 0) == 0 || task_.rfind("urgent ", 0) == 0) && step_ == 1) {
+            if (dynamic_) {
+              if (!activate_urgent()) {
+                begin_handoff();
+              }
+              return;
+            }
             report("DELIVERED", label());
           }
         }
         if (++step_ == route_.size()) {
-          finish("SUCCEEDED");
+          finish(handoff_timed_out_ ? "FAILED_HANDOFF_TIMEOUT" : "SUCCEEDED");
         } else if (!activate_urgent()) {
           send();
         }
@@ -485,9 +539,15 @@ private:
     std::string name;
     std::vector<std::string> route;
     std::size_t step;
+    bool handoff_timed_out;
   };
   std::optional<Suspended> suspended_;
-  std::string queued_urgent_;
+  std::string queued_urgent_, handoff_ticket_;
+  bool handoff_timed_out_{false};
+  double confirmation_timeout_{18.0};
+  unsigned handoff_number_{0};
+  rclcpp::Time handoff_deadline_{0, 0, RCL_ROS_TIME};
+  rclcpp::Subscription<String>::SharedPtr confirmation_;
   bool dynamic_{false}, detour_enabled_{false}, checking_path_{false};
   bool detour_active_{false}, departure_{false}, have_pose_{false};
   double blockage_wait_{8.0};

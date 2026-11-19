@@ -17,31 +17,41 @@ def main():
     parser.add_argument('mission')
     parser.add_argument('--single', action='store_true')
     parser.add_argument('--scenario', choices=['crossing', 'blocking'])
+    parser.add_argument('--trigger-x', type=float, default=-4.06)
+    parser.add_argument('--scenario-when-active')
     parser.add_argument('--timeout', type=float, default=240.)
     parser.add_argument('--early-cancel', action='store_true')
     parser.add_argument('--urgent', choices=['ward_a', 'ward_b'])
     parser.add_argument('--cancel-urgent', action='store_true')
+    parser.add_argument('--confirm', action='store_true')
     args = parser.parse_args()
     rclpy.init()
     node = rclpy.create_node('hospital_v2_trial')
     task = node.create_publisher(String, '/mission/' + ('target' if args.single else 'task'), 10)
     scenario = node.create_publisher(String, '/scenario/control', 10)
     urgent = node.create_publisher(String, '/mission/task', 10)
+    confirm = node.create_publisher(String, '/mission/confirm', 10)
     control = node.create_publisher(String, '/mission/control', 10)
     nav = ActionClient(node, NavigateToPose, '/navigate_to_pose')
     clock = node.get_clock()
     node.set_parameters([rclpy.parameter.Parameter('use_sim_time', value=True)])
     statuses, odom = [], None
+    active = None
     begin = clock.now()
     sent = False
     triggered = False
     cancelled = False
     preempted = False
+    confirmed = set()
+    confirmation_due = {}
 
     def elapsed():
         return (clock.now() - begin).nanoseconds / 1e9
 
     def status(msg):
+        nonlocal active
+        if msg.data.startswith('ACTIVE '):
+            active = msg.data[7:]
         statuses.append(msg.data)
         print(f'{elapsed():.2f} {msg.data}', flush=True)
 
@@ -66,7 +76,8 @@ def main():
                 sent = True
                 print(f'0.00 INPUT {args.mission}', flush=True)
             if (args.scenario and not triggered and odom and
-                    odom.pose.pose.position.x >= -4.06 and math.hypot(
+                    (args.scenario_when_active is None or active == args.scenario_when_active) and
+                    odom.pose.pose.position.x >= args.trigger_x and math.hypot(
                         odom.twist.twist.linear.x, odom.twist.twist.linear.y) >= .10):
                 scenario.publish(String(data='start ' + args.scenario))
                 triggered = True
@@ -80,6 +91,15 @@ def main():
                 control.publish(String(data='cancel'))
                 cancelled = True
                 print(f'{elapsed():.2f} INPUT cancel', flush=True)
+            if args.confirm and confirm.get_subscription_count():
+                for state in statuses:
+                    if state.startswith('AWAITING_CONFIRMATION '):
+                        ticket = state.split('ticket=', 1)[1]
+                        due = confirmation_due.setdefault(ticket, elapsed() + 2.)
+                        if ticket not in confirmed and elapsed() >= due:
+                            confirm.publish(String(data=ticket))
+                            confirmed.add(ticket)
+                            print(f'{elapsed():.2f} INPUT confirmation {ticket}', flush=True)
             terminal = next((s for s in statuses if s.endswith(' ' + args.mission) and
                              s.split(' ', 1)[0] in {'SUCCEEDED', 'ABORTED', 'CANCELED', 'CANCELED_SUSPENDED',
                                                     'FAILED_STOP_UNCONFIRMED', 'FAILED_HANDOFF_TIMEOUT',
