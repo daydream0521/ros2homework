@@ -16,6 +16,8 @@ def generate_launch_description():
     vision = Path(get_package_share_directory('hospital_vision'))
     mission = Path(get_package_share_directory('hospital_mission'))
     actions = [
+        DeclareLaunchArgument('world', default_value=str(bringup / 'worlds/hospital.world')),
+        DeclareLaunchArgument('map', default_value=str(bringup / 'maps/hospital.yaml')),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('vision', default_value='true'),
@@ -28,7 +30,7 @@ def generate_launch_description():
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(bringup / 'launch/navigation.launch.py')),
             launch_arguments=({key: LaunchConfiguration(value) for key, value in {
-                'gui': 'gui', 'rviz': 'rviz', 'person_guard': 'vision', 'mission_config': 'mission_config'}.items()} | {'camera_rate': LaunchConfiguration('camera_rate'), 'use_composition': 'False',
+                'gui': 'gui', 'rviz': 'rviz', 'world': 'world', 'map': 'map', 'person_guard': 'vision', 'mission_config': 'mission_config'}.items()} | {'camera_rate': LaunchConfiguration('camera_rate'), 'use_composition': 'False',
                                   'nav_params': RewrittenYaml(
                                       source_file=str(bringup / 'config/nav2.yaml'), root_key=None,
                                       param_rewrites={'default_server_timeout': '250'}, convert_types=True)}).items()),

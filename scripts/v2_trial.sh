@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+out=$(realpath -m "$1")
+mode=$2
+shift 2
+mkdir -p "$out"
+export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-117}"
+export GAZEBO_MODEL_DATABASE_URI=
+gui=${V2_GUI:-false}
+rviz=${V2_RVIZ:-false}
+desktop="$HOME/ros2_ws/experiment2_results/scripts/desktop_exec.py"
+if [[ -f "$desktop" ]]; then
+  export QT_QPA_PLATFORM=xcb
+  render=(python3 "$desktop")
+else
+  render=()
+fi
+session="hospital-v2-$ROS_DOMAIN_ID"
+if tmux has-session -t "=$session" 2>/dev/null; then
+  echo "Experiment session $session already exists" >&2
+  exit 1
+fi
+stop() {
+  for name in "$session-observe" "$session"; do
+    tmux send-keys -t "$name":0.0 C-c 2>/dev/null || true
+  done
+  for _ in $(seq 1 12); do
+    if ! tmux has-session -t "=$session" 2>/dev/null; then
+      return
+    fi
+    sleep 1
+  done
+}
+trap stop EXIT
+launch_args=(gui:="$gui" rviz:="$rviz")
+if [[ "$mode" != phase-a ]]; then
+  launch_args+=(mode:="$mode" pedestrian:="${V2_PEDESTRIAN:-true}" detour:="${V2_DETOUR:-true}")
+fi
+printf -v launch '%q ' "${render[@]}" bash scripts/ros-env ros2 launch hospital_bringup dynamic_hospital.launch.py "${launch_args[@]}"
+tmux new-session -d -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -e "QT_QPA_PLATFORM=xcb" -e GAZEBO_MODEL_DATABASE_URI= -s "$session" "$launch > $(printf '%q' "$out/system.log") 2>&1"
+for _ in $(seq 1 60); do
+  if grep -q 'lifecycle_manager_navigation.*Managed nodes are active' "$out/system.log" &&
+     grep -q 'Loaded .*CPU' "$out/system.log"; then
+    break
+  fi
+  if ! tmux has-session -t "=$session" 2>/dev/null; then
+    tail -40 "$out/system.log"
+    exit 1
+  fi
+  sleep 1
+done
+grep -q 'lifecycle_manager_navigation.*Managed nodes are active' "$out/system.log"
+grep -q 'Loaded .*CPU' "$out/system.log"
+printf -v observe '%q ' bash scripts/ros-env python3 -u scripts/observe_v2.py "$out"
+tmux new-session -d -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -s "$session-observe" "$observe > $(printf '%q' "$out/observer.log") 2>&1"
+sleep 4
+bash scripts/ros-env python3 -u scripts/run_v2_trial.py "$@" > "$out/trial.log" 2>&1
+sleep 2

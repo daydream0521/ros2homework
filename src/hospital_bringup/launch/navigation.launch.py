@@ -15,6 +15,7 @@ def generate_launch_description():
     nav2 = Path(get_package_share_directory('nav2_bringup'))
     mission = Path(get_package_share_directory('hospital_mission'))
     return LaunchDescription([
+        DeclareLaunchArgument('world', default_value=str(share / 'worlds/hospital.world')),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('use_composition', default_value='True'),
         DeclareLaunchArgument('camera_rate', default_value='0'),
@@ -25,7 +26,7 @@ def generate_launch_description():
         DeclareLaunchArgument('map', default_value=str(share / 'maps/hospital.yaml')),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(share / 'launch/simulation.launch.py')),
-            launch_arguments={'gui': LaunchConfiguration('gui'), 'camera_rate': LaunchConfiguration('camera_rate')}.items()),
+            launch_arguments={'gui': LaunchConfiguration('gui'), 'camera_rate': LaunchConfiguration('camera_rate'), 'world': LaunchConfiguration('world')}.items()),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(nav2 / 'launch/bringup_launch.py')),
             launch_arguments={

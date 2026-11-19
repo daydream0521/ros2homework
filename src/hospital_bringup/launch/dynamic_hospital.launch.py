@@ -1,0 +1,32 @@
+from pathlib import Path
+
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.conditions import IfCondition
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+
+
+def generate_launch_description():
+    share = Path(get_package_share_directory('hospital_bringup'))
+    return LaunchDescription([
+        DeclareLaunchArgument('gui', default_value='true'),
+        DeclareLaunchArgument('rviz', default_value='true'),
+        DeclareLaunchArgument('vision', default_value='true'),
+        DeclareLaunchArgument('pedestrian', default_value='true'),
+        DeclareLaunchArgument('pedestrian_config', default_value=str(share / 'config/pedestrian.yaml')),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(str(share / 'launch/full_system.launch.py')),
+            launch_arguments={'gui': LaunchConfiguration('gui'), 'rviz': LaunchConfiguration('rviz'),
+                              'vision': LaunchConfiguration('vision'), 'person': 'false',
+                              'map': str(share / 'maps/hospital_dynamic.yaml'),
+                              'world': str(share / 'worlds/hospital_dynamic.world')}.items()),
+        Node(package='gazebo_ros', executable='spawn_entity.py',
+             arguments=['-entity', 'hospital_pedestrian', '-file', str(share / 'worlds/pedestrian.sdf')],
+             condition=IfCondition(LaunchConfiguration('pedestrian')), output='screen'),
+        Node(package='hospital_bringup', executable='pedestrian', name='hospital_pedestrian',
+             parameters=[LaunchConfiguration('pedestrian_config')],
+             condition=IfCondition(LaunchConfiguration('pedestrian')), output='screen'),
+    ])

@@ -12,11 +12,12 @@ from launch_ros.actions import Node
 def generate_launch_description():
     share = Path(get_package_share_directory('hospital_bringup'))
     return LaunchDescription([
+        DeclareLaunchArgument('world', default_value=str(share / 'worlds/hospital.world')),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('rviz', default_value='true'),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(share / 'launch/simulation.launch.py')),
-            launch_arguments={'gui': LaunchConfiguration('gui')}.items()),
+            launch_arguments={'gui': LaunchConfiguration('gui'), 'world': LaunchConfiguration('world')}.items()),
         Node(package='slam_toolbox', executable='async_slam_toolbox_node',
              name='slam_toolbox', parameters=[str(share / 'config/slam.yaml'),
                                              {'use_sim_time': True}], output='screen'),

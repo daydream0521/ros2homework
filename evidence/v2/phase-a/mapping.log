@@ -1,0 +1,51 @@
+[INFO] [launch]: All log files can be found below /home/ros2/.ros/log/2026-11-19-23-14-15-083331-ros2-virtual-machine-2703
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [2716]
+[INFO] [robot_state_publisher-2]: process started with pid [2718]
+[INFO] [spawn_entity.py-3]: process started with pid [2720]
+[INFO] [async_slam_toolbox_node-4]: process started with pid [2722]
+[robot_state_publisher-2] [INFO] [1795101258.543429875] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1795101258.543622780] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1795101258.543644956] [robot_state_publisher]: got segment base_scan
+[robot_state_publisher-2] [INFO] [1795101258.543653614] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1795101258.543661019] [robot_state_publisher]: got segment camera_rgb_frame
+[robot_state_publisher-2] [INFO] [1795101258.543668013] [robot_state_publisher]: got segment camera_rgb_optical_frame
+[robot_state_publisher-2] [INFO] [1795101258.543675629] [robot_state_publisher]: got segment caster_back_left_link
+[robot_state_publisher-2] [INFO] [1795101258.543682683] [robot_state_publisher]: got segment caster_back_right_link
+[robot_state_publisher-2] [INFO] [1795101258.543689387] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-2] [INFO] [1795101258.543696371] [robot_state_publisher]: got segment wheel_left_link
+[robot_state_publisher-2] [INFO] [1795101258.543703195] [robot_state_publisher]: got segment wheel_right_link
+[async_slam_toolbox_node-4] [INFO] [1795101258.683875364] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[spawn_entity.py-3] [INFO] [1795101259.697540758] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1795101259.701866483] [spawn_entity]: Loading entity XML from file /home/ros2/hospital_robot_ws/upstream/opt/ros/humble/share/turtlebot3_gazebo/models/turtlebot3_waffle_pi/model.sdf
+[spawn_entity.py-3] [INFO] [1795101259.708518584] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1795101259.709041888] [spawn_entity]: Waiting for service /spawn_entity
+[gzserver-1] [INFO] [1795101260.941559156] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1795101260.943582817] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1795101261.034322609] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1795101261.377559415] [turtlebot3_imu]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+[spawn_entity.py-3] [INFO] [1795101261.668947955] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [waffle_pi]
+[gzserver-1] [INFO] [1795101261.708629195] [turtlebot3_diff_drive]: Wheel pair 1 separation set to [0.287000m]
+[gzserver-1] [INFO] [1795101261.708937017] [turtlebot3_diff_drive]: Wheel pair 1 diameter set to [0.066000m]
+[gzserver-1] [INFO] [1795101261.715174853] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+[gzserver-1] [INFO] [1795101261.723983915] [turtlebot3_diff_drive]: Advertise odometry on [/odom]
+[gzserver-1] [INFO] [1795101261.733324462] [turtlebot3_diff_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[gzserver-1] [INFO] [1795101261.788750719] [turtlebot3_joint_state]: Going to publish joint [wheel_left_joint]
+[gzserver-1] [INFO] [1795101261.791981757] [turtlebot3_joint_state]: Going to publish joint [wheel_right_joint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 2720]
+[async_slam_toolbox_node-4] [WARN] [1795101262.016811130] [slam_toolbox]: minimum laser range setting (0.0 m) exceeds the capabilities of the used Lidar (0.1 m)
+[async_slam_toolbox_node-4] Info: clipped range threshold to be within minimum and maximum range!
+[async_slam_toolbox_node-4] Registering sensor: [Custom Described Lidar]
+[async_slam_toolbox_node-4] WARNING: Logging before InitGoogleLogging() is written to STDERR
+[async_slam_toolbox_node-4] W1119 23:16:47.096604  2755 preprocessor.cc:62] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 2.  Bounding to maximum number available.
+[async_slam_toolbox_node-4] W1119 23:16:47.866303  2755 preprocessor.cc:62] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 2.  Bounding to maximum number available.
+[async_slam_toolbox_node-4] W1119 23:16:50.504465  2755 preprocessor.cc:62] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 2.  Bounding to maximum number available.
+[async_slam_toolbox_node-4] W1119 23:17:55.144378  2755 preprocessor.cc:62] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 2.  Bounding to maximum number available.
+[async_slam_toolbox_node-4] W1119 23:18:06.803957  2755 preprocessor.cc:62] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 2.  Bounding to maximum number available.
+[async_slam_toolbox_node-4] W1119 23:18:14.859944  2755 preprocessor.cc:62] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 2.  Bounding to maximum number available.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[async_slam_toolbox_node-4] [INFO] [1795101536.127932010] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1795101536.129629143] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 2718]
+[INFO] [async_slam_toolbox_node-4]: process has finished cleanly [pid 2722]
+[INFO] [gzserver-1]: process has finished cleanly [pid 2716]

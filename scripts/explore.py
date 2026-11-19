@@ -1,4 +1,5 @@
 """Drive the simulated robot through the hospital using odometry feedback."""
+import argparse
 import math
 import time
 
@@ -12,6 +13,9 @@ def wrap(angle):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--north-link', action='store_true')
+    args = parser.parse_args()
     rclpy.init()
     node = rclpy.create_node('hospital_explorer')
     pub = node.create_publisher(Twist, '/cmd_vel', 10)
@@ -38,6 +42,8 @@ def main():
             (3.6, 2.55), (3.6, -2.55), (2.0, -2.55), (3.6, -2.55),
             (3.6, -.86), (-3.6, -.86), (-4.5, 0),
         ]
+        if args.north_link:
+            route[3:3] = [(2.0, 2.55), (-2.0, 2.55)]
         for x, y in route:
             deadline = time.monotonic()+100
             while time.monotonic() < deadline:

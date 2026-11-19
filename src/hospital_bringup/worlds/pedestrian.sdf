@@ -1,0 +1,16 @@
+<sdf version="1.6">
+  <model name="hospital_pedestrian">
+    <pose>-2.35 1.1 0 0 0 3.14159</pose>
+    <link name="person">
+      <gravity>false</gravity>
+      <kinematic>true</kinematic>
+      <collision name="body">
+        <pose>0 0 .8 0 0 0</pose>
+        <geometry><cylinder><radius>.22</radius><length>1.6</length></cylinder></geometry>
+      </collision>
+      <visual name="standing">
+        <geometry><mesh><uri>file:///usr/share/gazebo-11/media/models/stand.dae</uri></mesh></geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>
