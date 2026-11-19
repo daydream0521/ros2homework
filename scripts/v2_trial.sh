@@ -34,11 +34,17 @@ stop() {
 }
 trap stop EXIT
 launch_args=(gui:="$gui" rviz:="$rviz")
+dds=()
+for key in RMW_IMPLEMENTATION ROS_LOCALHOST_ONLY; do
+  if [[ -v "$key" ]]; then
+    dds+=(-e "$key=${!key}")
+  fi
+done
 if [[ "$mode" != phase-a ]]; then
   launch_args+=(mode:="$mode" pedestrian:="${V2_PEDESTRIAN:-true}" detour:="${V2_DETOUR:-true}")
 fi
 printf -v launch '%q ' "${render[@]}" bash scripts/ros-env ros2 launch hospital_bringup dynamic_hospital.launch.py "${launch_args[@]}"
-tmux new-session -d -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -e "QT_QPA_PLATFORM=xcb" -e GAZEBO_MODEL_DATABASE_URI= -s "$session" "$launch > $(printf '%q' "$out/system.log") 2>&1"
+tmux new-session -d "${dds[@]}" -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -e "QT_QPA_PLATFORM=xcb" -e GAZEBO_MODEL_DATABASE_URI= -s "$session" "$launch > $(printf '%q' "$out/system.log") 2>&1"
 for _ in $(seq 1 60); do
   if grep -q 'lifecycle_manager_navigation.*Managed nodes are active' "$out/system.log" &&
      grep -q 'Loaded .*CPU' "$out/system.log"; then
@@ -53,7 +59,7 @@ done
 grep -q 'lifecycle_manager_navigation.*Managed nodes are active' "$out/system.log"
 grep -q 'Loaded .*CPU' "$out/system.log"
 printf -v observe '%q ' bash scripts/ros-env python3 -u scripts/observe_v2.py "$out"
-tmux new-session -d -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -s "$session-observe" "$observe > $(printf '%q' "$out/observer.log") 2>&1"
+tmux new-session -d "${dds[@]}" -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -s "$session-observe" "$observe > $(printf '%q' "$out/observer.log") 2>&1"
 sleep 4
 bash scripts/ros-env python3 -u scripts/run_v2_trial.py "$@" > "$out/trial.log" 2>&1
 sleep 2

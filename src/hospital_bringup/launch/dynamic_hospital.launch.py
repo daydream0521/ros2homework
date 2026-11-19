@@ -5,13 +5,17 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
 
 
 def generate_launch_description():
     share = Path(get_package_share_directory('hospital_bringup'))
+    mission = Path(get_package_share_directory('hospital_mission'))
     return LaunchDescription([
+        DeclareLaunchArgument('mode', default_value='v2', choices=['baseline', 'v2']),
+        DeclareLaunchArgument('detour', default_value='true'),
+        DeclareLaunchArgument('camera_rate', default_value='4'),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('vision', default_value='true'),
@@ -21,6 +25,10 @@ def generate_launch_description():
             PythonLaunchDescriptionSource(str(share / 'launch/full_system.launch.py')),
             launch_arguments={'gui': LaunchConfiguration('gui'), 'rviz': LaunchConfiguration('rviz'),
                               'vision': LaunchConfiguration('vision'), 'person': 'false',
+                              'camera_rate': LaunchConfiguration('camera_rate'), 'camera_width': '480',
+                              'mission_config': str(mission / 'config/locations_dynamic.yaml'),
+                              'dynamic_passage': PythonExpression(["'", LaunchConfiguration('mode'), "' == 'v2'"]),
+                              'detour_enabled': LaunchConfiguration('detour'),
                               'map': str(share / 'maps/hospital_dynamic.yaml'),
                               'world': str(share / 'worlds/hospital_dynamic.world')}.items()),
         Node(package='gazebo_ros', executable='spawn_entity.py',

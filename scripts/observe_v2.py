@@ -14,6 +14,7 @@ from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Image, LaserScan
 from std_msgs.msg import String
+from tf2_msgs.msg import TFMessage
 
 
 def yaw(pose):
@@ -29,16 +30,17 @@ class Observer(Node):
         self.log = (output / 'events.jsonl').open('w', buffering=1)
         self.models = self.odom = self.scan = self.cost = self.frame = None
         self.phase = self.traffic = self.scenario = ''
-        self.annotated = False
         self.video = None
+        self.tf = {}
+        self.camera_at = None
         self.image_events = set()
         self.create_subscription(ModelStates, '/gazebo/model_states', self.models_cb, qos_profile_sensor_data)
         self.create_subscription(Odometry, '/odom', self.odom_cb, qos_profile_sensor_data)
         self.create_subscription(LaserScan, '/scan', self.scan_cb, qos_profile_sensor_data)
         self.create_subscription(OccupancyGrid, '/local_costmap/costmap', self.cost_cb, 10)
         self.create_subscription(NavPath, '/plan', self.plan_cb, 10)
-        self.create_subscription(Image, '/camera/image_raw', self.image_cb, qos_profile_sensor_data)
         self.create_subscription(Image, '/vision/image', self.vision_cb, qos_profile_sensor_data)
+        self.create_subscription(TFMessage, '/tf', self.tf_cb, qos_profile_sensor_data)
         self.create_subscription(String, '/mission/status', self.mission_cb, 10)
         self.create_subscription(String, '/scenario/status', self.scenario_cb, 10)
         self.create_subscription(String, '/vision/detections', self.detections_cb, 10)
@@ -60,6 +62,11 @@ class Observer(Node):
     def cost_cb(self, msg):
         self.cost = msg
 
+    def tf_cb(self, msg):
+        for tf in msg.transforms:
+            if tf.child_frame_id in ('odom', 'base_footprint'):
+                self.tf[tf.child_frame_id] = tf.header.stamp.sec + tf.header.stamp.nanosec / 1e9
+
     def plan_cb(self, msg):
         self.write('plan', points=[[round(p.pose.position.x, 3), round(p.pose.position.y, 3)]
                                    for p in msg.poses])
@@ -80,14 +87,8 @@ class Observer(Node):
         self.traffic = data['traffic']
         self.write('vision', detections=data['detections'], distance=data['front_scan_m'], traffic=self.traffic)
 
-    def image_cb(self, msg):
-        if self.annotated:
-            return
-        a = np.frombuffer(msg.data, np.uint8).reshape(msg.height, msg.step)[:, :msg.width*3]
-        self.frame = a.reshape(msg.height, msg.width, 3)[:, :, ::-1].copy()
-
     def vision_cb(self, msg):
-        self.annotated = True
+        self.camera_at = msg.header.stamp.sec + msg.header.stamp.nanosec / 1e9
         a = np.frombuffer(msg.data, np.uint8).reshape(msg.height, msg.step)[:, :msg.width*3]
         self.frame = a.reshape(msg.height, msg.width, 3).copy()
 
@@ -116,6 +117,9 @@ class Observer(Node):
                     values['local_cost_near_person'] = max(
                         (c.data[j*c.info.width+i] for j in range(y-2,y+3) for i in range(x-2,x+3)
                          if 0 <= i < c.info.width and 0 <= j < c.info.height), default=None)
+            if self.scan:
+                values['scan_stamp'] = self.scan.header.stamp.sec + self.scan.header.stamp.nanosec / 1e9
+            values.update(tf=self.tf, vision_image_stamp=self.camera_at)
             self.write('sample', **values)
         if self.frame is None:
             return

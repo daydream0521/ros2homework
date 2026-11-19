@@ -1,0 +1,13 @@
+mission_manager:
+  ros__parameters:
+    use_sim_time: true
+    locations: [supply_area, nurse_station, ward_a, ward_b, north_west, north_east]
+    supply_area: [-3.6, 2.45, 1.57]
+    nurse_station: [3.6, 2.45, 1.57]
+    ward_a: [-3.6, -2.45, -1.57]
+    ward_b: [3.6, -2.45, -1.57]
+    north_west: [-2.0, 2.55, 0.0]
+    north_east: [2.0, 2.55, 0.0]
+    patrol_route: [ward_a, ward_b, nurse_station]
+    detour_route: [north_west, north_east]
+    blockage_wait_s: 8.0

@@ -19,7 +19,13 @@ def spawn_robot(context, tb3):
             PythonLaunchDescriptionSource(str(tb3 / 'launch/spawn_turtlebot3.launch.py')),
             launch_arguments={'x_pose': '-4.5', 'y_pose': '0.0'}.items())]
     model = ET.parse(tb3 / 'models/turtlebot3_waffle_pi/model.sdf')
-    model.find(".//sensor[@type='camera']/update_rate").text = str(rate)
+    camera = model.find(".//sensor[@type='camera']")
+    camera.find('update_rate').text = str(rate)
+    width = int(LaunchConfiguration('camera_width').perform(context))
+    if width:
+        camera.find('camera/image/width').text = str(width)
+        camera.find('camera/image/height').text = str(width * 3 // 4)
+        model.find(".//sensor[@type='imu']/update_rate").text = '50'
     with tempfile.NamedTemporaryFile(prefix='hospital-waffle-', suffix='.sdf', delete=False) as stream:
         model.write(stream)
         path = Path(stream.name)
@@ -37,6 +43,7 @@ def generate_launch_description():
     gazebo = Path(get_package_share_directory('gazebo_ros')) / 'launch'
     urdf = (tb3 / 'urdf/turtlebot3_waffle_pi.urdf').read_text()
     return LaunchDescription([
+        DeclareLaunchArgument('camera_width', default_value='0'),
         DeclareLaunchArgument('camera_rate', default_value='0'),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('world', default_value=str(share / 'worlds/hospital.world')),

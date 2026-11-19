@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <functional>
@@ -7,7 +8,10 @@
 #include <string>
 #include <vector>
 
+#include "geometry_msgs/msg/point_stamped.hpp"
 #include "nav_msgs/msg/odometry.hpp"
+#include "nav_msgs/msg/path.hpp"
+#include "nav2_msgs/action/compute_path_to_pose.hpp"
 #include "nav2_msgs/action/navigate_to_pose.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "rclcpp_action/rclcpp_action.hpp"
@@ -17,6 +21,7 @@ class MissionManager : public rclcpp::Node
 {
 public:
   using Navigate = nav2_msgs::action::NavigateToPose;
+  using ComputePath = nav2_msgs::action::ComputePathToPose;
   using GoalHandle = rclcpp_action::ClientGoalHandle<Navigate>;
   using String = std_msgs::msg::String;
 
@@ -36,6 +41,23 @@ public:
       if (!locations_.count(name)) {
         throw std::invalid_argument("Unknown patrol location: " + name);
       }
+    }
+    dynamic_ = declare_parameter("dynamic_passage", false);
+    detour_enabled_ = declare_parameter("detour_enabled", false);
+    blockage_wait_ = declare_parameter("blockage_wait_s", 8.0);
+    detour_route_ = declare_parameter("detour_route", std::vector<std::string>{});
+    if (dynamic_) {
+      planner_ = rclcpp_action::create_client<ComputePath>(this, "compute_path_to_pose");
+      plan_sub_ = create_subscription<nav_msgs::msg::Path>(
+        "/plan", 10, [this](const nav_msgs::msg::Path & msg) {last_plan_ = msg;});
+      person_sub_ = create_subscription<geometry_msgs::msg::PointStamped>(
+        "/vision/person_point", 10, [this](const geometry_msgs::msg::PointStamped & msg) {
+          person_ = msg;
+          if (departure_ && held_ && std::hypot(msg.point.x, msg.point.y) < 0.58 && goal_) {
+            departure_ = false;
+            cancel_goal();
+          }
+        });
     }
     status_ = create_publisher<String>("/mission/status", 10);
     region_ = create_publisher<String>("/mission/area", rclcpp::QoS(1).transient_local());
@@ -58,7 +80,7 @@ public:
       user_cancel_ = true;
       if (goal_) {
         cancel_goal();
-      } else if (!sending_) {
+      } else if (!sending_ && !checking_path_) {
         finish("CANCELED");
       }
     });
@@ -79,6 +101,9 @@ public:
           waiting_stop_ = false;
           paused_ = true;
           report("PAUSED", label());
+          if (dynamic_ && held_) {
+            report("WAITING_PASSAGE", label());
+          }
           if (!held_) {
             report("RESUMING", label());
             send();
@@ -88,13 +113,21 @@ public:
         if (waiting_stop_ && std::chrono::steady_clock::now() > stop_deadline_) {
           finish("FAILED_STOP_UNCONFIRMED");
         }
+        if (dynamic_ && paused_ && held_ && !route_.empty() && !checking_path_ &&
+          (!detour_active_ || !departure_) && (now() - hold_started_).seconds() >= blockage_wait_)
+        {
+          try_detour();
+        }
       });
       guard_ = create_subscription<String>("/vision/traffic", rclcpp::QoS(1).transient_local(),
         [this](const String & msg) {
           const bool was_held = held_;
           if (msg.data == "HOLD") {
             held_ = true;
-            if (goal_) {
+            if (!was_held) {
+              hold_started_ = now();
+            }
+            if (goal_ && !departure_) {
               cancel_goal();
             } else if (!route_.empty() && !sending_ && !waiting_stop_ && !was_held) {
               report("PAUSED", label());
@@ -102,7 +135,8 @@ public:
             }
           } else if (msg.data == "CLEAR" || msg.data == "SLOW") {
             held_ = false;
-            if (was_held && paused_ && !sending_ && !goal_ && !route_.empty()) {
+            departure_ = false;
+            if (was_held && paused_ && !checking_path_ && !sending_ && !goal_ && !route_.empty()) {
               report("RESUMING", label());
               send();
             }
@@ -125,6 +159,88 @@ private:
   {
     return task_ == route_[step_] ? task_ : task_ + " stage=" +
            std::to_string(step_ + 1) + "/" + std::to_string(route_.size()) + " area=" + route_[step_];
+  }
+
+  geometry_msgs::msg::PoseStamped location(const std::string & name)
+  {
+    const auto & pose = locations_.at(name);
+    geometry_msgs::msg::PoseStamped goal;
+    goal.header.frame_id = "map";
+    goal.header.stamp = now();
+    goal.pose.position.x = pose[0];
+    goal.pose.position.y = pose[1];
+    goal.pose.orientation.z = std::sin(pose[2] / 2);
+    goal.pose.orientation.w = std::cos(pose[2] / 2);
+    return goal;
+  }
+
+  void try_detour()
+  {
+    if (!detour_enabled_ || detour_route_.size() != 2 || detour_active_ ||
+      !planner_->action_server_is_ready() || !have_pose_ || last_plan_.poses.empty() ||
+      (now() - rclcpp::Time(person_.header.stamp, get_clock()->get_clock_type())).seconds() > 1.2 ||
+      !locations_.count(detour_route_.front()) || !locations_.count(detour_route_.back()))
+    {
+      finish("BLOCKED");
+      return;
+    }
+    const auto & robot = feedback_pose_.pose;
+    const auto & q = robot.orientation;
+    const double yaw = std::atan2(2 * (q.w*q.z + q.x*q.y), 1 - 2 * (q.y*q.y + q.z*q.z));
+    const double px = robot.position.x + person_.point.x*std::cos(yaw) - person_.point.y*std::sin(yaw);
+    const double py = robot.position.y + person_.point.x*std::sin(yaw) + person_.point.y*std::cos(yaw);
+    const double split = (locations_.at(detour_route_.front())[0] +
+      locations_.at(detour_route_.back())[0]) / 2;
+    const bool west = robot.position.x < split;
+    const auto & target = locations_.at(route_[step_]);
+    if ((target[0] < split) == west)
+    {
+      finish("BLOCKED");
+      return;
+    }
+    bypass_ = detour_route_;
+    if (!west) {
+      std::reverse(bypass_.begin(), bypass_.end());
+    }
+    const double separation = std::hypot(robot.position.x - px, robot.position.y - py);
+    const double minimum = std::max(0.58, separation - 0.12);
+    ComputePath::Goal request;
+    request.goal = location(bypass_[0]);
+    request.use_start = false;
+    rclcpp_action::Client<ComputePath>::SendGoalOptions options;
+    options.goal_response_callback = [this](auto handle) {
+      if (!handle) {
+        checking_path_ = false;
+        finish(user_cancel_ ? "CANCELED" : "BLOCKED");
+      }
+    };
+    options.result_callback = [this, px, py, minimum](const auto & result) {
+      checking_path_ = false;
+      if (user_cancel_) {
+        finish("CANCELED");
+      } else if (!held_) {
+        bypass_.clear();
+        report("RESUMING", label());
+        send();
+      } else if (result.code != rclcpp_action::ResultCode::SUCCEEDED ||
+        result.result->path.poses.empty() ||
+        std::any_of(result.result->path.poses.begin(), result.result->path.poses.end(),
+          [=](const auto & p) {
+            return std::hypot(p.pose.position.x - px, p.pose.position.y - py) < minimum;
+          }))
+      {
+        finish("BLOCKED");
+      } else {
+        detour_active_ = departure_ = true;
+        departure_started_ = now();
+        bypass_step_ = 0;
+        report("DETOUR_STARTED", label());
+        send();
+      }
+    };
+    checking_path_ = true;
+    report("REPLAN_REQUESTED", label());
+    planner_->async_send_goal(request, options);
   }
 
   void start(const std::string & task, std::vector<std::string> route)
@@ -159,6 +275,9 @@ private:
       report("PATROL_FINISHED", result);
     }
     route_.clear();
+    bypass_.clear();
+    detour_active_ = departure_ = have_pose_ = false;
+    last_plan_.poses.clear();
     goal_.reset();
     sending_ = cancelling_ = paused_ = user_cancel_ = waiting_stop_ = false;
     region_->publish(String().set__data(""));
@@ -181,21 +300,25 @@ private:
   void send()
   {
     region_->publish(String().set__data(route_[step_]));
-    if (held_) {
+    if (held_ && !departure_) {
       paused_ = true;
       report("PAUSED", label());
       return;
     }
     paused_ = false;
-    const auto & pose = locations_.at(route_[step_]);
     Navigate::Goal goal;
-    goal.pose.header.frame_id = "map";
-    goal.pose.header.stamp = now();
-    goal.pose.pose.position.x = pose[0];
-    goal.pose.pose.position.y = pose[1];
-    goal.pose.pose.orientation.z = std::sin(pose[2] / 2);
-    goal.pose.pose.orientation.w = std::cos(pose[2] / 2);
+    const std::string destination = detour_active_ ? bypass_[bypass_step_] : route_[step_];
+    goal.pose = location(destination);
+    if (detour_active_) {
+      report("DETOUR_WAYPOINT", destination);
+    }
     rclcpp_action::Client<Navigate>::SendGoalOptions options;
+    if (dynamic_) {
+      options.feedback_callback = [this](auto, const auto feedback) {
+        feedback_pose_ = feedback->current_pose;
+        have_pose_ = feedback_pose_.header.frame_id == "map";
+      };
+    }
     options.goal_response_callback = [this](GoalHandle::SharedPtr handle) {
       sending_ = false;
       if (!handle) {
@@ -204,7 +327,7 @@ private:
       }
       goal_ = handle;
       report("ACTIVE", label());
-      if (held_ || user_cancel_) {
+      if ((held_ && !departure_) || user_cancel_) {
         cancel_goal();
       }
     };
@@ -219,6 +342,16 @@ private:
         quiet_samples_ = 0;
         stop_deadline_ = std::chrono::steady_clock::now() + std::chrono::seconds(8);
       } else if (result.code == rclcpp_action::ResultCode::SUCCEEDED) {
+        if (detour_active_) {
+          report("DETOUR_REACHED", bypass_[bypass_step_]);
+          departure_ = false;
+          if (++bypass_step_ == bypass_.size()) {
+            detour_active_ = false;
+            report("DETOUR_COMPLETED", label());
+          }
+          send();
+          return;
+        }
         if (task_ != route_[step_]) {
           report("ARRIVED", label());
           if (task_.rfind("deliver ", 0) == 0 && step_ == 1) {
@@ -251,6 +384,18 @@ private:
     }
   }
 
+  bool dynamic_{false}, detour_enabled_{false}, checking_path_{false};
+  bool detour_active_{false}, departure_{false}, have_pose_{false};
+  double blockage_wait_{8.0};
+  std::size_t bypass_step_{0};
+  std::vector<std::string> detour_route_, bypass_;
+  rclcpp::Time hold_started_{0, 0, RCL_ROS_TIME}, departure_started_{0, 0, RCL_ROS_TIME};
+  geometry_msgs::msg::PoseStamped feedback_pose_;
+  geometry_msgs::msg::PointStamped person_;
+  nav_msgs::msg::Path last_plan_;
+  rclcpp::Subscription<nav_msgs::msg::Path>::SharedPtr plan_sub_;
+  rclcpp::Subscription<geometry_msgs::msg::PointStamped>::SharedPtr person_sub_;
+  rclcpp_action::Client<ComputePath>::SharedPtr planner_;
   bool held_{false}, paused_{false}, sending_{false}, cancelling_{false}, user_cancel_{false};
   bool waiting_stop_{false};
   unsigned quiet_samples_{0};

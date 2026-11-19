@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 import onnxruntime as ort
 import rclpy
-from geometry_msgs.msg import PoseWithCovarianceStamped
+from geometry_msgs.msg import PointStamped, PoseWithCovarianceStamped
 from nav2_msgs.msg import SpeedLimit
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
@@ -34,11 +34,14 @@ def stamp(header):
 class Vision(Node):
     def __init__(self):
         super().__init__('hospital_vision')
+        self.dynamic = self.declare_parameter('dynamic_passage', False).value
         self.confidence = self.declare_parameter('confidence', .30).value
         self.person_confidence = self.declare_parameter('person_confidence', .22).value
         hz = self.declare_parameter('inference_hz', 4.0).value
         self.slow = self.declare_parameter('slow_distance', 1.8).value
         self.pause = self.declare_parameter('pause_distance', 1.12).value
+        if self.dynamic:
+            self.pause = self.declare_parameter('dynamic_pause_distance', 1.30).value
         self.clear_frames = self.declare_parameter('clear_frames', 4).value
         self.scan_age = self.declare_parameter('scan_max_age', .5).value
         model = Path(self.declare_parameter('model_path', '').value).expanduser()
@@ -70,11 +73,14 @@ class Vision(Node):
         self.count = 0
         self.last_frame = None
         self.person_sector = None
+        self.person_seen_at = -100.
         sticky = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.output = self.create_publisher(String, '/vision/detections', 10)
         self.annotated = self.create_publisher(Image, '/vision/image', 2)
         self.limit = self.create_publisher(SpeedLimit, '/speed_limit', 10)
         self.guard = self.create_publisher(String, '/vision/traffic', sticky)
+        if self.dynamic:
+            self.person_point = self.create_publisher(PointStamped, '/vision/person_point', 10)
         self.semantic = self.create_publisher(String, '/semantic/observations', 10)
         self.patrol_report = self.create_publisher(String, '/semantic/patrol_report', sticky)
         self.create_subscription(Image, '/camera/image_raw', self.receive_image, qos_profile_sensor_data)
@@ -151,6 +157,14 @@ class Vision(Node):
                             'bbox_xyxy': rect})
         return out
 
+    def scan_return(self, low, high):
+        scan = self.scan
+        valid = sorted(value for index, value in enumerate(scan.ranges)
+                       if math.isfinite(value) and scan.range_min <= value <= scan.range_max
+                       and (low <= scan.angle_min + index*scan.angle_increment <= high
+                            or low <= scan.angle_min + index*scan.angle_increment - 2*math.pi <= high))
+        return valid[1] if len(valid) >= 3 else None
+
     def front_scan(self, detections, observed_at):
         # Camera and laser on Waffle Pi face along base_link +X. Camera x-image
         # increases rightward, opposite to positive LaserScan sweep angles.
@@ -168,22 +182,21 @@ class Vision(Node):
             half = (right - left) * .33
             low, high = sorted(-math.atan((px - info.k[2]) / info.k[0]) for px in (center-half, center+half))
             low, high = max(low, -.42), min(high, .42)
-            samples = sorted(value for index, value in enumerate(scan.ranges)
-                             if low <= scan.angle_min + index*scan.angle_increment <= high
-                             or low <= scan.angle_min + index*scan.angle_increment - 2*math.pi <= high)
-            valid = [val for val in samples if math.isfinite(val) and scan.range_min <= val <= scan.range_max]
-            if len(valid) >= 3:
-                distance.append(valid[1])
-                if valid[1] == min(distance):
+            value = self.scan_return(low, high)
+            if value is not None:
+                distance.append(value)
+                if value == min(distance):
                     self.person_sector = (low, high)
         return min(distance, default=None)
 
     def sector_clear(self, observed_at):
-        if self.person_sector is None or self.scan is None:
+        if (self.person_sector is None and not self.dynamic) or self.scan is None:
             return False
         if abs(observed_at - stamp(self.scan.header)) > self.scan_age:
             return False
-        low, high = self.person_sector
+        low, high = self.person_sector or (-.30, .30)
+        if self.dynamic:
+            low, high = min(low, -.27), max(high, .27)
         angles = self.scan.angle_min + np.arange(len(self.scan.ranges))*self.scan.angle_increment
         angles = (angles + np.pi) % (2*np.pi) - np.pi
         ranges = np.asarray(self.scan.ranges)[(low <= angles) & (angles <= high)]
@@ -200,7 +213,8 @@ class Vision(Node):
         elif has_person and self.traffic != 'CLEAR':
             # Missing scan does not certify that an observed person moved away.
             return
-        if self.traffic == 'HOLD' and wanted == 'CLEAR' and not self.sector_clear(self.last_frame):
+        leaving_hold = wanted == 'CLEAR' or (self.dynamic and wanted == 'SLOW')
+        if self.traffic == 'HOLD' and leaving_hold and not self.sector_clear(self.last_frame):
             self.count = 0
             return
         if wanted == self.pending:
@@ -216,6 +230,15 @@ class Vision(Node):
 
     def infer(self):
         msg = self.image
+        current = self.get_clock().now().nanoseconds / 1e9
+        if self.dynamic and (msg is None or current - stamp(msg.header) > 2.5 or
+                             self.scan is None or current - stamp(self.scan.header) > 2.5):
+            self.pending, self.count = 'HOLD', 0
+            if self.traffic != 'HOLD':
+                self.traffic = 'HOLD'
+                self.guard.publish(String(data='HOLD'))
+                self.get_logger().warn('TRAFFIC HOLD: camera or scan stale')
+            return
         if msg is None or stamp(msg.header) == self.last_frame:
             return
         self.last_frame = stamp(msg.header)
@@ -228,7 +251,22 @@ class Vision(Node):
         started = time.monotonic()
         detections = self.boxes(frame)
         distance = self.front_scan(detections, self.last_frame)
-        self.update_traffic(distance, any(item['class'] == 'person' for item in detections))
+        tracked = distance
+        sector = self.person_sector
+        if self.dynamic and distance is not None:
+            self.person_seen_at = self.last_frame
+        elif (self.dynamic and sector and self.traffic != 'CLEAR' and
+                (self.last_frame - self.person_seen_at <= 3. or self.traffic == 'HOLD') and
+                abs(self.last_frame - stamp(self.scan.header)) <= self.scan_age):
+            low, high = sector
+            tracked = self.scan_return(max(-.42, low - .14), min(.42, high + .14))
+        if self.dynamic and tracked is not None:
+            bearing = sum(sector) / 2
+            point = PointStamped(header=self.scan.header)
+            point.point.x = tracked * math.cos(bearing)
+            point.point.y = tracked * math.sin(bearing)
+            self.person_point.publish(point)
+        self.update_traffic(tracked, any(item['class'] == 'person' for item in detections))
         region = self.region()
         data = {'stamp': self.last_frame, 'frame_id': msg.header.frame_id,
                 'region': region, 'task_area': self.task_area, 'detections': detections,
