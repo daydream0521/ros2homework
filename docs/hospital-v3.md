@@ -46,3 +46,20 @@ python3 scripts/summarize_v2.py "$study"/runs/*/
 V2 组使用 `91dff9b` 的任务节点，V3 两组使用同一节点并只切换记忆代价。三个组使用同一 V3 场景、地图、行人配置和目的地点。每种策略运行持续拥堵和第一趟后移除障碍两种条件，各重复三次。每次从相同出生点出发，连跑东端、西端、东端。到达后才发送下一目标。移除障碍组等待 6 仿真秒，让行人移动和传感器重新观测。
 
 任务、轨迹和路线决策均保存为日志。物理间距按实时中心距减去 0.23 m 机器人等效半径和 0.22 m 行人碰撞柱半径估算。重复接近次数以中心距进入 1.2 m、越过 1.3 m 后允许再次计数。耗时以仿真时钟计，未收齐终态的试验保留输入与已完成阶段。
+
+
+## 防夹专项
+
+先在 Ubuntu 启动独立仿真，再在另一个终端使用相同 ROS 域运行试验脚本。试验使用真实行人模型，读取 Gazebo 实际门板高度及门控状态。
+
+```bash
+export ROS_DOMAIN_ID=65
+bash scripts/ros-env ros2 launch hospital_bringup hospital_v3.launch.py \
+  gui:=false rviz:=false console:=false vision:=false door:=true \
+  "pedestrian_config:=$PWD/scripts/door_interlock_fixture.yaml"
+```
+
+```bash
+export ROS_DOMAIN_ID=65
+bash scripts/ros-env python3 -u scripts/check_v3_interlock.py
+```
