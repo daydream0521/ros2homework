@@ -223,11 +223,10 @@ public:
           (!detour_active_ || !departure_) && (now() - hold_started_).seconds() >= blockage_wait_)
         {
           if (route_selection_) {
-            remember_person();
-            if (!choose_route(true)) {
-              const bool person_observed = have_pose_ &&
-                (now() - rclcpp::Time(person_.header.stamp, RCL_ROS_TIME)).seconds() <= 1.2;
-              finish(person_observed ? "BLOCKED" : "NO_ROUTE_INFORMATION");
+            if (!remember_person()) {
+              finish("NO_ROUTE_INFORMATION");
+            } else if (!choose_route(true)) {
+              finish("BLOCKED");
             }
           } else {
             try_detour();
@@ -306,10 +305,10 @@ private:
     RCLCPP_INFO(get_logger(), "%s", message.c_str());
   }
 
-  void remember_person()
+  bool remember_person()
   {
     if (!have_pose_ || (now() - rclcpp::Time(person_.header.stamp, RCL_ROS_TIME)).seconds() > 1.2) {
-      return;
+      return false;
     }
     const auto & pose = feedback_pose_.pose;
     const double yaw = heading(pose.orientation);
@@ -332,6 +331,7 @@ private:
     if (task_ == "patrol") {
       record_incident(lane, "person_lidar_hold");
     }
+    return true;
   }
 
   void record_incident(unsigned index, const std::string & basis)
