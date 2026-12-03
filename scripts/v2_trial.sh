@@ -40,7 +40,14 @@ for key in RMW_IMPLEMENTATION ROS_LOCALHOST_ONLY; do
     dds+=(-e "$key=${!key}")
   fi
 done
-if [[ "$mode" == original ]]; then
+if [[ "$mode" == v3 ]]; then
+  entry=hospital_v3.launch.py
+  over=()
+  if [[ -v V3_DOOR ]]; then
+    over+=(door:="$V3_DOOR")
+  fi
+  launch_args+=(pedestrian:="${V2_PEDESTRIAN:-false}" "${over[@]}")
+elif [[ "$mode" == original ]]; then
   entry=full_system.launch.py
   launch_args+=(person:=false)
 else
@@ -71,5 +78,8 @@ grep -q 'Loaded .*CPU' "$out/system.log"
 printf -v observe '%q ' bash scripts/ros-env python3 -u scripts/observe_v2.py "$out"
 tmux new-session -d "${dds[@]}" -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -s "$session-observe" "$observe > $(printf '%q' "$out/observer.log") 2>&1"
 sleep 4
+if [[ "$mode" == v3 && -v V3_DOOR_MODE ]]; then
+  timeout 10 bash scripts/ros-env ros2 topic pub --once /scenario/door_mode std_msgs/msg/String     "{data: '$V3_DOOR_MODE'}" > "$out/door-mode.log" 2>&1
+fi
 bash scripts/ros-env python3 -u scripts/run_v2_trial.py "$@" > "$out/trial.log" 2>&1
 sleep 2

@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="hospital_medicine">
+    <pose>0 0 -5 0 0 0</pose>
+    <link name="box">
+      <gravity>false</gravity><kinematic>true</kinematic>
+      <visual name="crate">
+        <geometry><box><size>.15 .13 .10</size></box></geometry>
+        <material><ambient>.9 .81 .52 1</ambient><diffuse>.9 .81 .52 1</diffuse></material>
+      </visual>
+      <visual name="lid">
+        <pose>0 0 .048 0 0 0</pose>
+        <geometry><box><size>.154 .134 .025</size></box></geometry>
+        <material><ambient>.19 .46 .53 1</ambient><diffuse>.19 .46 .53 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

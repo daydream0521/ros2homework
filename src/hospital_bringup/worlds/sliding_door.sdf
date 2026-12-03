@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="hospital_sliding_door">
+    <pose>0 2.75 0 0 0 0</pose>
+    <link name="panel">
+      <gravity>false</gravity>
+      <kinematic>true</kinematic>
+      <collision name="panel">
+        <pose>0 0 .54 0 0 0</pose>
+        <geometry><box><size>.11 1.09 1.08</size></box></geometry>
+      </collision>
+      <visual name="panel">
+        <pose>0 0 .54 0 0 0</pose>
+        <geometry><box><size>.11 1.09 1.08</size></box></geometry>
+        <material><ambient>.28 .58 .68 1</ambient><diffuse>.32 .65 .76 1</diffuse></material>
+      </visual>
+      <visual name="caution_band">
+        <pose>0 0 .51 0 0 0</pose>
+        <geometry><box><size>.112 1.08 .09</size></box></geometry>
+        <material><ambient>.9 .69 .22 1</ambient><diffuse>.9 .69 .22 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

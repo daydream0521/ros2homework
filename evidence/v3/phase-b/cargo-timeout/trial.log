@@ -1,0 +1,16 @@
+0.00 INPUT deliver ward_b
+0.00 SENT deliver ward_b stage=1/3 area=supply_area
+0.00 ACTIVE deliver ward_b stage=1/3 area=supply_area
+12.70 ARRIVED deliver ward_b stage=1/3 area=supply_area
+12.70 CARGO_LOADED deliver ward_b
+12.70 SENT deliver ward_b stage=2/3 area=ward_b
+12.70 ACTIVE deliver ward_b stage=2/3 area=ward_b
+53.70 ARRIVED deliver ward_b stage=2/3 area=ward_b
+53.70 AWAITING_CONFIRMATION deliver ward_b stage=2/3 area=ward_b ticket=58400000000-1
+71.70 HANDOFF_TIMEOUT deliver ward_b stage=2/3 area=ward_b ticket=58400000000-1
+71.70 SENT deliver ward_b stage=3/3 area=nurse_station
+71.70 ACTIVE deliver ward_b stage=3/3 area=nurse_station
+94.20 ARRIVED deliver ward_b stage=3/3 area=nurse_station
+94.20 CARGO_RETURNED deliver ward_b
+94.20 CARGO_UNLOADED deliver ward_b
+94.20 FAILED_HANDOFF_TIMEOUT deliver ward_b

@@ -25,6 +25,7 @@ def generate_launch_description():
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('vision', default_value='true'),
         DeclareLaunchArgument('camera_width', default_value='0'),
+        DeclareLaunchArgument('tray', default_value='false'),
         DeclareLaunchArgument('camera_rate', default_value='6'),
         DeclareLaunchArgument('person', default_value='true'),
         DeclareLaunchArgument('mission_config', default_value=str(mission / 'config/locations.yaml')),
@@ -34,7 +35,7 @@ def generate_launch_description():
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(bringup / 'launch/navigation.launch.py')),
             launch_arguments=({key: LaunchConfiguration(value) for key, value in {
-                'gui': 'gui', 'rviz': 'rviz', 'world': 'world', 'map': 'map', 'person_guard': 'vision', 'mission_config': 'mission_config', 'dynamic_passage': 'dynamic_passage', 'detour_enabled': 'detour_enabled'}.items()} | {'camera_rate': LaunchConfiguration('camera_rate'), 'camera_width': LaunchConfiguration('camera_width'), 'use_composition': 'False',
+                'gui': 'gui', 'rviz': 'rviz', 'world': 'world', 'map': 'map', 'person_guard': 'vision', 'mission_config': 'mission_config', 'dynamic_passage': 'dynamic_passage', 'detour_enabled': 'detour_enabled'}.items()} | {'camera_rate': LaunchConfiguration('camera_rate'), 'tray': LaunchConfiguration('tray'), 'camera_width': LaunchConfiguration('camera_width'), 'use_composition': 'False',
                                   'nav_params': RewrittenYaml(
                                       source_file=str(bringup / 'config/nav2.yaml'), root_key=None,
                                       param_rewrites={'default_server_timeout': '250'}, convert_types=True)}).items()),

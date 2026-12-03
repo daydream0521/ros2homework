@@ -14,13 +14,25 @@ from launch_ros.actions import Node
 
 def spawn_robot(context, tb3):
     rate = float(LaunchConfiguration('camera_rate').perform(context))
-    if rate == 0:
+    tray = LaunchConfiguration('tray').perform(context).lower() == 'true'
+    if rate == 0 and not tray:
         return [IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(tb3 / 'launch/spawn_turtlebot3.launch.py')),
             launch_arguments={'x_pose': '-4.5', 'y_pose': '0.0'}.items())]
     model = ET.parse(tb3 / 'models/turtlebot3_waffle_pi/model.sdf')
     camera = model.find(".//sensor[@type='camera']")
-    camera.find('update_rate').text = str(rate)
+    if rate:
+        camera.find('update_rate').text = str(rate)
+    if tray:
+        link = model.find(".//link[@name='base_link']")
+        for name, pose, size in (
+                ('tray_base', '-.165 0 .31 0 0 0', '.19 .18 .015'),
+                ('tray_left', '-.165 .083 .329 0 0 0', '.19 .014 .028'),
+                ('tray_right', '-.165 -.083 .329 0 0 0', '.19 .014 .028')):
+            visual = ET.SubElement(link, 'visual', name=name)
+            ET.SubElement(visual, 'pose').text = pose
+            ET.SubElement(ET.SubElement(ET.SubElement(visual, 'geometry'), 'box'), 'size').text = size
+            ET.SubElement(ET.SubElement(visual, 'material'), 'ambient').text = '.19 .46 .53 1'
     width = int(LaunchConfiguration('camera_width').perform(context))
     if width:
         camera.find('camera/image/width').text = str(width)
@@ -44,6 +56,7 @@ def generate_launch_description():
     urdf = (tb3 / 'urdf/turtlebot3_waffle_pi.urdf').read_text()
     return LaunchDescription([
         DeclareLaunchArgument('camera_width', default_value='0'),
+        DeclareLaunchArgument('tray', default_value='false'),
         DeclareLaunchArgument('camera_rate', default_value='0'),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('world', default_value=str(share / 'worlds/hospital.world')),

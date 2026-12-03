@@ -63,6 +63,26 @@ public:
     }
     status_ = create_publisher<String>("/mission/status", 10);
     region_ = create_publisher<String>("/mission/area", rclcpp::QoS(1).transient_local());
+    facility_door_ = declare_parameter("facility_door", false);
+    if (facility_door_) {
+      cargo_ = create_publisher<String>("/mission/cargo", rclcpp::QoS(1).transient_local());
+      cargo_->publish(String().set__data("EMPTY"));
+      door_request_ = create_publisher<String>("/facility/door/request", 10);
+      door_status_ = create_subscription<String>("/facility/door/status",
+        rclcpp::QoS(1).transient_local(), [this](const String & msg) {
+          if (!waiting_door_) {
+            return;
+          }
+          if (msg.data == "FAILED") {
+            finish("FAILED_DOOR");
+          } else if (msg.data == "READY") {
+            waiting_door_ = false;
+            crossing_door_ = true;
+            report("DOOR_CLEAR_SCAN", label());
+            send();
+          }
+        });
+    }
     client_ = rclcpp_action::create_client<Navigate>(this, "navigate_to_pose");
     targets_ = create_subscription<String>("/mission/target", 10,
       [this](const String & msg) {start(msg.data, {msg.data});});
@@ -71,6 +91,8 @@ public:
         start(msg.data, patrol_);
       } else if (msg.data == "deliver ward_a" || msg.data == "deliver ward_b") {
         start(msg.data, {"supply_area", msg.data.substr(8), "nurse_station"});
+      } else if (facility_door_ && msg.data == "door_cross") {
+        start(msg.data, detour_route_);
       } else if (dynamic_ && (msg.data == "urgent ward_a" || msg.data == "urgent ward_b")) {
         urgent(msg.data);
       } else {
@@ -78,6 +100,11 @@ public:
       }
     });
     control_ = create_subscription<String>("/mission/control", 10, [this](const String & msg) {
+      if (msg.data == "unload" && cargo_loaded_ && route_.empty() && !held_) {
+        load_cargo(false);
+        activate_urgent();
+        return;
+      }
       if (msg.data != "cancel" || user_cancel_) {
         return;
       }
@@ -104,6 +131,7 @@ public:
           }
           report("CONFIRMATION_ACCEPTED", label() + " ticket=" + handoff_ticket_);
           report("DELIVERED", label());
+          load_cargo(false);
           leave_handoff(false);
         });
     }
@@ -142,6 +170,9 @@ public:
       stop_timer_ = create_wall_timer(std::chrono::milliseconds(200), [this]() {
         if (waiting_stop_ && std::chrono::steady_clock::now() > stop_deadline_) {
           finish("FAILED_STOP_UNCONFIRMED");
+        }
+        if (waiting_door_ && now() >= door_deadline_) {
+          finish("FAILED_DOOR_TIMEOUT");
         }
         if (!handoff_ticket_.empty() && now() >= handoff_deadline_) {
           report("HANDOFF_TIMEOUT", label() + " ticket=" + handoff_ticket_);
@@ -294,7 +325,7 @@ private:
         return;
       }
     }
-    if (!route_.empty() || !queued_urgent_.empty()) {
+    if (!route_.empty() || !queued_urgent_.empty() || cargo_loaded_) {
       report("REJECTED_BUSY", task);
       return;
     }
@@ -306,12 +337,27 @@ private:
       hold_started_ = now();
     }
     task_ = task;
+    last_door_side_.clear();
     route_ = std::move(route);
     step_ = 0;
     if (task_ == "patrol") {
       report("PATROL_STARTED", task_);
     }
     send();
+  }
+
+  void load_cargo(bool loaded)
+  {
+    if (cargo_ && cargo_loaded_ != loaded) {
+      cargo_loaded_ = loaded;
+      cargo_->publish(String().set__data(loaded ? "LOADED" : "EMPTY"));
+      report(loaded ? "CARGO_LOADED" : "CARGO_UNLOADED", task_);
+    }
+  }
+
+  bool delivery() const
+  {
+    return task_.rfind("deliver ", 0) == 0 || task_.rfind("urgent ", 0) == 0;
   }
 
   void begin_handoff()
@@ -349,7 +395,7 @@ private:
     }
     queued_urgent_ = task;
     report("URGENT_QUEUED", task);
-    if (goal_ && !held_) {
+    if (goal_ && !held_ && !crossing_door_ && !cargo_loaded_) {
       cancel_goal();
     } else {
       activate_urgent();
@@ -359,7 +405,7 @@ private:
   bool activate_urgent()
   {
     if (queued_urgent_.empty() || held_ || goal_ || sending_ || waiting_stop_ ||
-      checking_path_ || user_cancel_)
+      checking_path_ || user_cancel_ || waiting_door_ || crossing_door_ || cargo_loaded_)
     {
       return false;
     }
@@ -386,6 +432,11 @@ private:
     if (task_ == "patrol") {
       report("PATROL_FINISHED", result);
     }
+    if (waiting_door_ || crossing_door_) {
+      door_request_->publish(String().set__data("close"));
+    }
+    waiting_door_ = crossing_door_ = false;
+    last_door_side_.clear();
     handoff_ticket_.clear();
     handoff_timed_out_ = false;
     const bool drop_queue = user_cancel_ || result == "FAILED_STOP_UNCONFIRMED";
@@ -450,7 +501,24 @@ private:
     paused_ = false;
     Navigate::Goal goal;
     const std::string destination = detour_active_ ? bypass_[bypass_step_] : route_[step_];
+    const bool door_waypoint = destination == "north_west" || destination == "north_east";
+    const bool crossing = facility_door_ && door_waypoint && !last_door_side_.empty() &&
+      destination != last_door_side_;
+    if (crossing && !crossing_door_) {
+      if (!waiting_door_) {
+        waiting_door_ = true;
+        door_deadline_ = now() + rclcpp::Duration::from_seconds(14.);
+        report("DOOR_REQUESTED", label());
+        door_request_->publish(String().set__data("open"));
+      }
+      return;
+    }
     goal.pose = location(destination);
+    if (facility_door_ && door_waypoint) {
+      const bool face_west = crossing ? destination == "north_west" : destination == "north_east";
+      goal.pose.pose.orientation.z = face_west ? 1. : 0.;
+      goal.pose.pose.orientation.w = face_west ? 0. : 1.;
+    }
     if (detour_active_) {
       report("DETOUR_WAYPOINT", destination);
     }
@@ -469,11 +537,11 @@ private:
       }
       goal_ = handle;
       report("ACTIVE", label());
-      if ((held_ && !departure_) || user_cancel_ || !queued_urgent_.empty()) {
+      if ((held_ && !departure_) || user_cancel_ || (!queued_urgent_.empty() && !crossing_door_ && !cargo_loaded_)) {
         cancel_goal();
       }
     };
-    options.result_callback = [this](const GoalHandle::WrappedResult & result) {
+    options.result_callback = [this, destination, door_waypoint](const GoalHandle::WrappedResult & result) {
       const bool requested = cancelling_;
       goal_.reset();
       cancelling_ = false;
@@ -484,6 +552,14 @@ private:
         quiet_samples_ = 0;
         stop_deadline_ = std::chrono::steady_clock::now() + std::chrono::seconds(8);
       } else if (result.code == rclcpp_action::ResultCode::SUCCEEDED) {
+        if (facility_door_) {
+          last_door_side_ = door_waypoint ? destination : "";
+          if (crossing_door_) {
+            crossing_door_ = false;
+            report("DOOR_PASSED", label());
+            door_request_->publish(String().set__data("close"));
+          }
+        }
         if (detour_active_) {
           report("DETOUR_REACHED", bypass_[bypass_step_]);
           departure_ = false;
@@ -498,7 +574,10 @@ private:
         }
         if (task_ != route_[step_]) {
           report("ARRIVED", label());
-          if ((task_.rfind("deliver ", 0) == 0 || task_.rfind("urgent ", 0) == 0) && step_ == 1) {
+          if (delivery() && step_ == 0) {
+            load_cargo(true);
+          }
+          if (delivery() && step_ == 1) {
             if (dynamic_) {
               if (!activate_urgent()) {
                 begin_handoff();
@@ -509,6 +588,10 @@ private:
           }
         }
         if (++step_ == route_.size()) {
+          if (cargo_loaded_) {
+            report("CARGO_RETURNED", task_);
+            load_cargo(false);
+          }
           finish(handoff_timed_out_ ? "FAILED_HANDOFF_TIMEOUT" : "SUCCEEDED");
         } else if (!activate_urgent()) {
           send();
@@ -548,6 +631,13 @@ private:
   unsigned handoff_number_{0};
   rclcpp::Time handoff_deadline_{0, 0, RCL_ROS_TIME};
   rclcpp::Subscription<String>::SharedPtr confirmation_;
+  bool cargo_loaded_{false};
+  rclcpp::Publisher<String>::SharedPtr cargo_;
+  bool facility_door_{false}, waiting_door_{false}, crossing_door_{false};
+  std::string last_door_side_;
+  rclcpp::Time door_deadline_{0, 0, RCL_ROS_TIME};
+  rclcpp::Publisher<String>::SharedPtr door_request_;
+  rclcpp::Subscription<String>::SharedPtr door_status_;
   bool dynamic_{false}, detour_enabled_{false}, checking_path_{false};
   bool detour_active_{false}, departure_{false}, have_pose_{false};
   double blockage_wait_{8.0};

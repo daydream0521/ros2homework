@@ -117,6 +117,12 @@ class Observer(Node):
                     values['local_cost_near_person'] = max(
                         (c.data[j*c.info.width+i] for j in range(y-2,y+3) for i in range(x-2,x+3)
                          if 0 <= i < c.info.width and 0 <= j < c.info.height), default=None)
+            for model_name, field in [('hospital_sliding_door', 'door_z'),
+                                      ('hospital_medicine', 'cargo_pose')]:
+                obj = models.get(model_name)
+                if obj is not None:
+                    q = obj.position
+                    values[field] = q.z if field == 'door_z' else [q.x, q.y, q.z]
             if self.scan:
                 values['scan_stamp'] = self.scan.header.stamp.sec + self.scan.header.stamp.nanosec / 1e9
             values.update(tf=self.tf, vision_image_stamp=self.camera_at)

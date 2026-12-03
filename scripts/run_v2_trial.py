@@ -113,7 +113,7 @@ def main():
             terminal = next((s for s in statuses if s.endswith(' ' + args.mission) and
                              s.split(' ', 1)[0] in {'SUCCEEDED', 'ABORTED', 'CANCELED', 'CANCELED_SUSPENDED',
                                                     'FAILED_STOP_UNCONFIRMED', 'FAILED_HANDOFF_TIMEOUT',
-                                                    'BLOCKED', 'REJECTED_BY_NAV2',
+                                                    'BLOCKED', 'FAILED_DOOR', 'FAILED_DOOR_TIMEOUT', 'REJECTED_BY_NAV2',
                                                     'REJECTED_NAV_UNAVAILABLE'}), None)
             if terminal:
                 return 0

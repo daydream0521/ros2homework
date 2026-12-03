@@ -21,6 +21,7 @@ def generate_launch_description():
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('use_composition', default_value='True'),
         DeclareLaunchArgument('camera_width', default_value='0'),
+        DeclareLaunchArgument('tray', default_value='false'),
         DeclareLaunchArgument('camera_rate', default_value='0'),
         DeclareLaunchArgument('nav_params', default_value=str(share / 'config/nav2.yaml')),
         DeclareLaunchArgument('mission_config', default_value=str(mission / 'config/locations.yaml')),
@@ -29,7 +30,7 @@ def generate_launch_description():
         DeclareLaunchArgument('map', default_value=str(share / 'maps/hospital.yaml')),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(share / 'launch/simulation.launch.py')),
-            launch_arguments={'gui': LaunchConfiguration('gui'), 'camera_rate': LaunchConfiguration('camera_rate'), 'camera_width': LaunchConfiguration('camera_width'), 'world': LaunchConfiguration('world')}.items()),
+            launch_arguments={'gui': LaunchConfiguration('gui'), 'camera_rate': LaunchConfiguration('camera_rate'), 'tray': LaunchConfiguration('tray'), 'camera_width': LaunchConfiguration('camera_width'), 'world': LaunchConfiguration('world')}.items()),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(nav2 / 'launch/bringup_launch.py')),
             launch_arguments={
