@@ -63,3 +63,23 @@ bash scripts/ros-env ros2 launch hospital_bringup hospital_v3.launch.py \
 export ROS_DOMAIN_ID=65
 bash scripts/ros-env python3 -u scripts/check_v3_interlock.py
 ```
+
+
+## Humble TF 更新停滞
+
+若当前安装为 tf2_ros 0.25.23，且日志出现导航层的 TF 时间一直停在同一时刻，可在试验终端加载 Humble 0.25.24 的配套库。上游该版本修复了 TF 请求与回调之间的锁反转。保持原有 apt 系统安装。以下版本来自本轮 Ubuntu 使用的 ROS2 镜像。
+
+```bash
+tfdir=/dev/shm/hospital-tf2-0.25.24
+mkdir -p "$tfdir/download" "$tfdir/prefix"
+(
+  cd "$tfdir/download" || exit
+  apt-get download ros-humble-tf2=0.25.24-1jammy.20261105.205742 \
+                   ros-humble-tf2-ros=0.25.24-1jammy.20261110.101213
+  for deb in ./*.deb; do dpkg-deb -x "$deb" "$tfdir/prefix"; done
+)
+export HOSPITAL_TF2_LIB="$tfdir/prefix/opt/ros/humble/lib"
+bash scripts/ros-env ldd /opt/ros/humble/lib/nav2_controller/controller_server | grep tf2
+```
+
+在设置环境变量的终端按前述方式启动系统或实际对照试验。调用工作区的 scripts/ros-env 时才加载该路径，虚拟机重启后需要重新解包临时目录。[0.25.24 官方变更](https://github.com/ros2/geometry2/blob/0.25.24/tf2_ros/CHANGELOG.rst) · [上游故障记录](https://github.com/ros2/geometry2/issues/992)

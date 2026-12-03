@@ -37,7 +37,7 @@ launch_args=(gui:="$gui" rviz:="$rviz")
 if [[ -n "${V3_CAMERA_WIDTH:-}" ]]; then launch_args+=(camera_width:="$V3_CAMERA_WIDTH"); fi
 dds=()
 for key in RMW_IMPLEMENTATION ROS_LOCALHOST_ONLY FASTRTPS_DEFAULT_PROFILES_FILE CYCLONEDDS_URI \
-  AMENT_PREFIX_PATH LD_LIBRARY_PATH ROS_LOG_DIR TMPDIR; do
+  AMENT_PREFIX_PATH LD_LIBRARY_PATH ROS_LOG_DIR TMPDIR HOSPITAL_TF2_LIB; do
   if [[ -v "$key" ]]; then
     dds+=(-e "$key=${!key}")
   fi

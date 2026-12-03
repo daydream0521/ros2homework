@@ -16,4 +16,7 @@ export HOSPITAL_YOLO_MODEL="${HOSPITAL_YOLO_MODEL:-$ws/runtime/yolox-nano.onnx}"
 if [[ -d "$ws/runtime/ort" ]]; then
   export PYTHONPATH="$ws/runtime/ort${PYTHONPATH:+:$PYTHONPATH}"
 fi
+if [[ -n "${HOSPITAL_TF2_LIB:-}" ]]; then
+  export LD_LIBRARY_PATH="$HOSPITAL_TF2_LIB${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
 exec "$@"

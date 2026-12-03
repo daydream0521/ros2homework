@@ -1,0 +1,923 @@
+[INFO] [launch]: All log files can be found below /dev/shm/hospital-v3-resume/ros/2026-12-03-23-16-24-251043-ros2-virtual-machine-53033
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [53092]
+[INFO] [robot_state_publisher-2]: process started with pid [53094]
+[INFO] [spawn_entity.py-3]: process started with pid [53096]
+[INFO] [component_container_isolated-4]: process started with pid [53098]
+[INFO] [mission_manager-5]: process started with pid [53100]
+[INFO] [vision-6]: process started with pid [53102]
+[INFO] [spawn_entity.py-7]: process started with pid [53104]
+[INFO] [spawn_entity.py-8]: process started with pid [53106]
+[INFO] [pedestrian-9]: process started with pid [53110]
+[INFO] [spawn_entity.py-10]: process started with pid [53112]
+[INFO] [spawn_entity.py-11]: process started with pid [53114]
+[INFO] [spawn_entity.py-12]: process started with pid [53116]
+[INFO] [door-13]: process started with pid [53125]
+[robot_state_publisher-2] [INFO] [1796310991.326578038] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1796310991.326704918] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1796310991.326720067] [robot_state_publisher]: got segment base_scan
+[robot_state_publisher-2] [INFO] [1796310991.326729074] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1796310991.326737821] [robot_state_publisher]: got segment camera_rgb_frame
+[robot_state_publisher-2] [INFO] [1796310991.326746117] [robot_state_publisher]: got segment camera_rgb_optical_frame
+[robot_state_publisher-2] [INFO] [1796310991.326755084] [robot_state_publisher]: got segment caster_back_left_link
+[robot_state_publisher-2] [INFO] [1796310991.326763239] [robot_state_publisher]: got segment caster_back_right_link
+[robot_state_publisher-2] [INFO] [1796310991.326771304] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-2] [INFO] [1796310991.326780081] [robot_state_publisher]: got segment wheel_left_link
+[robot_state_publisher-2] [INFO] [1796310991.326788467] [robot_state_publisher]: got segment wheel_right_link
+[component_container_isolated-4] [INFO] [1796310991.423737575] [nav2_container]: Load Library: /opt/ros/humble/lib/libmap_server_core.so
+[mission_manager-5] [INFO] [1796310991.564225481] [mission_manager]: Loaded 12 locations
+[component_container_isolated-4] [INFO] [1796310991.606723605] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::CostmapFilterInfoServer>
+[component_container_isolated-4] [INFO] [1796310991.606835918] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapSaver>
+[component_container_isolated-4] [INFO] [1796310991.606851097] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-4] [INFO] [1796310991.606860715] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1796310991.689537100] [map_server]:
+[component_container_isolated-4] 	map_server lifecycle node launched.
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1796310991.689692334] [map_server]: Creating
+[component_container_isolated-4] [INFO] [1796310991.703683684] [nav2_container]: Load Library: /opt/ros/humble/lib/libcontroller_server_core.so
+[component_container_isolated-4] [INFO] [1796310991.743795268] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-4] [INFO] [1796310991.743916628] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-4] [INFO] [1796310991.820819448] [controller_server]:
+[component_container_isolated-4] 	controller_server lifecycle node launched.
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1796310991.870884129] [controller_server]: Creating controller server
+[component_container_isolated-4] [INFO] [1796310991.961505470] [local_costmap.local_costmap]:
+[component_container_isolated-4] 	local_costmap lifecycle node launched.
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1796310991.969827682] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1796310992.009043607] [nav2_container]: Load Library: /opt/ros/humble/lib/libamcl_core.so
+[component_container_isolated-4] [INFO] [1796310992.033977429] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[component_container_isolated-4] [INFO] [1796310992.034079372] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[component_container_isolated-4] [INFO] [1796310992.107777957] [amcl]:
+[component_container_isolated-4] 	amcl lifecycle node launched.
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1796310992.112480189] [amcl]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/amcl' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1796310992.179792806] [nav2_container]: Load Library: /opt/ros/humble/lib/libsmoother_server_core.so
+[component_container_isolated-4] [INFO] [1796310992.191381376] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-4] [INFO] [1796310992.194203421] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-4] [INFO] [1796310992.283104412] [smoother_server]:
+[component_container_isolated-4] 	smoother_server lifecycle node launched.
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1796310992.300238304] [smoother_server]: Creating smoother server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1796310992.325898865] [nav2_container]: Load Library: /opt/ros/humble/lib/libnav2_lifecycle_manager_core.so
+[component_container_isolated-4] [INFO] [1796310992.327388982] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-4] [INFO] [1796310992.327439669] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-4] [INFO] [1796310992.416754324] [lifecycle_manager_localization]: Creating
+[component_container_isolated-4] [INFO] [1796310992.453905148] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1796310992.464374043] [nav2_container]: Load Library: /opt/ros/humble/lib/libplanner_server_core.so
+[component_container_isolated-4] [INFO] [1796310992.476583230] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-4] [INFO] [1796310992.476619529] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-4] [INFO] [1796310992.486484027] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-4] [INFO] [1796310992.493047251] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[component_container_isolated-4] [INFO] [1796310992.493531600] [map_server]: Configuring
+[component_container_isolated-4] [INFO] [1796310992.493627422] [map_io]: Loading yaml file: /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/maps/hospital_dynamic.yaml
+[component_container_isolated-4] [INFO] [1796310992.494085271] [map_io]: resolution: 0.05
+[component_container_isolated-4] [INFO] [1796310992.494104147] [map_io]: origin[0]: -5.95
+[component_container_isolated-4] [INFO] [1796310992.494112012] [map_io]: origin[1]: -3.99
+[component_container_isolated-4] [INFO] [1796310992.494118364] [map_io]: origin[2]: 0
+[component_container_isolated-4] [INFO] [1796310992.494124936] [map_io]: free_thresh: 0.25
+[component_container_isolated-4] [INFO] [1796310992.494131198] [map_io]: occupied_thresh: 0.65
+[component_container_isolated-4] [INFO] [1796310992.494138392] [map_io]: mode: trinary
+[component_container_isolated-4] [INFO] [1796310992.494145465] [map_io]: negate: 0
+[component_container_isolated-4] [INFO] [1796310992.498823131] [map_io]: Loading image_file: /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/maps/hospital_dynamic.pgm
+[component_container_isolated-4] [INFO] [1796310992.582443321] [map_io]: Read map /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/maps/hospital_dynamic.pgm: 239 X 159 map @ 0.05 m/cell
+[component_container_isolated-4] [INFO] [1796310992.626689319] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[component_container_isolated-4] [INFO] [1796310992.626916710] [amcl]: Configuring
+[component_container_isolated-4] [INFO] [1796310992.627032680] [amcl]: initTransforms
+[component_container_isolated-4] [INFO] [1796310992.629017426] [planner_server]:
+[component_container_isolated-4] 	planner_server lifecycle node launched.
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1796310992.681572040] [planner_server]: Creating
+[component_container_isolated-4] [INFO] [1796310992.708880678] [amcl]: initPubSub
+[component_container_isolated-4] [INFO] [1796310992.724312891] [amcl]: Subscribed to map topic.
+[component_container_isolated-4] [INFO] [1796310992.756716397] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[component_container_isolated-4] [INFO] [1796310992.764011128] [map_server]: Activating
+[component_container_isolated-4] [INFO] [1796310992.764251134] [map_server]: Creating bond (map_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796310992.768068618] [amcl]: Received a 239 X 159 map @ 0.050 m/pix
+[component_container_isolated-4] [INFO] [1796310992.843486544] [global_costmap.global_costmap]:
+[component_container_isolated-4] 	global_costmap lifecycle node launched.
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1796310992.844170061] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1796310992.898906063] [lifecycle_manager_localization]: Server map_server connected with bond.
+[component_container_isolated-4] [INFO] [1796310992.898965235] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[component_container_isolated-4] [INFO] [1796310992.899138594] [nav2_container]: Load Library: /opt/ros/humble/lib/libbehavior_server_core.so
+[component_container_isolated-4] [INFO] [1796310992.900657286] [amcl]: Activating
+[component_container_isolated-4] [INFO] [1796310992.900699265] [amcl]: initialPoseReceived
+[component_container_isolated-4] [INFO] [1796310992.900820896] [amcl]: Setting pose (0.000000): -4.500 0.000 0.000
+[component_container_isolated-4] [INFO] [1796310992.901624431] [amcl]: Creating bond (amcl) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796310992.938948934] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-4] [INFO] [1796310992.939045297] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-4] [INFO] [1796310993.051732590] [behavior_server]:
+[component_container_isolated-4] 	behavior_server lifecycle node launched.
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1796310993.062935807] [lifecycle_manager_localization]: Server amcl connected with bond.
+[component_container_isolated-4] [INFO] [1796310993.063033783] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-4] [INFO] [1796310993.063056837] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1796310993.108843015] [nav2_container]: Load Library: /opt/ros/humble/lib/libbt_navigator_core.so
+[component_container_isolated-4] [INFO] [1796310993.124397379] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-4] [INFO] [1796310993.124508069] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-4] [INFO] [1796310993.247533405] [bt_navigator]:
+[component_container_isolated-4] 	bt_navigator lifecycle node launched.
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1796310993.247683410] [bt_navigator]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1796310993.270682460] [nav2_container]: Load Library: /opt/ros/humble/lib/libwaypoint_follower_core.so
+[component_container_isolated-4] [INFO] [1796310993.273191450] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-4] [INFO] [1796310993.273229402] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-4] [INFO] [1796310993.386772907] [waypoint_follower]:
+[component_container_isolated-4] 	waypoint_follower lifecycle node launched.
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-4] [INFO] [1796310993.387557276] [waypoint_follower]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1796310993.415777242] [nav2_container]: Load Library: /opt/ros/humble/lib/libvelocity_smoother_core.so
+[component_container_isolated-4] [INFO] [1796310993.418180532] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-4] [INFO] [1796310993.418220568] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-4] [INFO] [1796310993.560626568] [velocity_smoother]:
+[component_container_isolated-4] 	velocity_smoother lifecycle node launched.
+[component_container_isolated-4] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1796310993.573837565] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-4] [INFO] [1796310993.573878111] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-4] [INFO] [1796310993.685820969] [lifecycle_manager_navigation]: Creating
+[component_container_isolated-4] [INFO] [1796310993.713966615] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'
+[component_container_isolated-4] [INFO] [1796310993.942489157] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-4] [INFO] [1796310993.942564660] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[component_container_isolated-4] [INFO] [1796310993.944592287] [controller_server]: Configuring controller interface
+[component_container_isolated-4] [INFO] [1796310993.945041540] [controller_server]: getting goal checker plugins..
+[component_container_isolated-4] [INFO] [1796310993.945229136] [controller_server]: Controller frequency set to 20.0000Hz
+[component_container_isolated-4] [INFO] [1796310993.945438914] [local_costmap.local_costmap]: Configuring
+[component_container_isolated-4] [INFO] [1796310994.024640963] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[component_container_isolated-4] [INFO] [1796310994.072196474] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[component_container_isolated-4] [INFO] [1796310994.208767907] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[component_container_isolated-4] [INFO] [1796310994.208825135] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-4] [INFO] [1796310994.228491218] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-4] [INFO] [1796310994.402394232] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[component_container_isolated-4] [INFO] [1796310994.414674373] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[component_container_isolated-4] [INFO] [1796310994.435595008] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[component_container_isolated-4] [INFO] [1796310994.447889087] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[component_container_isolated-4] [INFO] [1796310994.502394623] [controller_server]: Setting transform_tolerance to 0.200000
+[component_container_isolated-4] [INFO] [1796310994.706488863] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[component_container_isolated-4] [INFO] [1796310994.725907037] [controller_server]: Critic plugin initialized
+[component_container_isolated-4] [INFO] [1796310994.733680576] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[component_container_isolated-4] [INFO] [1796310994.750691302] [controller_server]: Critic plugin initialized
+[component_container_isolated-4] [INFO] [1796310994.752844408] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[component_container_isolated-4] [INFO] [1796310994.756659476] [controller_server]: Critic plugin initialized
+[component_container_isolated-4] [INFO] [1796310994.760012789] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[component_container_isolated-4] [INFO] [1796310994.768348455] [controller_server]: Critic plugin initialized
+[component_container_isolated-4] [INFO] [1796310994.768620221] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[component_container_isolated-4] [INFO] [1796310994.778550462] [controller_server]: Critic plugin initialized
+[component_container_isolated-4] [INFO] [1796310994.779208070] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[component_container_isolated-4] [INFO] [1796310994.786102071] [controller_server]: Critic plugin initialized
+[component_container_isolated-4] [INFO] [1796310994.789744943] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[component_container_isolated-4] [INFO] [1796310994.797076203] [controller_server]: Critic plugin initialized
+[component_container_isolated-4] [INFO] [1796310994.797120628] [controller_server]: Controller Server has FollowPath  controllers available.
+[component_container_isolated-4] [INFO] [1796310994.879512330] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[component_container_isolated-4] [INFO] [1796310994.880689151] [smoother_server]: Configuring smoother server
+[component_container_isolated-4] [INFO] [1796310994.953191008] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[component_container_isolated-4] [INFO] [1796310994.967475952] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[component_container_isolated-4] [INFO] [1796310995.030890301] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[component_container_isolated-4] [INFO] [1796310995.031264501] [planner_server]: Configuring
+[component_container_isolated-4] [INFO] [1796310995.031329495] [global_costmap.global_costmap]: Configuring
+[component_container_isolated-4] [INFO] [1796310995.086341672] [global_costmap.global_costmap]: Using plugin "static_layer"
+[component_container_isolated-4] [INFO] [1796310995.103491782] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[component_container_isolated-4] [INFO] [1796310995.114789349] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[component_container_isolated-4] [INFO] [1796310995.114839775] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[component_container_isolated-4] [INFO] [1796310995.135924127] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[component_container_isolated-4] [INFO] [1796310995.228635693] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[component_container_isolated-4] [INFO] [1796310995.228694294] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-4] [INFO] [1796310995.259401907] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-4] [INFO] [1796310995.421516354] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[component_container_isolated-4] [INFO] [1796310995.429688289] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[component_container_isolated-4] [INFO] [1796310995.426304801] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 239 X 159 at 0.050000 m/pix
+[component_container_isolated-4] [INFO] [1796310995.463057211] [planner_server]: Planner Server has GridBased  planners available.
+[component_container_isolated-4] [INFO] [1796310995.657847197] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[component_container_isolated-4] [INFO] [1796310995.660059745] [behavior_server]: Configuring
+[component_container_isolated-4] [INFO] [1796310995.768892917] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[component_container_isolated-4] [INFO] [1796310995.776986623] [behavior_server]: Configuring spin
+[component_container_isolated-4] [INFO] [1796310995.845982424] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[component_container_isolated-4] [INFO] [1796310995.847284034] [behavior_server]: Configuring backup
+[component_container_isolated-4] [INFO] [1796310995.903155279] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[component_container_isolated-4] [INFO] [1796310995.914321738] [behavior_server]: Configuring drive_on_heading
+[component_container_isolated-4] [INFO] [1796310995.956086338] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[component_container_isolated-4] [INFO] [1796310995.970233530] [behavior_server]: Configuring assisted_teleop
+[component_container_isolated-4] [INFO] [1796310996.022902019] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[component_container_isolated-4] [INFO] [1796310996.028316031] [behavior_server]: Configuring wait
+[component_container_isolated-4] [INFO] [1796310996.081609206] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[component_container_isolated-4] [INFO] [1796310996.082985767] [bt_navigator]: Configuring
+[spawn_entity.py-10] [INFO] [1796310997.307201359] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-10] [INFO] [1796310997.307918980] [spawn_entity]: Loading entity XML from file /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/worlds/wheelchair.sdf
+[spawn_entity.py-10] [INFO] [1796310997.321866181] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-10] [INFO] [1796310997.322588289] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-3] [INFO] [1796310997.481180207] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-8] [INFO] [1796310997.488177031] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-8] [INFO] [1796310997.496727513] [spawn_entity]: Loading entity XML from file /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/worlds/pedestrian.sdf
+[spawn_entity.py-3] [INFO] [1796310997.501576603] [spawn_entity]: Loading entity XML from file /dev/shm/hospital-v3-resume/tmp/hospital-waffle-vxedr_l2.sdf
+[spawn_entity.py-8] [INFO] [1796310997.503267832] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1796310997.513709753] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1796310997.514486647] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-8] [INFO] [1796310997.518145508] [spawn_entity]: Waiting for service /spawn_entity
+[component_container_isolated-4] [INFO] [1796310997.530299127] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[component_container_isolated-4] [INFO] [1796310997.530965490] [waypoint_follower]: Configuring
+[spawn_entity.py-7] [INFO] [1796310997.544046829] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-7] [INFO] [1796310997.556949087] [spawn_entity]: Loading entity XML from file /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/worlds/chair.sdf
+[spawn_entity.py-7] [INFO] [1796310997.583090143] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-7] [INFO] [1796310997.583884460] [spawn_entity]: Waiting for service /spawn_entity
+[component_container_isolated-4] [INFO] [1796310997.763648975] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[component_container_isolated-4] [INFO] [1796310997.772494107] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[component_container_isolated-4] [INFO] [1796310997.772842077] [velocity_smoother]: Configuring velocity smoother
+[component_container_isolated-4] [INFO] [1796310997.830549932] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[component_container_isolated-4] [INFO] [1796310997.832715390] [controller_server]: Activating
+[component_container_isolated-4] [INFO] [1796310997.832773200] [local_costmap.local_costmap]: Activating
+[component_container_isolated-4] [INFO] [1796310997.832794671] [local_costmap.local_costmap]: Checking transform
+[component_container_isolated-4] [INFO] [1796310997.832818606] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-12] [INFO] [1796310997.855683125] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-12] [INFO] [1796310997.859604495] [spawn_entity]: Loading entity XML from file /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/worlds/medicine.sdf
+[spawn_entity.py-12] [INFO] [1796310997.866040485] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-12] [INFO] [1796310997.866899966] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-11] [INFO] [1796310997.901699298] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-11] [INFO] [1796310997.905070073] [spawn_entity]: Loading entity XML from file /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/worlds/sliding_door.sdf
+[spawn_entity.py-11] [INFO] [1796310997.908551679] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-11] [INFO] [1796310997.909214215] [spawn_entity]: Waiting for service /spawn_entity
+[door-13] [INFO] [1796310998.319549578] [hospital_door]: Initial door mode: normal
+[door-13] [INFO] [1796310998.321723312] [hospital_door]: CLOSED
+[component_container_isolated-4] [INFO] [1796310998.333744288] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-4] [INFO] [1796310998.834532070] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-4] [INFO] [1796310999.478540069] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[vision-6] [INFO] [1796310999.490738812] [hospital_vision]: Loaded /home/ros2/hospital_robot_ws/runtime/yolox-nano.onnx, CPU, input=416, requested rate=3.0 Hz
+[gzserver-1] [INFO] [1796310999.715549135] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1796310999.718799982] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-7] [INFO] [1796310999.729395604] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-8] [INFO] [1796310999.732635540] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-11] [INFO] [1796310999.753035722] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-3] [INFO] [1796310999.754946267] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-10] [INFO] [1796310999.758155525] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-12] [INFO] [1796310999.761700630] [spawn_entity]: Calling service /spawn_entity
+[component_container_isolated-4] [INFO] [1796310999.833254287] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-8] [INFO] [1796310999.986554767] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [hospital_pedestrian]
+[spawn_entity.py-7] [INFO] [1796311000.238155135] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [hospital_chair]
+[INFO] [spawn_entity.py-8]: process has finished cleanly [pid 53106]
+[component_container_isolated-4] [INFO] [1796311000.335072867] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-11] [INFO] [1796311000.479867081] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [hospital_sliding_door]
+[INFO] [spawn_entity.py-7]: process has finished cleanly [pid 53104]
+[INFO] [spawn_entity.py-11]: process has finished cleanly [pid 53114]
+[component_container_isolated-4] [INFO] [1796311000.833531263] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [INFO] [1796311000.954904836] [turtlebot3_imu]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+[spawn_entity.py-3] [INFO] [1796311001.271585384] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [waffle_pi]
+[component_container_isolated-4] [INFO] [1796311001.337072704] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 53096]
+[gzserver-1] [INFO] [1796311001.681893671] [camera_driver]: Publishing camera info to [/camera/camera_info]
+[component_container_isolated-4] [INFO] [1796311001.833400480] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [INFO] [1796311001.853250305] [turtlebot3_diff_drive]: Wheel pair 1 separation set to [0.287000m]
+[gzserver-1] [INFO] [1796311001.853335848] [turtlebot3_diff_drive]: Wheel pair 1 diameter set to [0.066000m]
+[gzserver-1] [INFO] [1796311001.856641576] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+[gzserver-1] [INFO] [1796311001.876668129] [turtlebot3_diff_drive]: Advertise odometry on [/odom]
+[gzserver-1] [INFO] [1796311001.888798779] [turtlebot3_diff_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[gzserver-1] [INFO] [1796311001.963623753] [turtlebot3_joint_state]: Going to publish joint [wheel_left_joint]
+[gzserver-1] [INFO] [1796311001.965345579] [turtlebot3_joint_state]: Going to publish joint [wheel_right_joint]
+[vision-6] [WARN] [1796311002.033456975] [hospital_vision]: TRAFFIC HOLD: camera or scan stale
+[spawn_entity.py-10] [INFO] [1796311002.229772467] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [hospital_wheelchair]
+[component_container_isolated-4] [INFO] [1796311002.334054294] [local_costmap.local_costmap]: start
+[spawn_entity.py-12] [INFO] [1796311002.461887475] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [hospital_medicine]
+[component_container_isolated-4] [INFO] [1796311002.529314623] [amcl]: createLaserObject
+[component_container_isolated-4] [INFO] [1796311002.545056114] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [spawn_entity.py-10]: process has finished cleanly [pid 53112]
+[component_container_isolated-4] [INFO] [1796311002.663905883] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[component_container_isolated-4] [INFO] [1796311002.663995252] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[component_container_isolated-4] [INFO] [1796311002.667962417] [smoother_server]: Activating
+[component_container_isolated-4] [INFO] [1796311002.668026980] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796311002.794421126] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[component_container_isolated-4] [INFO] [1796311002.794536545] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[component_container_isolated-4] [INFO] [1796311002.796265464] [planner_server]: Activating
+[component_container_isolated-4] [INFO] [1796311002.796331579] [global_costmap.global_costmap]: Activating
+[component_container_isolated-4] [INFO] [1796311002.796347750] [global_costmap.global_costmap]: Checking transform
+[component_container_isolated-4] [INFO] [1796311002.796399839] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation at time 0.678000, but only time 1.572000 is in the buffer, when looking up transform from frame [base_link] to frame [map]
+[INFO] [spawn_entity.py-12]: process has finished cleanly [pid 53116]
+[component_container_isolated-4] [INFO] [1796311003.296913068] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.916000 but the earliest data is at time 1.572000, when looking up transform from frame [base_link] to frame [map]
+[vision-6] [INFO] [1796311003.499721056] [hospital_vision]: OBSERVED {"stamp": 0.914, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.7148, "bbox_xyxy": [0, 44, 108, 122]}
+[component_container_isolated-4] [INFO] [1796311003.796591567] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.188000 but the earliest data is at time 1.572000, when looking up transform from frame [base_link] to frame [map]
+[vision-6] [INFO] [1796311004.276731205] [hospital_vision]: OBSERVED {"stamp": 1.164, "region": "corridor", "task_area": "", "class": "chair", "confidence": 0.3144, "bbox_xyxy": [195, 28, 245, 121]}
+[component_container_isolated-4] [INFO] [1796311004.296557262] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.426000 but the earliest data is at time 1.572000, when looking up transform from frame [base_link] to frame [map]
+[component_container_isolated-4] [INFO] [1796311004.797265543] [global_costmap.global_costmap]: start
+[vision-6] [INFO] [1796311005.494761569] [hospital_vision]: TRAFFIC CLEAR front_scan_m=2.3080079555511475
+[component_container_isolated-4] [INFO] [1796311005.801752120] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[component_container_isolated-4] [INFO] [1796311005.808229389] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796311005.920954200] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[component_container_isolated-4] [INFO] [1796311005.921053409] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[component_container_isolated-4] [INFO] [1796311005.922361722] [behavior_server]: Activating
+[component_container_isolated-4] [INFO] [1796311005.922401307] [behavior_server]: Activating spin
+[component_container_isolated-4] [INFO] [1796311005.922429320] [behavior_server]: Activating backup
+[component_container_isolated-4] [INFO] [1796311005.922445701] [behavior_server]: Activating drive_on_heading
+[component_container_isolated-4] [INFO] [1796311005.922460560] [behavior_server]: Activating assisted_teleop
+[component_container_isolated-4] [INFO] [1796311005.922474646] [behavior_server]: Activating wait
+[component_container_isolated-4] [INFO] [1796311005.922492280] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796311006.038385281] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[component_container_isolated-4] [INFO] [1796311006.038506451] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[component_container_isolated-4] [INFO] [1796311006.039462484] [bt_navigator]: Activating
+[component_container_isolated-4] [INFO] [1796311006.539419667] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796311006.664296734] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[component_container_isolated-4] [INFO] [1796311006.664362709] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[component_container_isolated-4] [INFO] [1796311006.664748491] [waypoint_follower]: Activating
+[component_container_isolated-4] [INFO] [1796311006.664931037] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796311006.792349295] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[component_container_isolated-4] [INFO] [1796311006.792458502] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[component_container_isolated-4] [INFO] [1796311006.793588906] [velocity_smoother]: Activating
+[component_container_isolated-4] [INFO] [1796311006.793672926] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796311006.921714425] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[component_container_isolated-4] [INFO] [1796311006.921788996] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-4] [INFO] [1796311006.921803624] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[vision-6] [INFO] [1796311013.278942193] [hospital_vision]: OBSERVED {"stamp": 5.164, "region": "corridor", "task_area": "", "class": "bench", "confidence": 0.3532, "bbox_xyxy": [92, 76, 162, 112]}
+[mission_manager-5] [INFO] [1796311013.985424427] [mission_manager]: PATROL_STARTED patrol
+[mission_manager-5] [INFO] [1796311013.990088734] [mission_manager]: SENT patrol stage=1/3 area=ward_a
+[mission_manager-5] [INFO] [1796311013.995297109] [mission_manager]: ACTIVE patrol stage=1/3 area=ward_a
+[component_container_isolated-4] [INFO] [1796311014.004813547] [bt_navigator]: Begin navigating from current location (-4.50, -0.00) to (-3.60, -2.45)
+[component_container_isolated-4] [INFO] [1796311014.025839268] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311014.025988051] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[component_container_isolated-4] [WARN] [1796311014.737455101] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311015.077101319] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311015.535690967] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311015.759808596] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311015.885959385] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311016.076945065] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311016.387923432] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311017.127031480] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311017.367788012] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311017.445045561] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311017.888586096] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311018.176821823] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311018.776393565] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311019.177580700] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311019.435608060] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311020.226909130] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311020.385945836] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311021.005708573] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311021.243080548] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311021.245573714] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311021.283798685] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311021.777811422] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311022.238762604] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311022.276993654] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311023.095359231] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311023.294844653] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[component_container_isolated-4] [INFO] [1796311023.327435631] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311023.526610875] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311024.376977297] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311024.628849862] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311025.376620616] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311025.696927115] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311026.159954739] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311026.426723953] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311026.548654668] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311027.428651751] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311027.430689945] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311027.883581073] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311027.888730294] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311028.317936379] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311028.477788332] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311029.076993674] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311029.527111607] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311030.436824042] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311030.527890831] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311031.532888167] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311031.537133994] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311031.577073915] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1796311032.578871638] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311033.597544024] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311033.627113836] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1796311034.677672484] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311035.187135748] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311035.569110386] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311035.727135996] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311036.688991399] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311036.697935138] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311036.727335976] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311036.888263558] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311037.747256781] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311037.768594828] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311037.778123155] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311038.638894517] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311038.776958415] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1796311039.827179671] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [INFO] [1796311040.185237017] [controller_server]: Reached the goal!
+[mission_manager-5] [INFO] [1796311040.219392608] [mission_manager]: ARRIVED patrol stage=1/3 area=ward_a
+[component_container_isolated-4] [INFO] [1796311040.221074084] [bt_navigator]: Goal succeeded
+[component_container_isolated-4] [WARN] [1796311040.223894669] [planner_server]: No planners specified in action call. Server will use only plugin GridBased  in server. This warning will appear once.
+[mission_manager-5] [INFO] [1796311040.236795644] [mission_manager]: main length=9.104765 memory=0.000000 score=35.018328
+[mission_manager-5] [INFO] [1796311040.263779205] [mission_manager]: north length=12.935044 memory=0.000000 score=53.750168 conditional_on_door
+[mission_manager-5] [INFO] [1796311040.263840541] [mission_manager]: SELECTED main lowest_feasible_cost
+[mission_manager-5] [INFO] [1796311040.268197267] [mission_manager]: DETOUR_WAYPOINT main_west
+[mission_manager-5] [INFO] [1796311040.273218752] [mission_manager]: SENT patrol stage=2/3 area=ward_b
+[mission_manager-5] [INFO] [1796311040.284139045] [mission_manager]: ACTIVE patrol stage=2/3 area=ward_b
+[component_container_isolated-4] [INFO] [1796311040.289750217] [bt_navigator]: Begin navigating from current location (-3.51, -2.23) to (-1.55, -0.84)
+[component_container_isolated-4] [WARN] [1796311040.301287008] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311040.330517697] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311040.330808808] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311040.385919597] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311040.436094753] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311040.483647838] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311040.531851781] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311040.582322035] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311040.631393970] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311040.681591952] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311040.731648403] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311040.781316799] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311040.839106362] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311040.883550948] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311040.932814549] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311040.981267281] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.031214953] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.081649277] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [ERROR] [1796311041.081852703] [controller_server]: Controller patience exceeded
+[component_container_isolated-4] [WARN] [1796311041.081906996] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1796311041.102862433] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1796311041.105426503] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311041.146562149] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311041.156440875] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311041.206687065] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.256953669] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.306851420] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.353213456] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311041.358291438] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311041.358538325] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311041.407116643] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311041.456792412] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.501460578] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311041.507102471] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.558377770] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.606867469] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.656681356] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.707858879] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.711908735] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311041.721202435] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311041.756819183] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.806793846] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.859900933] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.906703278] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311041.957068301] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [ERROR] [1796311041.957204589] [controller_server]: Controller patience exceeded
+[component_container_isolated-4] [WARN] [1796311041.957251388] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1796311041.970536360] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1796311041.971043972] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1796311042.142192242] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311042.350104308] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311042.810263881] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.5000 Hz
+[component_container_isolated-4] [INFO] [1796311042.825351897] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311042.825758678] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311042.876611884] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311042.926317936] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311042.976467450] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311043.026059395] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311043.075867776] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311043.126256712] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311043.176204389] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311043.227197767] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311043.276156669] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311043.326388937] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311043.376014532] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311043.428606890] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311043.476598193] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311043.526768730] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311043.576484901] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311043.626620384] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [ERROR] [1796311043.626689755] [controller_server]: Controller patience exceeded
+[component_container_isolated-4] [WARN] [1796311043.626778593] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1796311043.642543544] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1796311043.645150371] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311043.747065374] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311043.747243902] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1796311043.747580720] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311043.799204774] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311043.852708339] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [INFO] [1796311043.905156774] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311043.905760839] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311043.958556823] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311044.009204386] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311044.061707502] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311044.112306971] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311044.162922571] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311044.213678297] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311044.264245754] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311044.315148728] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311044.365620909] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311044.416724893] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311044.467193243] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311044.517737878] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [ERROR] [1796311044.517810486] [controller_server]: Controller patience exceeded
+[component_container_isolated-4] [WARN] [1796311044.517893393] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1796311044.533094624] [behavior_server]: Running spin
+[component_container_isolated-4] [INFO] [1796311044.533266590] [behavior_server]: Turning 1.57 for spin behavior.
+[component_container_isolated-4] [WARN] [1796311045.150587367] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311045.271729967] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311046.453542602] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311047.491272861] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311048.602805342] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311050.650106699] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311050.937966552] [behavior_server]: spin completed successfully
+[component_container_isolated-4] [INFO] [1796311050.988056137] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311050.988305289] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311050.990078688] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311051.039387638] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311051.089207821] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.138485450] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.197690934] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.239298420] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.288808339] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.338380144] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.389266047] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.438542651] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.488912387] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.520464637] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311051.539588225] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.592739390] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.638939956] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.688738132] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.738789623] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.788403357] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311051.838653258] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [ERROR] [1796311051.838714264] [controller_server]: Controller patience exceeded
+[component_container_isolated-4] [WARN] [1796311051.838748809] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1796311051.851243265] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1796311051.854886369] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311051.946950696] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311051.947053711] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1796311051.947096251] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311051.956612831] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311052.006640536] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [INFO] [1796311052.056515976] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311052.056830692] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311052.107697928] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311052.156585974] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311052.206876718] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311052.256709274] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311052.306503264] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311052.356688428] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311052.406749729] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311052.456411379] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311052.506384163] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311052.557788496] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311052.606626188] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311052.656513327] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311052.706891266] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [ERROR] [1796311052.706959175] [controller_server]: Controller patience exceeded
+[component_container_isolated-4] [WARN] [1796311052.706995724] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1796311052.721876171] [behavior_server]: Running wait
+[component_container_isolated-4] [WARN] [1796311053.000440744] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311054.001371089] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311055.512813087] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311056.560937881] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311056.999914810] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311057.592348315] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311058.022430363] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311058.489977477] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311058.700737728] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311060.385144998] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311060.610187727] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311061.629988670] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311061.891270409] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311063.423908717] [behavior_server]: wait completed successfully
+[component_container_isolated-4] [INFO] [1796311063.481162922] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311063.482151283] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311063.533358445] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311063.582857972] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311063.631849137] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311063.682270621] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311063.733884362] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311063.783727200] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311063.833460801] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311063.882266342] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311063.933354327] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311063.983693728] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.031625423] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.082693440] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.133152523] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.181903831] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.231892320] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [ERROR] [1796311064.232008069] [controller_server]: Controller patience exceeded
+[component_container_isolated-4] [WARN] [1796311064.234121792] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1796311064.250758338] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1796311064.252960678] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311064.303922102] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311064.344071138] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311064.344239216] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1796311064.344295943] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311064.354071187] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.403677935] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.453480321] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.503914486] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [INFO] [1796311064.553339941] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311064.553732354] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311064.603323032] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311064.655470523] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.703447273] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.753811318] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.804092122] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.854502672] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.904047331] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.954034700] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311064.960767559] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311065.004486080] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311065.053859271] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311065.103680262] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [ERROR] [1796311065.103809587] [controller_server]: Controller patience exceeded
+[component_container_isolated-4] [WARN] [1796311065.103969460] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1796311065.122733253] [behavior_server]: Running backup
+[component_container_isolated-4] [INFO] [1796311065.122878158] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[component_container_isolated-4] [WARN] [1796311066.350787050] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311067.393678003] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311068.325350244] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311068.330019676] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311069.090765491] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311070.366694937] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311070.572364394] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311070.770747434] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311070.781837251] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311071.211414255] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311071.430440953] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311072.230059768] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311072.494216534] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311076.520737362] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311077.690303412] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311077.880045196] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311077.936730742] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311077.960574279] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.137043361] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.140131486] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.166057383] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.178971690] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.182801630] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.193807203] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.220904838] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.257597316] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.287939482] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.297736738] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.371900638] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.378030020] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.407844509] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.464962892] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.471215137] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.534339460] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.547216986] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.562674437] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.600460975] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.602864184] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311078.722881804] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311080.152753180] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311080.199855279] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311080.224898752] [behavior_server]: backup completed successfully
+[component_container_isolated-4] [WARN] [1796311080.273506290] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311080.274930947] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311080.275161523] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311080.325679046] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311080.376218490] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311080.425768653] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311080.475711798] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311080.525516673] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311080.578475087] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311080.584035412] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311080.627917424] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311080.662679905] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311080.677068912] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311080.725849968] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311080.775869027] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311080.826549960] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311080.843085190] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311080.875790055] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311080.925469162] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311080.975513068] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311081.028217890] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311081.076706521] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [ERROR] [1796311081.076768809] [controller_server]: Controller patience exceeded
+[component_container_isolated-4] [WARN] [1796311081.076851205] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1796311081.093359439] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1796311081.094337673] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311081.139768055] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311081.149928757] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311081.199750441] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311081.249309625] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [INFO] [1796311081.299843848] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311081.300188219] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311081.371896993] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311081.399334829] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311081.449614910] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311081.499365426] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311081.549606504] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311081.599521025] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311081.649759728] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311081.700534035] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311081.749617451] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311081.799306672] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311081.849450846] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311081.899811469] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [ERROR] [1796311081.899876412] [controller_server]: Controller patience exceeded
+[component_container_isolated-4] [WARN] [1796311081.899922139] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1796311081.913476625] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1796311081.914704662] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-4] [WARN] [1796311082.803410230] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.5000 Hz
+[component_container_isolated-4] [INFO] [1796311082.819079210] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311082.819332008] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311082.871154938] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311082.919626524] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311082.969655277] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.005642421] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311083.013722965] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311083.019611762] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.069841971] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.119630787] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.169742846] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.221421902] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.269831536] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.319855932] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.373649989] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.419986922] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.435931641] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311083.471622953] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.519669612] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.569671023] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.619789812] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.642832197] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311083.669961747] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [ERROR] [1796311083.670025477] [controller_server]: Controller patience exceeded
+[component_container_isolated-4] [WARN] [1796311083.670059972] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1796311083.683484439] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1796311083.686807489] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311083.747660557] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311083.747820309] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1796311083.747879471] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311083.787667028] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.837397836] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311083.856016575] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [INFO] [1796311083.888595631] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311083.889990942] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311083.937865192] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311083.988411174] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311084.037480147] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311084.087539443] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311084.137780463] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311084.187472424] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311084.241631740] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311084.282906099] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311084.290941986] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311084.292706057] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311084.337654670] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311084.387651218] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311084.437812026] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311084.487577945] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311084.537457623] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [ERROR] [1796311084.537517055] [controller_server]: Controller patience exceeded
+[component_container_isolated-4] [WARN] [1796311084.537565677] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1796311084.553962752] [behavior_server]: Running spin
+[component_container_isolated-4] [INFO] [1796311084.554122835] [behavior_server]: Turning 1.57 for spin behavior.
+[component_container_isolated-4] [WARN] [1796311086.463529643] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311086.834033692] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[vision-6] [INFO] [1796311087.830243301] [hospital_vision]: OBSERVED {"stamp": 39.914, "region": "ward_a", "task_area": "ward_b", "class": "chair", "confidence": 0.4573, "bbox_xyxy": [0, 6, 75, 125]}
+[component_container_isolated-4] [WARN] [1796311088.955241262] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[vision-6] [INFO] [1796311089.335500763] [hospital_vision]: OBSERVED {"stamp": 40.664, "region": "ward_a", "task_area": "ward_b", "class": "person", "confidence": 0.6049, "bbox_xyxy": [66, 67, 124, 115]}
+[component_container_isolated-4] [WARN] [1796311089.893873950] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311089.906524320] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[vision-6] [INFO] [1796311089.998033085] [hospital_vision]: OBSERVED {"stamp": 40.914, "region": "ward_a", "task_area": "ward_b", "class": "traffic_light", "confidence": 0.479, "bbox_xyxy": [128, 70, 187, 115]}
+[component_container_isolated-4] [INFO] [1796311090.555199734] [behavior_server]: spin completed successfully
+[component_container_isolated-4] [INFO] [1796311090.607998800] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311090.608237903] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311090.658454713] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311090.709145880] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311090.759874299] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311090.808377325] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311090.858512570] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311090.908896887] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311090.962880846] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311091.008611146] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311091.059731012] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311091.108529936] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311091.158710114] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311091.208784422] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311091.262362399] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311091.308507222] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311091.359125669] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311091.408765634] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [ERROR] [1796311091.408884098] [controller_server]: Controller patience exceeded
+[component_container_isolated-4] [WARN] [1796311091.408971344] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [INFO] [1796311091.424998763] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-4] [INFO] [1796311091.427562264] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-4] [WARN] [1796311091.549110505] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311091.549287420] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[component_container_isolated-4] [WARN] [1796311091.549345369] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311091.599869568] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [INFO] [1796311091.650358350] [controller_server]: Passing new path to controller.
+[component_container_isolated-4] [WARN] [1796311091.652410965] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311091.703344319] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-4] [WARN] [1796311091.755808798] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311091.812935062] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311091.863626458] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311091.915210753] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311091.966249163] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311091.983372097] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[component_container_isolated-4] [WARN] [1796311092.018477225] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311092.072849196] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311092.125346186] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311092.176416947] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [WARN] [1796311092.227440018] [controller_server]: Received plan with zero length
+[component_container_isolated-4] [ERROR] [1796311092.227550136] [controller_server]: Controller patience exceeded
+[component_container_isolated-4] [WARN] [1796311092.227691544] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-4] [WARN] [1796311092.253379160] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[mission_manager-5] [INFO] [1796311092.256947974] [mission_manager]: STAGE_FAILED patrol stage=2/3 area=ward_b
+[mission_manager-5] [INFO] [1796311092.260413434] [mission_manager]: ABORTED patrol
+[mission_manager-5] [INFO] [1796311092.268570689] [mission_manager]: PATROL_FINISHED ABORTED
+[component_container_isolated-4] [ERROR] [1796311092.268930280] [bt_navigator]: Goal failed
+[vision-6] [INFO] [1796311092.309191704] [hospital_vision]: PATROL_REPORT {"result": "ABORTED", "findings": [{"stamp": 6.914, "region": "corridor", "task_area": "ward_a", "class": "bench", "confidence": 0.508, "bbox_xyxy": [0, 70, 34, 114]}, {"stamp": 39.914, "region": "ward_a", "task_area": "ward_b", "class": "chair", "confidence": 0.4573, "bbox_xyxy": [0, 6, 75, 125]}, {"stamp": 40.664, "region": "ward_a", "task_area": "ward_b", "class": "person", "confidence": 0.6049, "bbox_xyxy": [66, 67, 124, 115]}, {"stamp": 40.914, "region": "ward_a", "task_area": "ward_b", "class": "traffic_light", "confidence": 0.479, "bbox_xyxy": [128, 70, 187, 115]}]}
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[component_container_isolated-4] [INFO] [1796311098.693398265] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container_isolated-4] [INFO] [1796311098.693489458] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[component_container_isolated-4] [INFO] [1796311098.693755321] [waypoint_follower]: Deactivating
+[component_container_isolated-4] [INFO] [1796311098.693805195] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[robot_state_publisher-2] [INFO] [1796311098.698528913] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container_isolated-4] [INFO] [1796311098.706427737] [waypoint_follower]: Cleaning up
+[component_container_isolated-4] [INFO] [1796311098.732741854] [lifecycle_manager_navigation]: [34m[1mHave not received a heartbeat from waypoint_follower.[0m[0m
+[component_container_isolated-4] [ERROR] [1796311098.732783683] [lifecycle_manager_navigation]: CRITICAL FAILURE: SERVER waypoint_follower IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[component_container_isolated-4] [INFO] [1796311098.732988521] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[component_container_isolated-4] [INFO] [1796311098.733021934] [lifecycle_manager_navigation]: [34m[1mResetting managed nodes...[0m[0m
+[component_container_isolated-4] [INFO] [1796311098.733160907] [lifecycle_manager_navigation]: [34m[1mDeactivating velocity_smoother[0m[0m
+[component_container_isolated-4] [INFO] [1796311098.739162582] [velocity_smoother]: Deactivating
+[component_container_isolated-4] [INFO] [1796311098.739262942] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796311099.191689321] [lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_follower[0m[0m
+[component_container_isolated-4] [INFO] [1796311099.266234959] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796311099.266280996] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[component_container_isolated-4] [INFO] [1796311099.266308207] [velocity_smoother]: Cleaning up
+[component_container_isolated-4] [INFO] [1796311099.266340498] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796311099.266351710] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[component_container_isolated-4] [INFO] [1796311099.271415861] [bt_navigator]: Deactivating
+[component_container_isolated-4] [INFO] [1796311099.280635034] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[component_container_isolated-4] [WARN] [1796311099.279785517] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[component_container_isolated-4] [WARN] [1796311099.281979868] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[component_container_isolated-4] [ERROR] [1796311099.281996319] [waypoint_follower]: Unable to start transition 4 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[component_container_isolated-4] [INFO] [1796311099.293640159] [bt_navigator]: Cleaning up
+[component_container_isolated-4] [ERROR] [1796311099.305623271] [lifecycle_manager_navigation]: Failed to change state for node: waypoint_follower
+[component_container_isolated-4] [INFO] [1796311099.305679417] [lifecycle_manager_navigation]: [34m[1mDeactivating bt_navigator[0m[0m
+[mission_manager-5] [INFO] [1796311098.711667290] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 53094]
+[component_container_isolated-4] [WARN] [1796311099.412833058] [rcl_lifecycle]: No transition matching 4 found for current state cleaningup
+[component_container_isolated-4] [WARN] [1796311099.412899614] [rcl_lifecycle]: No transition matching 4 found for current state cleaningup
+[component_container_isolated-4] [ERROR] [1796311099.412912478] [bt_navigator]: Unable to start transition 4 from current state cleaningup: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[component_container_isolated-4] [ERROR] [1796311099.416993510] [lifecycle_manager_navigation]: Failed to change state for node: bt_navigator
+[component_container_isolated-4] [INFO] [1796311099.417174041] [lifecycle_manager_navigation]: [34m[1mDeactivating behavior_server[0m[0m
+[component_container_isolated-4] [INFO] [1796311099.421174410] [behavior_server]: Deactivating
+[component_container_isolated-4] [INFO] [1796311099.421326718] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[INFO] [mission_manager-5]: process has finished cleanly [pid 53100]
+[INFO] [pedestrian-9]: process has finished cleanly [pid 53110]
+[component_container_isolated-4] [INFO] [1796311099.551916369] [lifecycle_manager_navigation]: [34m[1mDeactivating planner_server[0m[0m
+[component_container_isolated-4] [INFO] [1796311099.552447614] [planner_server]: Deactivating
+[component_container_isolated-4] [INFO] [1796311099.552511485] [global_costmap.global_costmap]: Deactivating
+[INFO] [door-13]: process has finished cleanly [pid 53125]
+[component_container_isolated-4] [INFO] [1796311099.677334326] [bt_navigator]: Completed Cleaning up
+[component_container_isolated-4] [INFO] [1796311099.677639754] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796311099.677664391] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[INFO] [vision-6]: process has finished cleanly [pid 53102]
+[component_container_isolated-4] [INFO] [1796311099.798041170] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[component_container_isolated-4] [INFO] [1796311099.798107746] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796311099.910713783] [lifecycle_manager_navigation]: [34m[1mDeactivating smoother_server[0m[0m
+[component_container_isolated-4] [INFO] [1796311099.911008150] [smoother_server]: Deactivating
+[component_container_isolated-4] [INFO] [1796311099.911047695] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796311100.024911490] [lifecycle_manager_navigation]: [34m[1mDeactivating controller_server[0m[0m
+[component_container_isolated-4] [INFO] [1796311100.026136037] [controller_server]: Deactivating
+[component_container_isolated-4] [INFO] [1796311100.026219956] [local_costmap.local_costmap]: Deactivating
+[INFO] [gzserver-1]: process has finished cleanly [pid 53092]
+[component_container_isolated-4] [INFO] [1796311100.139566939] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[component_container_isolated-4] [INFO] [1796311100.251588735] [lifecycle_manager_navigation]: [34m[1mCleaning up velocity_smoother[0m[0m
+[component_container_isolated-4] [WARN] [1796311100.252749150] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[component_container_isolated-4] [WARN] [1796311100.252808873] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[component_container_isolated-4] [ERROR] [1796311100.252821487] [velocity_smoother]: Unable to start transition 2 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[component_container_isolated-4] [INFO] [1796311100.254518728] [lifecycle_manager_navigation]: [34m[1mCleaning up waypoint_follower[0m[0m
+[component_container_isolated-4] [WARN] [1796311100.254789701] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[component_container_isolated-4] [WARN] [1796311100.254810370] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[component_container_isolated-4] [ERROR] [1796311100.254819026] [waypoint_follower]: Unable to start transition 2 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[component_container_isolated-4] [INFO] [1796311100.255368606] [lifecycle_manager_navigation]: [34m[1mCleaning up bt_navigator[0m[0m
+[component_container_isolated-4] [WARN] [1796311100.263739483] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[component_container_isolated-4] [WARN] [1796311100.263766805] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[component_container_isolated-4] [ERROR] [1796311100.263775641] [bt_navigator]: Unable to start transition 2 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[component_container_isolated-4] [INFO] [1796311100.264768440] [lifecycle_manager_navigation]: [34m[1mCleaning up behavior_server[0m[0m
+[component_container_isolated-4] [INFO] [1796311100.264930597] [behavior_server]: Cleaning up
+[component_container_isolated-4] [INFO] [1796311100.289166489] [lifecycle_manager_navigation]: [34m[1mCleaning up planner_server[0m[0m
+[component_container_isolated-4] [INFO] [1796311100.289300022] [planner_server]: Cleaning up
+[component_container_isolated-4] [INFO] [1796311100.300698036] [global_costmap.global_costmap]: Cleaning up
+[ERROR] [component_container_isolated-4]: process[component_container_isolated-4] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [component_container_isolated-4]: sending signal 'SIGTERM' to process[component_container_isolated-4]
+[ERROR] [component_container_isolated-4]: process[component_container_isolated-4] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[INFO] [component_container_isolated-4]: sending signal 'SIGKILL' to process[component_container_isolated-4]
+[ERROR] [component_container_isolated-4]: process has died [pid 53098, exit code -9, cmd '/opt/ros/humble/lib/rclcpp_components/component_container_isolated --ros-args --log-level info --ros-args -r __node:=nav2_container --params-file /dev/shm/hospital-v3-resume/tmp/launch_params_r6vr0e5l --params-file /dev/shm/hospital-v3-resume/tmp/launch_params_2jg942y_ -r /tf:=tf -r /tf_static:=tf_static'].
