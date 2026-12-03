@@ -1002,7 +1002,9 @@ private:
       }
       goal_ = handle;
       report("ACTIVE", label());
-      if ((held_ && !departure_) || user_cancel_ || (!queued_urgent_.empty() && !crossing_door_ && !cargo_loaded_)) {
+      const bool preempt_now = !queued_urgent_.empty() && !held_ && !departure_ &&
+        !crossing_door_ && !cargo_loaded_;
+      if ((held_ && !departure_) || user_cancel_ || preempt_now) {
         cancel_goal();
       }
     };

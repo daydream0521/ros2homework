@@ -21,16 +21,24 @@ def summarize(folder):
     entries = 0
     in_zone = False
     for row in close:
-        near = row['center_distance'] < 1.2
-        entries += near and not in_zone
-        in_zone = near
+        if row['center_distance'] < 1.2 and not in_zone:
+            entries += 1
+            in_zone = True
+        elif row['center_distance'] > 1.3:
+            in_zone = False
     waits = []
     paused = None
-    for row in commands:
+    for row in data:
+        if row['kind'] == 'decision' and row['status'].endswith('due_to_hold'):
+            if paused is not None:
+                waits.append(row['t'] - paused)
+                paused = None
+        if row['kind'] != 'mission':
+            continue
         state = row['status'].split()[0]
         if state == 'PAUSED':
             paused = row['t']
-        elif paused is not None and state in ('RESUMING', 'DETOUR_STARTED', 'BLOCKED', 'CANCELED'):
+        elif paused is not None and state in ('RESUMING', 'DETOUR_STARTED', 'BLOCKED', 'CANCELED', 'ABORTED'):
             waits.append(row['t'] - paused)
             paused = None
     if paused is not None:

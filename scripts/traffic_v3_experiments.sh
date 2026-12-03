@@ -6,17 +6,20 @@ out="$(realpath -m "$1")"
 mkdir -p "$out"
 repetitions="${2:-3}"
 domain="${ROS_DOMAIN_ID:-160}"
-for condition in persistent cleared; do
-  extra=()
-  if [[ "$condition" == cleared ]]; then extra+=(--release-after-leg 1); fi
-  for variant in v2 routes memory; do
-    routes=true
-    memory=false
-    if [[ "$variant" == v2 ]]; then routes=false; fi
-    if [[ "$variant" == memory ]]; then memory=true; fi
-    for ((run=1; run<=repetitions; run++)); do
+for ((run=1; run<=repetitions; run++)); do
+  for condition in persistent cleared; do
+    extra=()
+    if [[ "$condition" == cleared ]]; then extra+=(--release-after-leg 1); fi
+    for variant in memory routes v2; do
+      routes=true
+      memory=false
+      if [[ "$variant" == v2 ]]; then routes=false; fi
+      if [[ "$variant" == memory ]]; then memory=true; fi
       dest="$out/$condition-$variant-$run"
-      ROS_DOMAIN_ID=$domain V2_PEDESTRIAN=true V3_ROUTES=$routes V3_MEMORY=$memory V3_DOOR=false         bash scripts/v2_trial.sh "$dest" v3 hall_east --single --scenario blocking           --next-target hall_west --next-target hall_east --timeout 720 "${extra[@]}"           > "$dest.runner.log" 2>&1 || true
+      ROS_DOMAIN_ID=$domain V2_PEDESTRIAN=true V3_ROUTES=$routes V3_MEMORY=$memory V3_DOOR=false \
+        bash scripts/v2_trial.sh "$dest" v3 hall_east --single --scenario blocking \
+          --next-target hall_west --next-target hall_east --timeout 720 "${extra[@]}" \
+          > "$dest.runner.log" 2>&1 || true
       domain=$((domain+1))
     done
   done
