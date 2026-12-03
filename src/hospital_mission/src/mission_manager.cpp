@@ -104,7 +104,7 @@ public:
               m.blocked = true;
               record_incident(1, "facility_failed");
             }
-            finish("FAILED_DOOR");
+            fail_door("FAILED_DOOR");
           } else if (msg.data == "READY") {
             if (route_selection_ && detour_active_) {
               verify_open_door();
@@ -209,7 +209,7 @@ public:
           complete_recheck("INSUFFICIENT");
         }
         if (waiting_door_ && !checking_path_ && now() >= door_deadline_) {
-          finish("FAILED_DOOR_TIMEOUT");
+          fail_door("FAILED_DOOR_TIMEOUT");
         }
         if (!handoff_ticket_.empty() && now() >= handoff_deadline_) {
           report("HANDOFF_TIMEOUT", label() + " ticket=" + handoff_ticket_);
@@ -480,6 +480,23 @@ private:
     return length;
   }
 
+  void fail_door(const std::string & reason)
+  {
+    if (!route_selection_ || !detour_active_ || task_ == "door_cross" || held_) {
+      finish(reason);
+      return;
+    }
+    door_request_->publish(String().set__data("close"));
+    waiting_door_ = false;
+    detour_active_ = false;
+    last_door_side_.clear();
+    door_failure_ = reason;
+    report("DOOR_REPLAN", label());
+    if (!choose_route(false)) {
+      finish(reason);
+    }
+  }
+
   void enter_open_door()
   {
     waiting_door_ = false;
@@ -501,7 +518,11 @@ private:
     options.goal_response_callback = [this](auto handle) {
       if (!handle) {
         checking_path_ = false;
-        finish(user_cancel_ ? "CANCELED" : "FAILED_DOOR_ROUTE");
+        if (user_cancel_) {
+          finish("CANCELED");
+        } else {
+          fail_door("FAILED_DOOR_ROUTE");
+        }
       }
     };
     options.result_callback = [this](const auto & result) {
@@ -522,7 +543,7 @@ private:
       {
         enter_open_door();
       } else {
-        finish("FAILED_DOOR_ROUTE");
+        fail_door("FAILED_DOOR_ROUTE");
       }
     };
     through_->async_send_goal(request, options);
@@ -645,7 +666,7 @@ private:
     if (user_cancel_) {
       checking_path_ = false;
       finish("CANCELED");
-    } else if (index == 0) {
+    } else if (index == 0 && door_failure_.empty()) {
       request_candidate(1);
     } else {
       select_candidate();
@@ -661,7 +682,8 @@ private:
     }
     const unsigned best = choices_[0] <= choices_[1] ? 0u : 1u;
     if (!std::isfinite(choices_[best])) {
-      finish(reactive_choice_ ? "BLOCKED" : "NO_CANDIDATE_PATH");
+      finish(door_failure_.empty() ?
+        (reactive_choice_ ? "BLOCKED" : "NO_CANDIDATE_PATH") : door_failure_);
       return;
     }
     bypass_ = candidate(best);
@@ -764,6 +786,7 @@ private:
     }
     task_ = task;
     route_decided_ = false;
+    door_failure_.clear();
     last_door_side_.clear();
     route_ = std::move(route);
     step_ = 0;
@@ -803,6 +826,7 @@ private:
     handoff_timed_out_ = timed_out;
     ++step_;
     route_decided_ = false;
+    door_failure_.clear();
     if (!activate_urgent()) {
       send();
     }
@@ -905,6 +929,7 @@ private:
       route_ = std::move(suspended_->route);
       step_ = suspended_->step;
       route_decided_ = false;
+      door_failure_.clear();
       handoff_timed_out_ = suspended_->handoff_timed_out;
       suspended_.reset();
       report("TASK_RESTORED", label());
@@ -1068,6 +1093,7 @@ private:
           }
         }
         route_decided_ = false;
+        door_failure_.clear();
         if (++step_ == route_.size()) {
           if (cargo_loaded_) {
             report("CARGO_RETURNED", task_);
@@ -1137,7 +1163,7 @@ private:
   bool cargo_loaded_{false};
   rclcpp::Publisher<String>::SharedPtr cargo_;
   bool facility_door_{false}, waiting_door_{false}, crossing_door_{false}, saw_door_crossing_{false};
-  std::string last_door_side_;
+  std::string last_door_side_, door_failure_;
   rclcpp::Time door_deadline_{0, 0, RCL_ROS_TIME};
   rclcpp::Publisher<String>::SharedPtr door_request_;
   rclcpp::Subscription<String>::SharedPtr door_status_;
