@@ -1,0 +1,73 @@
+0.00 INPUT patrol
+0.00 PATROL_STARTED patrol
+0.00 SENT patrol stage=1/3 area=ward_a
+0.00 ACTIVE patrol stage=1/3 area=ward_a
+12.40 ARRIVED patrol stage=1/3 area=ward_a
+12.40 DETOUR_WAYPOINT main_west
+12.40 SENT patrol stage=2/3 area=ward_b
+12.40 ACTIVE patrol stage=2/3 area=ward_b
+14.10 INPUT start blocking
+22.40 PAUSING patrol stage=2/3 area=ward_b
+22.70 PAUSED patrol stage=2/3 area=ward_b
+22.70 WAITING_PASSAGE patrol stage=2/3 area=ward_b
+22.70 INPUT urgent ward_b
+22.70 URGENT_QUEUED urgent ward_b
+30.40 DETOUR_WAYPOINT north_west
+30.40 SENT patrol stage=2/3 area=ward_b
+30.40 ACTIVE patrol stage=2/3 area=ward_b
+54.80 DETOUR_REACHED north_west
+54.80 TASK_SUSPENDED patrol stage=2/3 area=ward_b
+54.80 URGENT_STARTED urgent ward_b
+54.80 SENT urgent ward_b stage=1/3 area=supply_area
+54.80 ACTIVE urgent ward_b stage=1/3 area=supply_area
+69.00 ARRIVED urgent ward_b stage=1/3 area=supply_area
+69.00 CARGO_LOADED urgent ward_b
+69.00 DETOUR_WAYPOINT north_west
+69.00 SENT urgent ward_b stage=2/3 area=ward_b
+69.00 ACTIVE urgent ward_b stage=2/3 area=ward_b
+78.40 DETOUR_REACHED north_west
+78.40 DOOR_REQUESTED urgent ward_b stage=2/3 area=ward_b
+81.10 DOOR_CLEAR_SCAN urgent ward_b stage=2/3 area=ward_b
+81.10 DETOUR_WAYPOINT north_east
+81.10 SENT urgent ward_b stage=2/3 area=ward_b
+81.10 ACTIVE urgent ward_b stage=2/3 area=ward_b
+91.40 DOOR_PASSED urgent ward_b stage=2/3 area=ward_b
+91.40 DETOUR_REACHED north_east
+91.40 DETOUR_COMPLETED urgent ward_b stage=2/3 area=ward_b
+91.40 SENT urgent ward_b stage=2/3 area=ward_b
+91.40 ACTIVE urgent ward_b stage=2/3 area=ward_b
+117.40 ARRIVED urgent ward_b stage=2/3 area=ward_b
+117.40 AWAITING_CONFIRMATION urgent ward_b stage=2/3 area=ward_b ticket=123000000000-1
+119.40 INPUT confirmation 123000000000-1
+119.40 CONFIRMATION_ACCEPTED urgent ward_b stage=2/3 area=ward_b ticket=123000000000-1
+119.40 DELIVERED urgent ward_b stage=2/3 area=ward_b
+119.40 CARGO_UNLOADED urgent ward_b
+119.40 SENT urgent ward_b stage=3/3 area=nurse_station
+119.40 ACTIVE urgent ward_b stage=3/3 area=nurse_station
+141.90 ARRIVED urgent ward_b stage=3/3 area=nurse_station
+141.90 SUCCEEDED urgent ward_b
+141.90 INPUT release after urgent delivery
+141.90 TASK_RESTORED patrol stage=2/3 area=ward_b
+141.90 SENT patrol stage=2/3 area=ward_b
+141.90 ACTIVE patrol stage=2/3 area=ward_b
+164.70 ARRIVED patrol stage=2/3 area=ward_b
+164.70 SENT patrol stage=3/3 area=nurse_station
+164.70 ACTIVE patrol stage=3/3 area=nurse_station
+187.40 ARRIVED patrol stage=3/3 area=nurse_station
+187.40 SUCCEEDED patrol
+187.40 PATROL_FINISHED SUCCEEDED
+187.40 DETOUR_WAYPOINT north_east
+187.40 SENT recheck main stage=1/1 area=inspect_main_west
+187.40 ACTIVE recheck main stage=1/1 area=inspect_main_west
+196.90 DETOUR_REACHED north_east
+196.90 DOOR_REQUESTED recheck main stage=1/1 area=inspect_main_west
+199.60 DOOR_CLEAR_SCAN recheck main stage=1/1 area=inspect_main_west
+199.60 DETOUR_WAYPOINT north_west
+199.60 SENT recheck main stage=1/1 area=inspect_main_west
+199.60 ACTIVE recheck main stage=1/1 area=inspect_main_west
+210.10 DOOR_PASSED recheck main stage=1/1 area=inspect_main_west
+210.10 DETOUR_REACHED north_west
+210.10 DETOUR_COMPLETED recheck main stage=1/1 area=inspect_main_west
+210.10 SENT recheck main stage=1/1 area=inspect_main_west
+210.10 ACTIVE recheck main stage=1/1 area=inspect_main_west
+229.20 RECHECK_FINISHED recheck main
