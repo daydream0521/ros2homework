@@ -24,9 +24,24 @@ bash scripts/ros-env ros2 launch hospital_bringup hospital_v3.launch.py door:=tr
 
 ## 对照复现
 
+先在有 Git 仓库的主机执行 `git archive --format=tar --output=v2-mission.tar 91dff9b src/hospital_mission`。将归档复制到 Ubuntu 的 `/dev/shm/v2-mission.tar`，在 Ubuntu 工作区执行以下命令。
+
 ```bash
-bash scripts/traffic_v3_experiments.sh /tmp/v3-traffic-study 3
-python3 scripts/summarize_v2.py /tmp/v3-traffic-study/*/
+cd ~/hospital_robot_ws
+study=/dev/shm/v3-study
+baseline="$study/baseline"
+mkdir -p "$baseline" "$study/ros"
+tar -xf /dev/shm/v2-mission.tar -C "$baseline"
+bash scripts/ros-env colcon --log-base "$baseline/log" build \
+  --base-paths "$baseline/src" --build-base "$baseline/build" \
+  --install-base "$baseline/install" --packages-select hospital_mission
+prefix="$baseline/install/hospital_mission"
+cp src/hospital_mission/config/locations_v3.yaml "$prefix/share/hospital_mission/config/"
+ROS_LOG_DIR="$study/ros" V2_MISSION_PREFIX="$prefix" ROS_DOMAIN_ID=70 \
+  bash scripts/traffic_v3_experiments.sh "$study/runs" 3
+python3 scripts/summarize_v2.py "$study"/runs/*/
 ```
 
-脚本在同一个 V3 世界和行人配置下，通过开关候选路线与记忆回放三组策略。每组跑持续拥堵、释放后恢复两种输入。固定端点 hall_east 与 hall_west 不会在阶段之间传送机器人，当前任务到达后才发布下一目标。释放条件预留 6 仿真秒供实体完成移动和实际传感器重新观测。最小表面间距用独立 Gazebo 观测的中心距减 0.23 m 机器人等效半径与 0.22 m 人物碰撞柱半径估算。脚本的每个试验目录保留任务、轨迹和决策，观察截止后仍未收到终态的任务单独记录。
+V2 组使用 `91dff9b` 的任务节点，V3 两组使用同一节点并只切换记忆代价。三个组使用同一 V3 场景、地图、行人配置和目的地点。每种策略运行持续拥堵和第一趟后移除障碍两种条件，各重复三次。每次从相同出生点出发，连跑东端、西端、东端。到达后才发送下一目标。移除障碍组等待 6 仿真秒，让行人移动和传感器重新观测。
+
+任务、轨迹和路线决策均保存为日志。物理间距按实时中心距减去 0.23 m 机器人等效半径和 0.22 m 行人碰撞柱半径估算。重复接近次数以中心距进入 1.2 m、越过 1.3 m 后允许再次计数。耗时以仿真时钟计，未收齐终态的试验保留输入与已完成阶段。
