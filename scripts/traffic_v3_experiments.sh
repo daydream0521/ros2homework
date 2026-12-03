@@ -5,6 +5,8 @@ cd "$(dirname "$0")/.."
 out="$(realpath -m "$1")"
 mkdir -p "$out"
 repetitions="${2:-3}"
+start_case="${3:-1}"
+case_number=0
 domain="${ROS_DOMAIN_ID:-160}"
 v2_prefix=${V2_MISSION_PREFIX:?set V2_MISSION_PREFIX to the built 91dff9b hospital_mission prefix}
 export HOSPITAL_METRICS_ONLY=true
@@ -13,6 +15,11 @@ for ((run=1; run<=repetitions; run++)); do
     extra=()
     if [[ "$condition" == cleared ]]; then extra+=(--release-after-leg 1); fi
     for variant in memory routes v2; do
+      case_number=$((case_number+1))
+      if ((case_number < start_case)); then
+        domain=$((domain+1))
+        continue
+      fi
       memory=false
       baseline=
       if [[ "$variant" == v2 ]]; then baseline="$v2_prefix"; fi
