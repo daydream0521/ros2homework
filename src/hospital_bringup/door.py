@@ -17,7 +17,7 @@ from tf2_ros import Buffer, TransformException, TransformListener
 class Door(Node):
     def __init__(self):
         super().__init__('hospital_door')
-        self.mode = 'normal'
+        self.mode = self.declare_parameter('fault_mode', 'normal').value
         self.state = 'CLOSED'
         self.height = 0.
         self.models = self.pending = None
@@ -44,6 +44,7 @@ class Door(Node):
         self.cargo_visible = self.create_publisher(String, '/facility/cargo/status', qos)
         self.create_timer(.1, self.update)
         self.create_timer(.05, self.update_cargo)
+        self.get_logger().info('Initial door mode: ' + self.mode)
         self.report('CLOSED')
 
     def now(self):
@@ -57,6 +58,7 @@ class Door(Node):
     def fault(self, msg):
         if msg.data in ('normal', 'delayed', 'failed'):
             self.mode = msg.data
+            self.get_logger().info('Door mode: ' + self.mode)
 
     def request(self, msg):
         if msg.data == 'open':

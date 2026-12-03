@@ -21,6 +21,7 @@ def generate_launch_description():
         DeclareLaunchArgument('pedestrian_config', default_value=str(share / 'config/pedestrian_v3.yaml')),
         DeclareLaunchArgument('console', default_value='true'),
         DeclareLaunchArgument('door', default_value='false'),
+        DeclareLaunchArgument('door_mode', default_value='normal', choices=['normal','delayed','failed']),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(share / 'launch/dynamic_hospital.launch.py')),
             launch_arguments=({'world': str(share / 'worlds/hospital_v3.world'),
@@ -41,6 +42,7 @@ def generate_launch_description():
              condition=IfCondition(door), output='screen'),
         Node(package='hospital_bringup', executable='nurse_console',
              condition=IfCondition(LaunchConfiguration('console')), output='screen'),
-        Node(package='hospital_bringup', executable='door', parameters=[{'use_sim_time': True}],
+        Node(package='hospital_bringup', executable='door', parameters=[{'use_sim_time': True,
+                  'fault_mode': LaunchConfiguration('door_mode')}],
              condition=IfCondition(door), output='screen'),
     ])

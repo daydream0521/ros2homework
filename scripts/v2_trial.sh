@@ -46,6 +46,9 @@ if [[ "$mode" == v3 ]]; then
   if [[ -v V3_DOOR ]]; then
     over+=(door:="$V3_DOOR")
   fi
+  if [[ -v V3_DOOR_MODE ]]; then
+    over+=(door_mode:="$V3_DOOR_MODE")
+  fi
   if [[ -v V3_PEDESTRIAN_CONFIG ]]; then
     over+=(pedestrian_config:="$V3_PEDESTRIAN_CONFIG")
   fi
@@ -83,8 +86,5 @@ grep -q 'Loaded .*CPU' "$out/system.log"
 printf -v observe '%q ' bash scripts/ros-env python3 -u scripts/observe_v2.py "$out"
 tmux new-session -d "${dds[@]}" -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -s "$session-observe" "$observe > $(printf '%q' "$out/observer.log") 2>&1"
 sleep 4
-if [[ "$mode" == v3 && -v V3_DOOR_MODE ]]; then
-  timeout 10 bash scripts/ros-env ros2 topic pub --once /scenario/door_mode std_msgs/msg/String     "{data: '$V3_DOOR_MODE'}" > "$out/door-mode.log" 2>&1
-fi
 bash scripts/ros-env python3 -u scripts/run_v2_trial.py "$@" > "$out/trial.log" 2>&1
 if [[ "$mode" == v3 ]]; then sleep 6; else sleep 2; fi
