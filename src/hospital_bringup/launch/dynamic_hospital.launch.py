@@ -13,6 +13,7 @@ def generate_launch_description():
     share = Path(get_package_share_directory('hospital_bringup'))
     mission = Path(get_package_share_directory('hospital_mission'))
     return LaunchDescription([
+        DeclareLaunchArgument('world', default_value=str(share / 'worlds/hospital_dynamic.world')),
         DeclareLaunchArgument('mission_config', default_value=str(mission / 'config/locations_dynamic.yaml')),
         DeclareLaunchArgument('mode', default_value='v2', choices=['baseline', 'v2']),
         DeclareLaunchArgument('detour', default_value='true'),
@@ -31,7 +32,7 @@ def generate_launch_description():
                               'dynamic_passage': PythonExpression(["'", LaunchConfiguration('mode'), "' == 'v2'"]),
                               'detour_enabled': LaunchConfiguration('detour'),
                               'map': str(share / 'maps/hospital_dynamic.yaml'),
-                              'world': str(share / 'worlds/hospital_dynamic.world')}.items()),
+                              'world': LaunchConfiguration('world')}.items()),
         Node(package='gazebo_ros', executable='spawn_entity.py',
              arguments=['-entity', 'hospital_pedestrian', '-file', str(share / 'worlds/pedestrian.sdf')],
              condition=IfCondition(LaunchConfiguration('pedestrian')), output='screen'),
