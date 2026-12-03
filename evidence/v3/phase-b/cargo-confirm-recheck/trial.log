@@ -1,0 +1,16 @@
+0.00 INPUT deliver ward_a
+0.00 SENT deliver ward_a stage=1/3 area=supply_area
+0.00 ACTIVE deliver ward_a stage=1/3 area=supply_area
+12.90 ARRIVED deliver ward_a stage=1/3 area=supply_area
+12.90 CARGO_LOADED deliver ward_a
+12.90 SENT deliver ward_a stage=2/3 area=ward_a
+12.90 ACTIVE deliver ward_a stage=2/3 area=ward_a
+35.40 ARRIVED deliver ward_a stage=2/3 area=ward_a
+35.40 AWAITING_CONFIRMATION deliver ward_a stage=2/3 area=ward_a ticket=40900000000-1
+37.40 INPUT confirmation 40900000000-1
+37.40 CONFIRMATION_ACCEPTED deliver ward_a stage=2/3 area=ward_a ticket=40900000000-1
+37.40 DELIVERED deliver ward_a stage=2/3 area=ward_a
+37.40 CARGO_UNLOADED deliver ward_a
+37.40 SENT deliver ward_a stage=3/3 area=nurse_station
+37.40 ACTIVE deliver ward_a stage=3/3 area=nurse_station
+TRIAL_TIMEOUT

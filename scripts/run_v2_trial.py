@@ -97,12 +97,12 @@ def main():
                 scenario.publish(String(data='start ' + args.scenario))
                 triggered = True
                 print(f'{elapsed():.2f} INPUT start {args.scenario}', flush=True)
-            if args.release_after_stop and triggered and not released:
+            if args.release_after_stop and not released and elapsed() > 1.5:
                 if release_at is None and any(s.startswith('PAUSED ') for s in statuses):
                     release_at = elapsed() + 1.5
                 if release_at is not None and elapsed() >= release_at:
                     scenario.publish(String(data='release'))
-                    released = True
+                    triggered = released = True
                     print(f'{elapsed():.2f} INPUT release', flush=True)
             if (args.urgent and not preempted and 'ACTIVE patrol stage=2/3 area=ward_b' in statuses
                     and (not args.urgent_after_hold or any(

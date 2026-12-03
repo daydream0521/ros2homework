@@ -225,7 +225,9 @@ public:
           if (route_selection_) {
             remember_person();
             if (!choose_route(true)) {
-              finish("NO_ROUTE_INFORMATION");
+              const bool person_observed = have_pose_ &&
+                (now() - rclcpp::Time(person_.header.stamp, RCL_ROS_TIME)).seconds() <= 1.2;
+              finish(person_observed ? "BLOCKED" : "NO_ROUTE_INFORMATION");
             }
           } else {
             try_detour();

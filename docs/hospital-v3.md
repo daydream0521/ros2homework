@@ -21,3 +21,12 @@ bash scripts/ros-env ros2 launch hospital_bringup hospital_v3.launch.py door:=tr
 - 巡检事件发布于 `/patrol/anomaly`，下一次实际相机帧保存在 anomaly_capture 指定的位置。复检等待有限，证据不足时输出待确认状态。程序不会把检测到普通家具直接作为通行异常。
 
 场景模型为项目内自制 SDF 基础几何体。外观调研参考 [AWS 医院世界](https://github.com/aws-robotics/aws-robomaker-hospital-world)，门的设施请求与状态分离参考 [Open-RMF](https://github.com/open-rmf)，未引入其运行依赖。
+
+## 对照复现
+
+```bash
+bash scripts/traffic_v3_experiments.sh /tmp/v3-traffic-study 3
+python3 scripts/summarize_v2.py /tmp/v3-traffic-study/*/
+```
+
+脚本在同一个 V3 世界和行人配置下，通过开关候选路线与记忆回放三组策略。每组跑持续拥堵、释放后恢复两种输入。固定端点 hall_east 与 hall_west 不会在阶段之间传送机器人，当前任务到达后才发布下一目标。释放条件预留 6 仿真秒供实体完成移动和实际传感器重新观测。最小表面间距用独立 Gazebo 观测的中心距减 0.23 m 机器人等效半径与 0.22 m 人物碰撞柱半径估算。脚本的每个试验目录保留任务、轨迹和决策，观察截止后仍未收到终态的任务单独记录。
