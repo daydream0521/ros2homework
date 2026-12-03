@@ -35,7 +35,7 @@ stop() {
 trap stop EXIT
 launch_args=(gui:="$gui" rviz:="$rviz")
 dds=()
-for key in RMW_IMPLEMENTATION ROS_LOCALHOST_ONLY; do
+for key in RMW_IMPLEMENTATION ROS_LOCALHOST_ONLY FASTRTPS_DEFAULT_PROFILES_FILE; do
   if [[ -v "$key" ]]; then
     dds+=(-e "$key=${!key}")
   fi
@@ -46,7 +46,12 @@ if [[ "$mode" == v3 ]]; then
   if [[ -v V3_DOOR ]]; then
     over+=(door:="$V3_DOOR")
   fi
-  launch_args+=(pedestrian:="${V2_PEDESTRIAN:-false}" "${over[@]}")
+  if [[ -v V3_PEDESTRIAN_CONFIG ]]; then
+    over+=(pedestrian_config:="$V3_PEDESTRIAN_CONFIG")
+  fi
+  launch_args+=(pedestrian:="${V2_PEDESTRIAN:-false}" console:="${V3_CONSOLE:-false}"
+                route_selection:="${V3_ROUTES:-true}" traffic_memory:="${V3_MEMORY:-true}"
+                anomaly_capture:="$out/anomaly-images" "${over[@]}")
 elif [[ "$mode" == original ]]; then
   entry=full_system.launch.py
   launch_args+=(person:=false)
@@ -82,4 +87,4 @@ if [[ "$mode" == v3 && -v V3_DOOR_MODE ]]; then
   timeout 10 bash scripts/ros-env ros2 topic pub --once /scenario/door_mode std_msgs/msg/String     "{data: '$V3_DOOR_MODE'}" > "$out/door-mode.log" 2>&1
 fi
 bash scripts/ros-env python3 -u scripts/run_v2_trial.py "$@" > "$out/trial.log" 2>&1
-sleep 2
+if [[ "$mode" == v3 ]]; then sleep 6; else sleep 2; fi

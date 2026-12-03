@@ -5,6 +5,7 @@ import math
 import rclpy
 from gazebo_msgs.msg import ModelStates
 from gazebo_msgs.srv import SetEntityState
+from nav2_msgs.srv import ClearEntireCostmap
 from rclpy.node import Node
 from rclpy.time import Time
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
@@ -26,6 +27,10 @@ class Door(Node):
         self.open_at = self.clear_after = 0.
         self.clear_scans = 0
         self.client = self.create_client(SetEntityState, '/gazebo/set_entity_state')
+        self.clear_maps = [self.create_client(ClearEntireCostmap, f'/{name}/clear_entirely_{name}')
+                           for name in ('global_costmap', 'local_costmap')]
+        self.map_updates = []
+        self.refreshed = False
         qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.status = self.create_publisher(String, '/facility/door/status', qos)
         self.create_subscription(String, '/facility/door/request', self.request, 10)
@@ -107,8 +112,14 @@ class Door(Node):
             self.get_logger().info(f'Door scan blocked: beams={len(front)} min_m={min(front, default=0.):.2f}',
                                    throttle_duration_sec=2.)
         self.clear_scans = self.clear_scans + 1 if clear else 0
-        if self.clear_scans >= 3:
+        if self.clear_scans < 3:
+            return
+        if self.refreshed:
             self.report('READY')
+        elif not self.map_updates and all(client.service_is_ready() for client in self.clear_maps):
+            self.map_updates = [client.call_async(ClearEntireCostmap.Request())
+                                for client in self.clear_maps]
+            self.get_logger().info('Door scan clear; refreshing navigation costmaps')
 
     def cargo(self, msg):
         self.loaded = msg.data == 'LOADED'
@@ -149,6 +160,10 @@ class Door(Node):
         return False
 
     def update(self):
+        if self.map_updates and all(future.done() for future in self.map_updates):
+            self.refreshed = all(future.result() is not None for future in self.map_updates)
+            self.map_updates.clear()
+            self.clear_scans = 0
         if self.pending is not None:
             future, height = self.pending
             if not future.done():
@@ -165,6 +180,7 @@ class Door(Node):
         if self.state == 'CLOSING' and self.occupied():
             self.report('OPENING')
         if self.state == 'OPENING' and self.height >= 1.12:
+            self.refreshed = False
             self.clear_after = self.now()
             self.clear_scans = 0
             self.report('OPEN')

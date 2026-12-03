@@ -18,6 +18,12 @@ def summarize(folder):
     close = [e for e in samples if 'center_distance' in e]
     near_scan = [e for e in close if e.get('scan_in_person_bearing') is not None and
                  abs(e['center_distance'] - e['scan_in_person_bearing'] - .22) < .14]
+    entries = 0
+    in_zone = False
+    for row in close:
+        near = row['center_distance'] < 1.2
+        entries += near and not in_zone
+        in_zone = near
     waits = []
     paused = None
     for row in commands:
@@ -33,6 +39,11 @@ def summarize(folder):
         result=terminal[-1]['status'] if terminal else 'no mission terminal observed',
         duration_s=round(end-first, 2) if first is not None and terminal else None,
         min_center_distance_m=min((round(e['center_distance'], 3) for e in close), default=None),
+        approx_min_surface_gap_m=min(
+            (round(e['center_distance'] - .23 - .22, 3) for e in close), default=None),
+        entries_within_1_2m=entries,
+        traffic_decisions=[e['status'] for e in data if e['kind'] == 'decision'],
+        memory_updates=[e['status'] for e in data if e['kind'] == 'memory'],
         lidar_agreement_samples=len(near_scan),
         lethal_grid_samples=sum(e.get('local_cost_near_person') == 100 for e in near_scan),
         person_x_span_m=round(max(e['person'][0] for e in close)-min(e['person'][0] for e in close), 3)

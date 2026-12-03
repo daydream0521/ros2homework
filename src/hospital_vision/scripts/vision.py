@@ -35,6 +35,10 @@ class Vision(Node):
     def __init__(self):
         super().__init__('hospital_vision')
         self.dynamic = self.declare_parameter('dynamic_passage', False).value
+        capture = self.declare_parameter('anomaly_capture', '').value
+        self.anomaly_capture = Path(capture).expanduser() if capture else None
+        self.anomaly_frames = []
+
         self.confidence = self.declare_parameter('confidence', .30).value
         self.person_confidence = self.declare_parameter('person_confidence', .22).value
         hz = self.declare_parameter('inference_hz', 4.0).value
@@ -84,6 +88,12 @@ class Vision(Node):
             self.person_point = self.create_publisher(PointStamped, '/vision/person_point', 10)
         self.semantic = self.create_publisher(String, '/semantic/observations', 10)
         self.patrol_report = self.create_publisher(String, '/semantic/patrol_report', sticky)
+        if self.anomaly_capture:
+            self.anomaly_capture.mkdir(parents=True, exist_ok=True)
+            self.anomaly_images = self.create_publisher(String, '/patrol/anomaly_evidence', 10)
+            self.create_subscription(String, '/patrol/anomaly',
+                                     lambda m: self.anomaly_frames.append(m.data), 10)
+
         self.create_subscription(Image, '/camera/image_raw', self.receive_image, qos_profile_sensor_data)
         self.create_subscription(CameraInfo, '/camera/camera_info', self.receive_info, qos_profile_sensor_data)
         self.create_subscription(LaserScan, '/scan', self.receive_scan, qos_profile_sensor_data)
@@ -295,6 +305,13 @@ class Vision(Node):
                         cv2.FONT_HERSHEY_SIMPLEX, .6, (40,230,40), 2)
         cv2.putText(frame, f'{self.traffic} | {region}', (12,25),
                     cv2.FONT_HERSHEY_SIMPLEX, .65, (60,220,255), 2)
+        for event in self.anomaly_frames:
+            name = '-'.join(event.split()[:2])
+            path = self.anomaly_capture / f'{name}-{self.last_frame:.3f}.jpg'
+            if cv2.imwrite(str(path), frame):
+                self.anomaly_images.publish(String(data=json.dumps({
+                    'event': event, 'camera_stamp': self.last_frame, 'image': str(path)})))
+        self.anomaly_frames.clear()
         self.annotated.publish(Image(header=msg.header, width=msg.width, height=msg.height,
                                     encoding='bgr8', step=msg.width*3, data=frame.tobytes()))
 

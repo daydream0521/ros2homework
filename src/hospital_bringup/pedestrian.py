@@ -14,7 +14,7 @@ class Pedestrian(Node):
         self.speed = self.declare_parameter('speed', .30).value
         self.delay = self.declare_parameter('start_delay', 0.).value
         self.routes = {name: self.declare_parameter(name, [0., 0., 0., 0.]).value
-                       for name in ('crossing', 'blocking')}
+                       for name in self.declare_parameter('routes', ['crossing', 'blocking']).value}
         self.selected = 'crossing'
         self.route = self.routes[self.selected]
         self.position = tuple(self.route[:2])
@@ -26,7 +26,22 @@ class Pedestrian(Node):
         self.client = self.create_client(SetEntityState, '/gazebo/set_entity_state')
         self.status = self.create_publisher(String, '/scenario/status', 10)
         self.create_subscription(String, '/scenario/control', self.control, 10)
+        if self.declare_parameter('wheelchair', False).value:
+            self.create_subscription(String, '/scenario/obstacle', self.move_wheelchair, 10)
         self.create_timer(.05, self.update)
+
+    def move_wheelchair(self, msg):
+        if msg.data not in ('block', 'park') or not self.client.service_is_ready():
+            return
+        req = SetEntityState.Request()
+        req.state.name = 'hospital_wheelchair'
+        req.state.pose.position.x, req.state.pose.position.y = (
+            (-2.35, -.12) if msg.data == 'block' else (-5.43, -2.17))
+        req.state.pose.orientation.w = 1.
+        future = self.client.call_async(req)
+        future.add_done_callback(
+            lambda result: self.report('wheelchair ' + (
+                msg.data if result.result().success else 'failed')))
 
     def report(self, state):
         self.status.publish(String(data=state))

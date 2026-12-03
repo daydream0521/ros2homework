@@ -1,4 +1,6 @@
 #include <algorithm>
+#include <array>
+#include <limits>
 #include <chrono>
 #include <cmath>
 #include <functional>
@@ -13,6 +15,10 @@
 #include "nav_msgs/msg/odometry.hpp"
 #include "nav_msgs/msg/path.hpp"
 #include "nav2_msgs/action/compute_path_to_pose.hpp"
+#include "nav2_msgs/action/compute_path_through_poses.hpp"
+#include "sensor_msgs/msg/laser_scan.hpp"
+#include "tf2_ros/buffer.h"
+#include "tf2_ros/transform_listener.h"
 #include "nav2_msgs/action/navigate_to_pose.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "rclcpp_action/rclcpp_action.hpp"
@@ -22,6 +28,7 @@ class MissionManager : public rclcpp::Node
 {
 public:
   using Navigate = nav2_msgs::action::NavigateToPose;
+  using Through = nav2_msgs::action::ComputePathThroughPoses;
   using ComputePath = nav2_msgs::action::ComputePathToPose;
   using GoalHandle = rclcpp_action::ClientGoalHandle<Navigate>;
   using String = std_msgs::msg::String;
@@ -61,6 +68,21 @@ public:
           }
         });
     }
+    route_selection_ = declare_parameter("route_selection", false);
+    memory_enabled_ = declare_parameter("traffic_memory", true);
+    memory_tau_ = declare_parameter("memory_decay_s", 110.0);
+    if (route_selection_) {
+      through_ = rclcpp_action::create_client<Through>(this, "compute_path_through_poses");
+      tf_ = std::make_unique<tf2_ros::Buffer>(get_clock());
+      listener_ = std::make_unique<tf2_ros::TransformListener>(*tf_);
+      route_status_ = create_publisher<String>("/traffic/decision", rclcpp::QoS(6).transient_local());
+      incidents_ = create_publisher<String>("/patrol/anomaly", rclcpp::QoS(1).transient_local());
+      memory_status_ = create_publisher<String>("/traffic/memory", rclcpp::QoS(1).transient_local());
+      clearance_scan_ = create_subscription<sensor_msgs::msg::LaserScan>(
+        "/scan", rclcpp::SensorDataQoS(), [this](const sensor_msgs::msg::LaserScan & scan) {
+          observe_clearance(scan);
+        });
+    }
     status_ = create_publisher<String>("/mission/status", 10);
     region_ = create_publisher<String>("/mission/area", rclcpp::QoS(1).transient_local());
     facility_door_ = declare_parameter("facility_door", false);
@@ -74,12 +96,21 @@ public:
             return;
           }
           if (msg.data == "FAILED") {
+            if (route_selection_ && task_ == "patrol") {
+              auto & m = memory_[1];
+              m.x = 0.;
+              m.y = 2.75;
+              m.seen = now();
+              m.blocked = true;
+              record_incident(1, "facility_failed");
+            }
             finish("FAILED_DOOR");
           } else if (msg.data == "READY") {
-            waiting_door_ = false;
-            crossing_door_ = true;
-            report("DOOR_CLEAR_SCAN", label());
-            send();
+            if (route_selection_ && detour_active_) {
+              verify_open_door();
+            } else {
+              enter_open_door();
+            }
           }
         });
     }
@@ -160,6 +191,9 @@ public:
           paused_ = true;
           report("PAUSED", label());
           if (dynamic_ && held_) {
+            if (route_selection_) {
+              remember_person();
+            }
             report("WAITING_PASSAGE", label());
           }
           if (!held_) {
@@ -171,7 +205,10 @@ public:
         if (waiting_stop_ && std::chrono::steady_clock::now() > stop_deadline_) {
           finish("FAILED_STOP_UNCONFIRMED");
         }
-        if (waiting_door_ && now() >= door_deadline_) {
+        if (recheck_observing_ && now() >= recheck_until_) {
+          complete_recheck("INSUFFICIENT");
+        }
+        if (waiting_door_ && !checking_path_ && now() >= door_deadline_) {
           finish("FAILED_DOOR_TIMEOUT");
         }
         if (!handoff_ticket_.empty() && now() >= handoff_deadline_) {
@@ -185,7 +222,14 @@ public:
         if (dynamic_ && paused_ && held_ && !route_.empty() && !checking_path_ &&
           (!detour_active_ || !departure_) && (now() - hold_started_).seconds() >= blockage_wait_)
         {
-          try_detour();
+          if (route_selection_) {
+            remember_person();
+            if (!choose_route(true)) {
+              finish("NO_ROUTE_INFORMATION");
+            }
+          } else {
+            try_detour();
+          }
         }
       });
       guard_ = create_subscription<String>("/vision/traffic", rclcpp::QoS(1).transient_local(),
@@ -246,6 +290,386 @@ private:
     goal.pose.orientation.z = std::sin(pose[2] / 2);
     goal.pose.orientation.w = std::cos(pose[2] / 2);
     return goal;
+  }
+
+  static double heading(const geometry_msgs::msg::Quaternion & q)
+  {
+    return std::atan2(2 * (q.w*q.z + q.x*q.y), 1 - 2 * (q.y*q.y + q.z*q.z));
+  }
+
+  void traffic_notice(const rclcpp::Publisher<String>::SharedPtr & publisher,
+    const std::string & message)
+  {
+    publisher->publish(String().set__data(message));
+    RCLCPP_INFO(get_logger(), "%s", message.c_str());
+  }
+
+  void remember_person()
+  {
+    if (!have_pose_ || (now() - rclcpp::Time(person_.header.stamp, RCL_ROS_TIME)).seconds() > 1.2) {
+      return;
+    }
+    const auto & pose = feedback_pose_.pose;
+    const double yaw = heading(pose.orientation);
+    const double x = pose.position.x + person_.point.x*std::cos(yaw) - person_.point.y*std::sin(yaw);
+    const double y = pose.position.y + person_.point.x*std::sin(yaw) + person_.point.y*std::cos(yaw);
+    const auto lane = y > 1.6 ? 1u : 0u;
+    auto & m = memory_[lane];
+    if (!m.blocked) {
+      ++m.count;
+    }
+    m.x = x;
+    m.y = y;
+    m.blocked = true;
+    m.clear = 0;
+    m.seen = now();
+    m.wait = std::max(0.0, (now() - hold_started_).seconds());
+    traffic_notice(memory_status_, std::string(lane ? "north" : "main") +
+      " BLOCKED person observations=" + std::to_string(m.count) +
+      " t=" + std::to_string(m.seen.seconds()) + " wait=" + std::to_string(m.wait));
+    if (task_ == "patrol") {
+      record_incident(lane, "person_lidar_hold");
+    }
+  }
+
+  void record_incident(unsigned index, const std::string & basis)
+  {
+    auto & m = memory_[index];
+    if (m.incident) {
+      return;
+    }
+    m.incident = true;
+    m.incident_at = now();
+    traffic_notice(incidents_, incident_label("DETECTED", index) + " basis=" + basis);
+  }
+
+  std::string incident_label(const std::string & state, unsigned index) const
+  {
+    return state + (index ? " north" : " main") + " t=" +
+      std::to_string(memory_[index].incident_at.seconds());
+  }
+
+  void complete_recheck(const std::string & state)
+  {
+    traffic_notice(incidents_, incident_label(state, recheck_lane_));
+    recheck_observing_ = false;
+    finish(state == "INSUFFICIENT" ? "RECHECK_INSUFFICIENT" : "RECHECK_FINISHED");
+  }
+
+  void observe_clearance(const sensor_msgs::msg::LaserScan & scan)
+  {
+    if (!memory_[0].blocked && !memory_[1].blocked && !recheck_observing_) {
+      return;
+    }
+    const auto time = rclcpp::Time(scan.header.stamp);
+    if ((now() - time).seconds() > .7) {
+      return;
+    }
+    geometry_msgs::msg::Transform pose;
+    try {
+      const auto transform = tf_->lookupTransform("map", scan.header.frame_id, tf2::TimePointZero);
+      if (std::abs((time - rclcpp::Time(transform.header.stamp)).seconds()) > .4) {
+        return;
+      }
+      pose = transform.transform;
+    } catch (const tf2::TransformException &) {
+      return;
+    }
+    for (unsigned i = 0; i < memory_.size(); ++i) {
+      auto & m = memory_[i];
+      const bool recheck = recheck_observing_ && i == recheck_lane_;
+      if ((!m.blocked && !recheck) || (time - m.seen).seconds() < 1.5 ||
+        (recheck && time < recheck_start_))
+      {
+        continue;
+      }
+      const double dx = m.x - pose.translation.x, dy = m.y - pose.translation.y;
+      const double distance = std::hypot(dx, dy);
+      if (distance < .6 || distance > scan.range_max - .55) {
+        m.clear = 0;
+        continue;
+      }
+      const double angle = std::atan2(dy, dx) - heading(pose.rotation);
+      const double spread = std::atan2(.22, distance);
+      unsigned clear = 0, observed = 0, matches = 0;
+      for (std::size_t j = 0; j < scan.ranges.size(); ++j) {
+        const double delta = scan.angle_min + j*scan.angle_increment - angle;
+        if (std::abs(std::atan2(std::sin(delta), std::cos(delta))) > spread) {
+          continue;
+        }
+        ++observed;
+        const auto sample = scan.ranges[j];
+        if (!std::isnan(sample) && sample > distance + .4) {
+          ++clear;
+        }
+        if (std::isfinite(sample) && std::abs(sample - distance) < .25) {
+          ++matches;
+        }
+      }
+      if (recheck) {
+        recheck_matches_ = matches >= 3 ? recheck_matches_ + 1 : 0;
+        if (recheck_matches_ >= 4) {
+          m.blocked = true;
+          m.seen = time;
+          complete_recheck("PERSISTS");
+          return;
+        }
+      }
+      m.clear = observed >= 5 && clear == observed ? m.clear + 1 : 0;
+      if (m.clear >= 4) {
+        m.blocked = false;
+        traffic_notice(memory_status_, std::string(i ? "north" : "main") + " CLEARED scan");
+        if (recheck) {
+          complete_recheck("CLEARED");
+          return;
+        }
+      }
+    }
+  }
+
+  bool choose_route(bool reactive)
+  {
+    if (!through_->action_server_is_ready() || !detour_enabled_) {
+      return false;
+    }
+    geometry_msgs::msg::Transform pose;
+    try {
+      const auto tf = tf_->lookupTransform("map", "base_footprint", tf2::TimePointZero);
+      if ((now() - rclcpp::Time(tf.header.stamp)).seconds() > .7) {
+        return false;
+      }
+      pose = tf.transform;
+    } catch (const tf2::TransformException &) {
+      return false;
+    }
+    const auto & target = locations_.at(route_[step_]);
+    if (std::abs(target[0]) < 1.4 || std::abs(pose.translation.x) < .7 ||
+      (target[0] < 0.) == (pose.translation.x < 0.))
+    {
+      return false;
+    }
+    route_decided_ = true;
+    checking_path_ = true;
+    choice_west_ = pose.translation.x < 0.;
+    reactive_choice_ = reactive;
+    choices_.fill(std::numeric_limits<double>::infinity());
+    request_candidate(0);
+    return true;
+  }
+
+  std::vector<std::string> candidate(unsigned index) const
+  {
+    std::vector<std::string> result = index == 0 ?
+      std::vector<std::string>{"main_west", "main_east"} : detour_route_;
+    if (!choice_west_) {
+      std::reverse(result.begin(), result.end());
+    }
+    return result;
+  }
+
+  static double path_length(const nav_msgs::msg::Path & path)
+  {
+    double length = 0.;
+    for (std::size_t i = 1; i < path.poses.size(); ++i) {
+      const auto & a = path.poses[i-1].pose.position;
+      const auto & b = path.poses[i].pose.position;
+      length += std::hypot(a.x-b.x, a.y-b.y);
+    }
+    return length;
+  }
+
+  void enter_open_door()
+  {
+    waiting_door_ = false;
+    crossing_door_ = true;
+    saw_door_crossing_ = false;
+    report("DOOR_CLEAR_SCAN", label());
+    send();
+  }
+
+  void verify_open_door()
+  {
+    if (checking_path_) {
+      return;
+    }
+    checking_path_ = true;
+    Through::Goal request;
+    request.goals = {location(bypass_[bypass_step_]), location(route_[step_])};
+    rclcpp_action::Client<Through>::SendGoalOptions options;
+    options.goal_response_callback = [this](auto handle) {
+      if (!handle) {
+        checking_path_ = false;
+        finish(user_cancel_ ? "CANCELED" : "FAILED_DOOR_ROUTE");
+      }
+    };
+    options.result_callback = [this](const auto & result) {
+      checking_path_ = false;
+      if (!waiting_door_) {
+        return;
+      }
+      if (user_cancel_) {
+        finish("CANCELED");
+        return;
+      }
+      if (result.code == rclcpp_action::ResultCode::SUCCEEDED &&
+        std::any_of(result.result->path.poses.begin(), result.result->path.poses.end(),
+          [](const auto & pose) {
+            const auto & p = pose.pose.position;
+            return std::abs(p.x) < .18 && std::abs(p.y - 2.75) < .42;
+          }))
+      {
+        enter_open_door();
+      } else {
+        finish("FAILED_DOOR_ROUTE");
+      }
+    };
+    through_->async_send_goal(request, options);
+  }
+
+  void estimate_door_candidate(bool approach, double first_length)
+  {
+    const auto gates = candidate(1);
+    Through::Goal request;
+    request.goals = {location(approach ? gates.front() : route_[step_])};
+    if (!approach) {
+      request.start = location(gates.back());
+      request.use_start = true;
+    }
+    rclcpp_action::Client<Through>::SendGoalOptions options;
+    options.goal_response_callback = [this](auto handle) {
+      if (!handle) {
+        select_candidate();
+      }
+    };
+    options.result_callback = [this, approach, first_length](const auto & result) {
+      if (user_cancel_ || result.code != rclcpp_action::ResultCode::SUCCEEDED ||
+        result.result->path.poses.empty())
+      {
+        select_candidate();
+        return;
+      }
+      const double length = path_length(result.result->path);
+      for (const auto & pose : result.result->path.poses) {
+        const auto & point = pose.pose.position;
+        if (std::abs(point.x) > .1 && (point.x < 0.) != (approach == choice_west_)) {
+          select_candidate();
+          return;
+        }
+        if (reactive_choice_ && approach) {
+          for (const auto & m : memory_) {
+            if (m.blocked && std::hypot(point.x-m.x, point.y-m.y) < .66) {
+              select_candidate();
+              return;
+            }
+          }
+        }
+      }
+      if (approach) {
+        estimate_door_candidate(false, length);
+      } else {
+        const double gate_length = std::abs(
+          locations_.at(detour_route_.front())[0] - locations_.at(detour_route_.back())[0]);
+        const double total = first_length + gate_length + length;
+        const double penalty = memory_cost(1);
+        choices_[1] = total / .26 + penalty + 4.;
+        traffic_notice(route_status_, "north length=" + std::to_string(total) +
+          " memory=" + std::to_string(penalty) + " score=" + std::to_string(choices_[1]) +
+          " conditional_on_door");
+        select_candidate();
+      }
+    };
+    through_->async_send_goal(request, options);
+  }
+
+  double memory_cost(unsigned index) const
+  {
+    const auto & m = memory_[index];
+    return memory_enabled_ && m.blocked ?
+      (18. + 5.*m.count + m.wait) * std::exp(-(now()-m.seen).seconds()/memory_tau_) : 0.;
+  }
+
+  void request_candidate(unsigned index)
+  {
+    if (index == 1 && facility_door_) {
+      estimate_door_candidate(true, 0.);
+      return;
+    }
+    Through::Goal request;
+    for (const auto & name : candidate(index)) {
+      request.goals.push_back(location(name));
+    }
+    request.goals.push_back(location(route_[step_]));
+    request.use_start = false;
+    rclcpp_action::Client<Through>::SendGoalOptions options;
+    options.goal_response_callback = [this, index](auto handle) {
+      if (!handle) {
+        score_candidate(index, nav_msgs::msg::Path{});
+      }
+    };
+    options.result_callback = [this, index](const auto & result) {
+      score_candidate(index, result.code == rclcpp_action::ResultCode::SUCCEEDED ?
+        result.result->path : nav_msgs::msg::Path{});
+    };
+    through_->async_send_goal(request, options);
+  }
+
+  void score_candidate(unsigned index, const nav_msgs::msg::Path & path)
+  {
+    const double length = path_length(path);
+    bool crossed = false;
+    bool valid = !path.poses.empty();
+    for (std::size_t i = 1; i < path.poses.size(); ++i) {
+      const auto & a = path.poses[i-1].pose.position;
+      const auto & b = path.poses[i].pose.position;
+      if ((a.x < 0.) != (b.x < 0.)) {
+        crossed = true;
+        valid = valid && ((b.y > 2.1) == (index == 1));
+      }
+      if (reactive_choice_) {
+        for (const auto & m : memory_) {
+          if (m.blocked && (now()-m.seen).seconds() < 2.5 && std::hypot(b.x-m.x,b.y-m.y) < .66) {
+            valid = false;
+          }
+        }
+      }
+    }
+    const double penalty = memory_cost(index);
+    if (valid && crossed && !(reactive_choice_ && index == 0)) {
+      choices_[index] = length / .26 + penalty;
+    }
+    traffic_notice(route_status_, std::string(index ? "north" : "main") +
+      " length=" + std::to_string(length) + " memory=" + std::to_string(penalty) +
+      " score=" + std::to_string(choices_[index]));
+    if (user_cancel_) {
+      checking_path_ = false;
+      finish("CANCELED");
+    } else if (index == 0) {
+      request_candidate(1);
+    } else {
+      select_candidate();
+    }
+  }
+
+  void select_candidate()
+  {
+    checking_path_ = false;
+    if (user_cancel_) {
+      finish("CANCELED");
+      return;
+    }
+    const unsigned best = choices_[0] <= choices_[1] ? 0u : 1u;
+    if (!std::isfinite(choices_[best])) {
+      finish(reactive_choice_ ? "BLOCKED" : "NO_CANDIDATE_PATH");
+      return;
+    }
+    bypass_ = candidate(best);
+    bypass_step_ = 0;
+    detour_active_ = true;
+    departure_ = reactive_choice_ && held_;
+    departure_started_ = now();
+    traffic_notice(route_status_, std::string("SELECTED ") + (best ? "north" : "main") +
+      (reactive_choice_ ? " due_to_hold" : " lowest_feasible_cost"));
+    send();
   }
 
   void try_detour()
@@ -337,10 +761,14 @@ private:
       hold_started_ = now();
     }
     task_ = task;
+    route_decided_ = false;
     last_door_side_.clear();
     route_ = std::move(route);
     step_ = 0;
     if (task_ == "patrol") {
+      for (auto & m : memory_) {
+        m.incident = false;
+      }
       report("PATROL_STARTED", task_);
     }
     send();
@@ -372,6 +800,7 @@ private:
     handoff_ticket_.clear();
     handoff_timed_out_ = timed_out;
     ++step_;
+    route_decided_ = false;
     if (!activate_urgent()) {
       send();
     }
@@ -405,7 +834,7 @@ private:
   bool activate_urgent()
   {
     if (queued_urgent_.empty() || held_ || goal_ || sending_ || waiting_stop_ ||
-      checking_path_ || user_cancel_ || waiting_door_ || crossing_door_ || cargo_loaded_)
+      checking_path_ || user_cancel_ || waiting_door_ || crossing_door_ || cargo_loaded_ || recheck_observing_)
     {
       return false;
     }
@@ -429,9 +858,16 @@ private:
   void finish(const std::string & result)
   {
     report(result, task_);
+    const bool schedule_recheck = route_selection_ && task_ == "patrol" && result == "SUCCEEDED";
     if (task_ == "patrol") {
       report("PATROL_FINISHED", result);
     }
+    if (task_.rfind("recheck ", 0) == 0 && result != "RECHECK_FINISHED" &&
+      result != "RECHECK_INSUFFICIENT")
+    {
+      traffic_notice(incidents_, incident_label("INSUFFICIENT", recheck_lane_) + " navigation=" + result);
+    }
+    recheck_observing_ = false;
     if (waiting_door_ || crossing_door_) {
       door_request_->publish(String().set__data("close"));
     }
@@ -466,12 +902,22 @@ private:
       task_ = std::move(suspended_->name);
       route_ = std::move(suspended_->route);
       step_ = suspended_->step;
+      route_decided_ = false;
       handoff_timed_out_ = suspended_->handoff_timed_out;
       suspended_.reset();
       report("TASK_RESTORED", label());
       send();
-    } else {
-      activate_urgent();
+    } else if (!activate_urgent() && schedule_recheck) {
+      for (unsigned i = 0; i < memory_.size(); ++i) {
+        if (memory_[i].incident) {
+          recheck_lane_ = i;
+          const std::string name = i ? "north_west" :
+            (memory_[i].x < 0. ? "inspect_main_west" : "inspect_main_east");
+          traffic_notice(incidents_, incident_label("RECHECK_SCHEDULED", i) + " view=" + name);
+          start(i ? "recheck north" : "recheck main", {name});
+          break;
+        }
+      }
     }
   }
 
@@ -499,6 +945,9 @@ private:
       return;
     }
     paused_ = false;
+    if (route_selection_ && !route_decided_ && task_ != "door_cross" && choose_route(false)) {
+      return;
+    }
     Navigate::Goal goal;
     const std::string destination = detour_active_ ? bypass_[bypass_step_] : route_[step_];
     const bool door_waypoint = destination == "north_west" || destination == "north_east";
@@ -514,6 +963,14 @@ private:
       return;
     }
     goal.pose = location(destination);
+    if (route_selection_ && detour_active_ && (!facility_door_ || !door_waypoint)) {
+      const auto & from = locations_.at(destination);
+      const auto & to = locations_.at(
+        bypass_step_ + 1 < bypass_.size() ? bypass_[bypass_step_ + 1] : route_[step_]);
+      const double yaw = std::atan2(to[1] - from[1], to[0] - from[0]);
+      goal.pose.pose.orientation.z = std::sin(yaw / 2);
+      goal.pose.pose.orientation.w = std::cos(yaw / 2);
+    }
     if (facility_door_ && door_waypoint) {
       const bool face_west = crossing ? destination == "north_west" : destination == "north_east";
       goal.pose.pose.orientation.z = face_west ? 1. : 0.;
@@ -527,6 +984,12 @@ private:
       options.feedback_callback = [this](auto, const auto feedback) {
         feedback_pose_ = feedback->current_pose;
         have_pose_ = feedback_pose_.header.frame_id == "map";
+        const auto & point = feedback_pose_.pose.position;
+        if (crossing_door_ && have_pose_ && std::abs(point.x) < .32 &&
+          std::abs(point.y - 2.75) < .40)
+        {
+          saw_door_crossing_ = true;
+        }
       };
     }
     options.goal_response_callback = [this](GoalHandle::SharedPtr handle) {
@@ -552,12 +1015,25 @@ private:
         quiet_samples_ = 0;
         stop_deadline_ = std::chrono::steady_clock::now() + std::chrono::seconds(8);
       } else if (result.code == rclcpp_action::ResultCode::SUCCEEDED) {
+        if (!detour_active_ && task_.rfind("recheck ", 0) == 0) {
+          recheck_observing_ = true;
+          recheck_start_ = now();
+          recheck_until_ = now() + rclcpp::Duration::from_seconds(5.);
+          recheck_matches_ = 0;
+          memory_[recheck_lane_].clear = 0;
+          traffic_notice(incidents_, incident_label("RECHECK_OBSERVING", recheck_lane_));
+          return;
+        }
         if (facility_door_) {
           last_door_side_ = door_waypoint ? destination : "";
           if (crossing_door_) {
             crossing_door_ = false;
-            report("DOOR_PASSED", label());
+            report(saw_door_crossing_ ? "DOOR_PASSED" : "DOOR_BYPASSED", label());
             door_request_->publish(String().set__data("close"));
+            if (!saw_door_crossing_ && task_ == "door_cross") {
+              finish("FAILED_DOOR_NOT_CROSSED");
+              return;
+            }
           }
         }
         if (detour_active_) {
@@ -587,6 +1063,7 @@ private:
             report("DELIVERED", label());
           }
         }
+        route_decided_ = false;
         if (++step_ == route_.size()) {
           if (cargo_loaded_) {
             report("CARGO_RETURNED", task_);
@@ -631,9 +1108,31 @@ private:
   unsigned handoff_number_{0};
   rclcpp::Time handoff_deadline_{0, 0, RCL_ROS_TIME};
   rclcpp::Subscription<String>::SharedPtr confirmation_;
+  struct TrafficMemory
+  {
+    bool blocked{false}, incident{false};
+    rclcpp::Time incident_at{0, 0, RCL_ROS_TIME};
+    double x{}, y{}, wait{};
+    unsigned count{}, clear{};
+    rclcpp::Time seen{0, 0, RCL_ROS_TIME};
+  };
+  bool recheck_observing_{false};
+  unsigned recheck_lane_{0}, recheck_matches_{0};
+  rclcpp::Time recheck_start_{0, 0, RCL_ROS_TIME}, recheck_until_{0, 0, RCL_ROS_TIME};
+  rclcpp::Publisher<String>::SharedPtr incidents_;
+  std::array<TrafficMemory, 2> memory_;
+  std::array<double, 2> choices_;
+  bool route_selection_{false}, memory_enabled_{true}, route_decided_{false};
+  bool choice_west_{true}, reactive_choice_{false};
+  double memory_tau_{110.};
+  rclcpp_action::Client<Through>::SharedPtr through_;
+  std::unique_ptr<tf2_ros::Buffer> tf_;
+  std::unique_ptr<tf2_ros::TransformListener> listener_;
+  rclcpp::Publisher<String>::SharedPtr route_status_, memory_status_;
+  rclcpp::Subscription<sensor_msgs::msg::LaserScan>::SharedPtr clearance_scan_;
   bool cargo_loaded_{false};
   rclcpp::Publisher<String>::SharedPtr cargo_;
-  bool facility_door_{false}, waiting_door_{false}, crossing_door_{false};
+  bool facility_door_{false}, waiting_door_{false}, crossing_door_{false}, saw_door_crossing_{false};
   std::string last_door_side_;
   rclcpp::Time door_deadline_{0, 0, RCL_ROS_TIME};
   rclcpp::Publisher<String>::SharedPtr door_request_;

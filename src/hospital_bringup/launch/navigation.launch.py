@@ -22,6 +22,9 @@ def generate_launch_description():
         DeclareLaunchArgument('use_composition', default_value='True'),
         DeclareLaunchArgument('camera_width', default_value='0'),
         DeclareLaunchArgument('tray', default_value='false'),
+        DeclareLaunchArgument('facility_door', default_value='false'),
+        DeclareLaunchArgument('route_selection', default_value='false'),
+        DeclareLaunchArgument('traffic_memory', default_value='true'),
         DeclareLaunchArgument('camera_rate', default_value='0'),
         DeclareLaunchArgument('nav_params', default_value=str(share / 'config/nav2.yaml')),
         DeclareLaunchArgument('mission_config', default_value=str(mission / 'config/locations.yaml')),
@@ -41,7 +44,8 @@ def generate_launch_description():
         Node(package='hospital_mission', executable='mission_manager',
              parameters=[LaunchConfiguration('mission_config'), {
                  key: ParameterValue(LaunchConfiguration(key), value_type=bool)
-                 for key in ('person_guard', 'dynamic_passage', 'detour_enabled')
+                 for key in ('person_guard', 'dynamic_passage', 'detour_enabled',
+                             'facility_door', 'route_selection', 'traffic_memory')
              }], output='screen'),
         Node(package='rviz2', executable='rviz2',
              arguments=['-d', str(share / 'config/hospital.rviz')],

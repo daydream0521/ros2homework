@@ -16,16 +16,24 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('mission')
     parser.add_argument('--single', action='store_true')
-    parser.add_argument('--scenario', choices=['crossing', 'blocking'])
+    parser.add_argument('--next-target', action='append', default=[])
+    parser.add_argument('--release-after-leg', type=int)
+    parser.add_argument('--scenario', choices=['crossing', 'blocking', 'head_on'])
     parser.add_argument('--trigger-x', type=float, default=-4.06)
     parser.add_argument('--scenario-when-active')
     parser.add_argument('--release-after-stop', action='store_true')
+    parser.add_argument('--await-recheck', action='store_true')
     parser.add_argument('--timeout', type=float, default=240.)
     parser.add_argument('--early-cancel', action='store_true')
     parser.add_argument('--urgent', choices=['ward_a', 'ward_b'])
+    parser.add_argument('--urgent-after-hold', action='store_true')
+    parser.add_argument('--release-after-urgent', action='store_true')
     parser.add_argument('--cancel-urgent', action='store_true')
     parser.add_argument('--confirm', action='store_true')
     args = parser.parse_args()
+    mission = args.mission
+    remaining = list(args.next_target)
+    leg = 1
     rclpy.init()
     node = rclpy.create_node('hospital_v2_trial')
     task = node.create_publisher(String, '/mission/' + ('target' if args.single else 'task'), 10)
@@ -45,6 +53,7 @@ def main():
     preempted = False
     release_at = None
     released = False
+    next_ready = 0.
     confirmed = set()
     confirmation_due = {}
 
@@ -69,15 +78,18 @@ def main():
         while time.monotonic() < deadline:
             rclpy.spin_once(node, timeout_sec=.1)
             if not sent:
-                if not (clock.now().nanoseconds > 0 and odom and nav.server_is_ready() and
+                clock_s = clock.now().nanoseconds / 1e9
+                if clock_s < next_ready:
+                    continue
+                if not (clock_s > 0 and odom and nav.server_is_ready() and
                         task.get_subscription_count()):
                     continue
                 if args.scenario and not scenario.get_subscription_count():
                     continue
-                task.publish(String(data=args.mission))
+                task.publish(String(data=mission))
                 begin = clock.now()
                 sent = True
-                print(f'0.00 INPUT {args.mission}', flush=True)
+                print(f'0.00 INPUT {mission}', flush=True)
             if (args.scenario and not triggered and odom and
                     (args.scenario_when_active is None or active == args.scenario_when_active) and
                     odom.pose.pose.position.x >= args.trigger_x and math.hypot(
@@ -92,10 +104,17 @@ def main():
                     scenario.publish(String(data='release'))
                     released = True
                     print(f'{elapsed():.2f} INPUT release', flush=True)
-            if args.urgent and not preempted and 'ACTIVE patrol stage=2/3 area=ward_b' in statuses:
+            if (args.urgent and not preempted and 'ACTIVE patrol stage=2/3 area=ward_b' in statuses
+                    and (not args.urgent_after_hold or any(
+                        state.startswith('PAUSED patrol ') for state in statuses))):
                 urgent.publish(String(data='urgent ' + args.urgent))
                 preempted = True
                 print(f'{elapsed():.2f} INPUT urgent {args.urgent}', flush=True)
+            if (args.release_after_urgent and not released and args.urgent and
+                    'SUCCEEDED urgent ' + args.urgent in statuses):
+                scenario.publish(String(data='release'))
+                released = True
+                print(f'{elapsed():.2f} INPUT release after urgent delivery', flush=True)
             if not cancelled and ((args.early_cancel and elapsed() >= 5.) or
                     (args.cancel_urgent and any(s.startswith('ACTIVE urgent ') for s in statuses))):
                 control.publish(String(data='cancel'))
@@ -110,13 +129,27 @@ def main():
                             confirm.publish(String(data=ticket))
                             confirmed.add(ticket)
                             print(f'{elapsed():.2f} INPUT confirmation {ticket}', flush=True)
-            terminal = next((s for s in statuses if s.endswith(' ' + args.mission) and
+            terminal = next((s for s in statuses if s.endswith(' ' + mission) and
                              s.split(' ', 1)[0] in {'SUCCEEDED', 'ABORTED', 'CANCELED', 'CANCELED_SUSPENDED',
                                                     'FAILED_STOP_UNCONFIRMED', 'FAILED_HANDOFF_TIMEOUT',
-                                                    'BLOCKED', 'FAILED_DOOR', 'FAILED_DOOR_TIMEOUT', 'REJECTED_BY_NAV2',
+                                                    'BLOCKED', 'NO_CANDIDATE_PATH', 'NO_ROUTE_INFORMATION', 'FAILED_DOOR_NOT_CROSSED', 'FAILED_DOOR_ROUTE', 'FAILED_DOOR', 'FAILED_DOOR_TIMEOUT', 'REJECTED_BY_NAV2',
                                                     'REJECTED_NAV_UNAVAILABLE'}), None)
             if terminal:
-                return 0
+                if args.await_recheck and terminal == 'SUCCEEDED patrol':
+                    if not any(x.startswith(('RECHECK_FINISHED ', 'RECHECK_INSUFFICIENT ')) for x in statuses):
+                        continue
+                if not remaining or not terminal.startswith('SUCCEEDED '):
+                    return 0
+                if args.release_after_leg == leg:
+                    scenario.publish(String(data='release'))
+                    print(f'{elapsed():.2f} INPUT release between legs', flush=True)
+                    released = True
+                    next_ready = clock.now().nanoseconds / 1e9 + 6.
+                leg += 1
+                mission = remaining.pop(0)
+                statuses.clear()
+                active = None
+                sent = False
         print('TRIAL_TIMEOUT', flush=True)
         return 1
     finally:

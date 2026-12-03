@@ -1,0 +1,18 @@
+<sdf version="1.6">
+  <model name="hospital_wheelchair">
+    <pose>-5.43 -2.17 0 0 0 0</pose>
+    <link name="chair">
+      <gravity>false</gravity><kinematic>true</kinematic>
+      <collision name="footprint"><pose>0 0 .36 0 0 0</pose>
+        <geometry><box><size>.54 .55 .72</size></box></geometry>
+      </collision>
+      <visual name="seat"><pose>0 0 .40 0 0 0</pose><geometry><box><size>.43 .44 .07</size></box></geometry><material><ambient>.14 .28 .40 1</ambient></material></visual>
+      <visual name="back"><pose>-.20 0 .63 0 -.08 0</pose><geometry><box><size>.06 .44 .42</size></box></geometry><material><ambient>.14 .28 .40 1</ambient></material></visual>
+      <visual name="right_wheel"><pose>-.10 -.25 .235 1.57 0 0</pose><geometry><cylinder><radius>.23</radius><length>.047</length></cylinder></geometry><material><ambient>.1 .14 .17 1</ambient></material></visual>
+      <visual name="left_wheel"><pose>-.10 .25 .235 1.57 0 0</pose><geometry><cylinder><radius>.23</radius><length>.047</length></cylinder></geometry><material><ambient>.1 .14 .17 1</ambient></material></visual>
+      <visual name="right_caster"><pose>.20 -.20 .068 1.57 0 0</pose><geometry><cylinder><radius>.062</radius><length>.035</length></cylinder></geometry><material><ambient>.14 .2 .24 1</ambient></material></visual>
+      <visual name="left_caster"><pose>.20 .20 .068 1.57 0 0</pose><geometry><cylinder><radius>.062</radius><length>.035</length></cylinder></geometry><material><ambient>.14 .2 .24 1</ambient></material></visual>
+      <visual name="footrest"><pose>.223 0 .17 0 0 0</pose><geometry><box><size>.115 .30 .028</size></box></geometry><material><ambient>.46 .52 .56 1</ambient></material></visual>
+    </link>
+  </model>
+</sdf>

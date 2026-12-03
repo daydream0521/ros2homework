@@ -11,7 +11,7 @@ import rclpy
 from gazebo_msgs.msg import ModelStates
 from nav_msgs.msg import OccupancyGrid, Odometry, Path as NavPath
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from sensor_msgs.msg import Image, LaserScan
 from std_msgs.msg import String
 from tf2_msgs.msg import TFMessage
@@ -44,6 +44,11 @@ class Observer(Node):
         self.create_subscription(String, '/mission/status', self.mission_cb, 10)
         self.create_subscription(String, '/scenario/status', self.scenario_cb, 10)
         self.create_subscription(String, '/vision/detections', self.detections_cb, 10)
+        sticky = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        for topic, kind in (('/traffic/decision','decision'),('/traffic/memory','memory'),
+                            ('/patrol/anomaly','anomaly'),('/facility/door/status','door'),
+                            ('/facility/cargo/status','cargo')):
+            self.create_subscription(String, topic, lambda msg, k=kind: self.write(k, status=msg.data), sticky)
         self.create_timer(.2, self.sample)
 
     def write(self, kind, **data):

@@ -1,0 +1,46 @@
+0.00 INPUT patrol
+0.00 PATROL_STARTED patrol
+0.00 SENT patrol stage=1/3 area=ward_a
+0.00 ACTIVE patrol stage=1/3 area=ward_a
+12.80 ARRIVED patrol stage=1/3 area=ward_a
+12.90 DETOUR_WAYPOINT main_west
+12.90 SENT patrol stage=2/3 area=ward_b
+12.90 ACTIVE patrol stage=2/3 area=ward_b
+14.60 INPUT start blocking
+87.70 PAUSING patrol stage=2/3 area=ward_b
+88.30 PAUSED patrol stage=2/3 area=ward_b
+88.30 WAITING_PASSAGE patrol stage=2/3 area=ward_b
+89.80 INPUT release
+95.70 DETOUR_WAYPOINT north_west
+95.70 SENT patrol stage=2/3 area=ward_b
+95.70 ACTIVE patrol stage=2/3 area=ward_b
+100.80 PAUSING patrol stage=2/3 area=ward_b
+101.60 PAUSED patrol stage=2/3 area=ward_b
+101.60 WAITING_PASSAGE patrol stage=2/3 area=ward_b
+101.70 DETOUR_WAYPOINT north_west
+101.70 SENT patrol stage=2/3 area=ward_b
+101.70 ACTIVE patrol stage=2/3 area=ward_b
+106.80 PAUSING patrol stage=2/3 area=ward_b
+107.80 PAUSED patrol stage=2/3 area=ward_b
+107.80 RESUMING patrol stage=2/3 area=ward_b
+107.80 DETOUR_WAYPOINT north_west
+107.80 SENT patrol stage=2/3 area=ward_b
+107.80 ACTIVE patrol stage=2/3 area=ward_b
+123.50 DETOUR_REACHED north_west
+123.50 DETOUR_WAYPOINT north_east
+123.50 SENT patrol stage=2/3 area=ward_b
+123.50 ACTIVE patrol stage=2/3 area=ward_b
+133.60 DETOUR_REACHED north_east
+133.60 DETOUR_COMPLETED patrol stage=2/3 area=ward_b
+133.60 SENT patrol stage=2/3 area=ward_b
+133.60 ACTIVE patrol stage=2/3 area=ward_b
+160.00 ARRIVED patrol stage=2/3 area=ward_b
+160.10 SENT patrol stage=3/3 area=nurse_station
+160.10 ACTIVE patrol stage=3/3 area=nurse_station
+183.10 ARRIVED patrol stage=3/3 area=nurse_station
+183.10 SUCCEEDED patrol
+183.10 PATROL_FINISHED SUCCEEDED
+183.10 DETOUR_WAYPOINT north_east
+183.10 SENT recheck main stage=1/1 area=inspect_main_west
+183.10 ACTIVE recheck main stage=1/1 area=inspect_main_west
+TRIAL_TIMEOUT
