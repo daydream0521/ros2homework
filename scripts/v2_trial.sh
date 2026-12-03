@@ -34,9 +34,10 @@ stop() {
 }
 trap stop EXIT
 launch_args=(gui:="$gui" rviz:="$rviz")
+if [[ -n "${V3_CAMERA_WIDTH:-}" ]]; then launch_args+=(camera_width:="$V3_CAMERA_WIDTH"); fi
 dds=()
 for key in RMW_IMPLEMENTATION ROS_LOCALHOST_ONLY FASTRTPS_DEFAULT_PROFILES_FILE CYCLONEDDS_URI \
-  AMENT_PREFIX_PATH LD_LIBRARY_PATH ROS_LOG_DIR; do
+  AMENT_PREFIX_PATH LD_LIBRARY_PATH ROS_LOG_DIR TMPDIR; do
   if [[ -v "$key" ]]; then
     dds+=(-e "$key=${!key}")
   fi
@@ -93,5 +94,7 @@ if [[ "${HOSPITAL_METRICS_ONLY:-false}" == true ]]; then observe_args+=(--metric
 printf -v observe '%q ' bash scripts/ros-env python3 -u scripts/observe_v2.py "$out" "${observe_args[@]}"
 tmux new-session -d "${dds[@]}" -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -s "$session-observe" "$observe > $(printf '%q' "$out/observer.log") 2>&1"
 sleep 4
-bash scripts/ros-env python3 -u scripts/run_v2_trial.py "$@" > "$out/trial.log" 2>&1
+trial_args=()
+if [[ "$mode" == v3 || "$mode" == v2 ]]; then trial_args+=(--wait-for-traffic); fi
+bash scripts/ros-env python3 -u scripts/run_v2_trial.py "${trial_args[@]}" "$@" > "$out/trial.log" 2>&1
 if [[ "$mode" == v3 ]]; then sleep 6; else sleep 2; fi

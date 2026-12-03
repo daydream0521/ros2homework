@@ -23,6 +23,7 @@ def main():
     parser.add_argument('--scenario-when-active')
     parser.add_argument('--release-after-stop', action='store_true')
     parser.add_argument('--await-recheck', action='store_true')
+    parser.add_argument('--wait-for-traffic', action='store_true')
     parser.add_argument('--timeout', type=float, default=240.)
     parser.add_argument('--early-cancel', action='store_true')
     parser.add_argument('--urgent', choices=['ward_a', 'ward_b'])
@@ -47,6 +48,7 @@ def main():
     statuses, odom = [], None
     active = None
     patrol_anomaly = False
+    traffic = None
     begin = clock.now()
     sent = False
     triggered = False
@@ -77,9 +79,15 @@ def main():
         if msg.data.startswith('DETECTED '):
             patrol_anomaly = True
 
+    def passage(msg):
+        nonlocal traffic
+        traffic = msg.data
+
+    sticky = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
     node.create_subscription(String, '/mission/status', status, 10)
-    node.create_subscription(String, '/patrol/anomaly', anomaly,
-                             QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+    node.create_subscription(String, '/patrol/anomaly', anomaly, sticky)
+    if args.wait_for_traffic:
+        node.create_subscription(String, '/vision/traffic', passage, sticky)
     node.create_subscription(Odometry, '/odom', pose, qos_profile_sensor_data)
     try:
         deadline = time.monotonic() + args.timeout
@@ -93,6 +101,8 @@ def main():
                         task.get_subscription_count()):
                     continue
                 if args.scenario and not scenario.get_subscription_count():
+                    continue
+                if args.wait_for_traffic and traffic not in ('CLEAR', 'SLOW'):
                     continue
                 task.publish(String(data=mission))
                 begin = clock.now()

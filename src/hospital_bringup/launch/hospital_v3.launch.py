@@ -14,7 +14,7 @@ def generate_launch_description():
     mission = Path(get_package_share_directory('hospital_mission'))
     door = LaunchConfiguration('door')
     options = {'gui': 'true', 'rviz': 'true', 'pedestrian': 'true', 'vision': 'true',
-               'route_selection': 'true', 'traffic_memory': 'true'}
+               'route_selection': 'true', 'traffic_memory': 'true', 'camera_width': '480'}
     return LaunchDescription([
         *[DeclareLaunchArgument(name, default_value=value) for name, value in options.items()],
         DeclareLaunchArgument('anomaly_capture', default_value=str(Path.home() / '.ros/hospital_anomalies')),

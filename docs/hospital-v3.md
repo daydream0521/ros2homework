@@ -30,7 +30,8 @@ bash scripts/ros-env ros2 launch hospital_bringup hospital_v3.launch.py door:=tr
 cd ~/hospital_robot_ws
 study=/dev/shm/v3-study
 baseline="$study/baseline"
-mkdir -p "$baseline" "$study/ros"
+mkdir -p "$baseline" "$study/ros" "$study/tmp"
+export TMPDIR="$study/tmp"
 tar -xf /dev/shm/v2-mission.tar -C "$baseline"
 bash scripts/ros-env colcon --log-base "$baseline/log" build \
   --base-paths "$baseline/src" --build-base "$baseline/build" \
