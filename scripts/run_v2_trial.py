@@ -48,6 +48,7 @@ def main():
     statuses, odom = [], None
     active = None
     patrol_anomaly = False
+    recheck_navigation_failed = False
     traffic = None
     begin = clock.now()
     sent = False
@@ -75,9 +76,11 @@ def main():
         odom = msg
 
     def anomaly(msg):
-        nonlocal patrol_anomaly
+        nonlocal patrol_anomaly, recheck_navigation_failed
         if msg.data.startswith('DETECTED '):
             patrol_anomaly = True
+        if msg.data.startswith('INSUFFICIENT ') and ' navigation=' in msg.data:
+            recheck_navigation_failed = True
 
     def passage(msg):
         nonlocal traffic
@@ -154,7 +157,9 @@ def main():
                                                     'REJECTED_NAV_UNAVAILABLE'}), None)
             if terminal:
                 if args.await_recheck and terminal == 'SUCCEEDED patrol':
-                    if not any(x.startswith(('RECHECK_FINISHED ', 'RECHECK_INSUFFICIENT ')) for x in statuses):
+                    if not (recheck_navigation_failed or any(
+                        x.startswith(('RECHECK_FINISHED ', 'RECHECK_INSUFFICIENT ')) for x in statuses
+                    )):
                         continue
                 if not remaining or not terminal.startswith('SUCCEEDED '):
                     return 0

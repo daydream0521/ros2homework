@@ -1,0 +1,876 @@
+[INFO] [launch]: All log files can be found below /dev/shm/hospital-v3-resume/ros/2026-12-03-23-47-53-877527-ros2-virtual-machine-62629
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [62651]
+[INFO] [robot_state_publisher-2]: process started with pid [62653]
+[INFO] [spawn_entity.py-3]: process started with pid [62655]
+[INFO] [map_server-4]: process started with pid [62657]
+[INFO] [amcl-5]: process started with pid [62659]
+[INFO] [lifecycle_manager-6]: process started with pid [62663]
+[INFO] [controller_server-7]: process started with pid [62666]
+[INFO] [smoother_server-8]: process started with pid [62671]
+[INFO] [planner_server-9]: process started with pid [62676]
+[INFO] [behavior_server-10]: process started with pid [62679]
+[INFO] [bt_navigator-11]: process started with pid [62685]
+[INFO] [waypoint_follower-12]: process started with pid [62700]
+[INFO] [velocity_smoother-13]: process started with pid [62709]
+[INFO] [lifecycle_manager-14]: process started with pid [62712]
+[INFO] [mission_manager-15]: process started with pid [62714]
+[INFO] [vision-16]: process started with pid [62717]
+[INFO] [spawn_entity.py-17]: process started with pid [62724]
+[INFO] [spawn_entity.py-18]: process started with pid [62727]
+[INFO] [pedestrian-19]: process started with pid [62730]
+[INFO] [spawn_entity.py-20]: process started with pid [62736]
+[INFO] [spawn_entity.py-21]: process started with pid [62745]
+[INFO] [spawn_entity.py-22]: process started with pid [62778]
+[INFO] [door-23]: process started with pid [62800]
+[robot_state_publisher-2] [INFO] [1796312876.310189021] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1796312876.314051056] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1796312876.314069621] [robot_state_publisher]: got segment base_scan
+[robot_state_publisher-2] [INFO] [1796312876.314079129] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1796312876.314087044] [robot_state_publisher]: got segment camera_rgb_frame
+[robot_state_publisher-2] [INFO] [1796312876.314094799] [robot_state_publisher]: got segment camera_rgb_optical_frame
+[robot_state_publisher-2] [INFO] [1796312876.314103786] [robot_state_publisher]: got segment caster_back_left_link
+[robot_state_publisher-2] [INFO] [1796312876.314112804] [robot_state_publisher]: got segment caster_back_right_link
+[robot_state_publisher-2] [INFO] [1796312876.314121631] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-2] [INFO] [1796312876.314128995] [robot_state_publisher]: got segment wheel_left_link
+[robot_state_publisher-2] [INFO] [1796312876.314136569] [robot_state_publisher]: got segment wheel_right_link
+[map_server-4] [INFO] [1796312876.398655755] [map_server]:
+[map_server-4] 	map_server lifecycle node launched.
+[map_server-4] 	Waiting on external lifecycle transitions to activate
+[map_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-4] [INFO] [1796312876.398776776] [map_server]: Creating
+[amcl-5] [INFO] [1796312876.346901773] [amcl]:
+[amcl-5] 	amcl lifecycle node launched.
+[amcl-5] 	Waiting on external lifecycle transitions to activate
+[amcl-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-5] [INFO] [1796312876.347225862] [amcl]: Creating
+[lifecycle_manager-6] [INFO] [1796312876.447292963] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-6] [INFO] [1796312876.482610681] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-6] [INFO] [1796312876.562688823] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-6] [INFO] [1796312876.562771020] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-4] [INFO] [1796312876.565198146] [map_server]: Configuring
+[map_server-4] [INFO] [1796312876.565327323] [map_io]: Loading yaml file: /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/maps/hospital_dynamic.yaml
+[map_server-4] [INFO] [1796312876.565507357] [map_io]: resolution: 0.05
+[map_server-4] [INFO] [1796312876.565512086] [map_io]: origin[0]: -5.95
+[map_server-4] [INFO] [1796312876.565514891] [map_io]: origin[1]: -3.99
+[map_server-4] [INFO] [1796312876.565517556] [map_io]: origin[2]: 0
+[map_server-4] [INFO] [1796312876.565520301] [map_io]: free_thresh: 0.25
+[map_server-4] [INFO] [1796312876.565523026] [map_io]: occupied_thresh: 0.65
+[map_server-4] [INFO] [1796312876.565526112] [map_io]: mode: trinary
+[map_server-4] [INFO] [1796312876.565529178] [map_io]: negate: 0
+[map_server-4] [INFO] [1796312876.565715133] [map_io]: Loading image_file: /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/maps/hospital_dynamic.pgm
+[map_server-4] [INFO] [1796312876.581981783] [map_io]: Read map /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/maps/hospital_dynamic.pgm: 239 X 159 map @ 0.05 m/cell
+[smoother_server-8] [INFO] [1796312876.729017285] [smoother_server]:
+[smoother_server-8] 	smoother_server lifecycle node launched.
+[smoother_server-8] 	Waiting on external lifecycle transitions to activate
+[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1796312876.730631258] [smoother_server]: Creating smoother server
+[lifecycle_manager-6] [INFO] [1796312876.731517801] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-5] [INFO] [1796312876.754642991] [amcl]: Configuring
+[amcl-5] [INFO] [1796312876.754750977] [amcl]: initTransforms
+[behavior_server-10] [INFO] [1796312876.844431840] [behavior_server]:
+[behavior_server-10] 	behavior_server lifecycle node launched.
+[behavior_server-10] 	Waiting on external lifecycle transitions to activate
+[behavior_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796312876.848149270] [controller_server]:
+[controller_server-7] 	controller_server lifecycle node launched.
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-14] [INFO] [1796312876.868928219] [lifecycle_manager_navigation]: Creating
+[controller_server-7] [INFO] [1796312876.925173749] [controller_server]: Creating controller server
+[amcl-5] [INFO] [1796312876.930208716] [amcl]: initPubSub
+[lifecycle_manager-14] [INFO] [1796312876.933353843] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[waypoint_follower-12] [INFO] [1796312876.941453764] [waypoint_follower]:
+[waypoint_follower-12] 	waypoint_follower lifecycle node launched.
+[waypoint_follower-12] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-12] [INFO] [1796312876.941863176] [waypoint_follower]: Creating
+[bt_navigator-11] [INFO] [1796312877.004862276] [bt_navigator]:
+[bt_navigator-11] 	bt_navigator lifecycle node launched.
+[bt_navigator-11] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1796312877.004988908] [bt_navigator]: Creating
+[amcl-5] [INFO] [1796312877.012718910] [amcl]: Subscribed to map topic.
+[velocity_smoother-13] [INFO] [1796312877.016410591] [velocity_smoother]:
+[velocity_smoother-13] 	velocity_smoother lifecycle node launched.
+[velocity_smoother-13] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796312877.018829411] [planner_server]:
+[planner_server-9] 	planner_server lifecycle node launched.
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796312877.021529170] [planner_server]: Creating
+[lifecycle_manager-6] [INFO] [1796312877.074682109] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-4] [INFO] [1796312877.075807760] [map_server]: Activating
+[map_server-4] [INFO] [1796312877.076137119] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-5] [INFO] [1796312877.084118132] [amcl]: Received a 239 X 159 map @ 0.050 m/pix
+[controller_server-7] [INFO] [1796312877.114041404] [local_costmap.local_costmap]:
+[controller_server-7] 	local_costmap lifecycle node launched.
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796312877.127837394] [local_costmap.local_costmap]: Creating Costmap
+[planner_server-9] [INFO] [1796312877.172662428] [global_costmap.global_costmap]:
+[planner_server-9] 	global_costmap lifecycle node launched.
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796312877.173263526] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-6] [INFO] [1796312877.209434121] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796312877.209481261] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-5] [INFO] [1796312877.209655062] [amcl]: Activating
+[amcl-5] [INFO] [1796312877.209686833] [amcl]: initialPoseReceived
+[amcl-5] [INFO] [1796312877.209746297] [amcl]: Setting pose (0.000000): -4.500 0.000 0.000
+[amcl-5] [INFO] [1796312877.210023927] [amcl]: Creating bond (amcl) to lifecycle manager.
+[mission_manager-15] [INFO] [1796312877.287026669] [mission_manager]: Loaded 12 locations
+[lifecycle_manager-6] [INFO] [1796312877.345895226] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-6] [INFO] [1796312877.345954469] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-6] [INFO] [1796312877.345964207] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[lifecycle_manager-14] [INFO] [1796312877.721683926] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-14] [INFO] [1796312877.721773918] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-7] [INFO] [1796312877.725626275] [controller_server]: Configuring controller interface
+[controller_server-7] [INFO] [1796312877.725789427] [controller_server]: getting goal checker plugins..
+[controller_server-7] [INFO] [1796312877.725846987] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-7] [INFO] [1796312877.725872556] [local_costmap.local_costmap]: Configuring
+[controller_server-7] [INFO] [1796312877.767433005] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-7] [INFO] [1796312877.786823570] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-7] [INFO] [1796312877.825333803] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-7] [INFO] [1796312877.825368279] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-7] [INFO] [1796312877.833631662] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-7] [INFO] [1796312877.906646436] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-7] [INFO] [1796312877.914427819] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-7] [INFO] [1796312877.914593445] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-7] [INFO] [1796312877.926475750] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-7] [INFO] [1796312877.926861366] [controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-7] [INFO] [1796312877.976598983] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-7] [INFO] [1796312877.976703422] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796312877.976728941] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-7] [INFO] [1796312877.976777103] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796312877.976795548] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-7] [INFO] [1796312877.976815947] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796312877.976830745] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-7] [INFO] [1796312877.976890379] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796312877.976907101] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-7] [INFO] [1796312877.976954612] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796312877.976974149] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-7] [INFO] [1796312877.977018223] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796312877.977036148] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-7] [INFO] [1796312877.977073289] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796312877.977081474] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-14] [INFO] [1796312878.045988250] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796312878.047636829] [smoother_server]: Configuring smoother server
+[smoother_server-8] [INFO] [1796312878.109656329] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-8] [INFO] [1796312878.119389578] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-14] [INFO] [1796312878.153791663] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-9] [INFO] [1796312878.154385074] [planner_server]: Configuring
+[planner_server-9] [INFO] [1796312878.154423457] [global_costmap.global_costmap]: Configuring
+[planner_server-9] [INFO] [1796312878.198367778] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-9] [INFO] [1796312878.212566446] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-9] [INFO] [1796312878.226659622] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-9] [INFO] [1796312878.226703206] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796312878.230482233] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-9] [INFO] [1796312878.245402729] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796312878.245439509] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-9] [INFO] [1796312878.252608822] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-9] [INFO] [1796312878.306386241] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 239 X 159 at 0.050000 m/pix
+[planner_server-9] [INFO] [1796312878.314734295] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-9] [INFO] [1796312878.314785743] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796312878.321678016] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-14] [INFO] [1796312878.405681403] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796312878.407479798] [behavior_server]: Configuring
+[behavior_server-10] [INFO] [1796312878.469290980] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-10] [INFO] [1796312878.471870788] [behavior_server]: Configuring spin
+[behavior_server-10] [INFO] [1796312878.521154183] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-10] [INFO] [1796312878.524353401] [behavior_server]: Configuring backup
+[behavior_server-10] [INFO] [1796312878.573364048] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-10] [INFO] [1796312878.577816602] [behavior_server]: Configuring drive_on_heading
+[behavior_server-10] [INFO] [1796312878.614234567] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-10] [INFO] [1796312878.621686930] [behavior_server]: Configuring assisted_teleop
+[behavior_server-10] [INFO] [1796312878.667725055] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-10] [INFO] [1796312878.668452525] [behavior_server]: Configuring wait
+[lifecycle_manager-14] [INFO] [1796312878.711615323] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796312878.716661380] [bt_navigator]: Configuring
+[spawn_entity.py-3] [INFO] [1796312880.064774094] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1796312880.065100237] [spawn_entity]: Loading entity XML from file /dev/shm/hospital-v3-resume/tmp/hospital-waffle-hk1xb0rb.sdf
+[spawn_entity.py-3] [INFO] [1796312880.065889725] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1796312880.066094526] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-22] [INFO] [1796312880.272072772] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-22] [INFO] [1796312880.321099281] [spawn_entity]: Loading entity XML from file /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/worlds/medicine.sdf
+[spawn_entity.py-22] [INFO] [1796312880.354785944] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-22] [INFO] [1796312880.355128628] [spawn_entity]: Waiting for service /spawn_entity
+[lifecycle_manager-14] [INFO] [1796312880.455713299] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796312880.458853276] [waypoint_follower]: Configuring
+[spawn_entity.py-18] [INFO] [1796312880.614476986] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-18] [INFO] [1796312880.614883412] [spawn_entity]: Loading entity XML from file /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/worlds/pedestrian.sdf
+[spawn_entity.py-18] [INFO] [1796312880.615367256] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-18] [INFO] [1796312880.615634206] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-21] [INFO] [1796312880.674923474] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-21] [INFO] [1796312880.677409651] [spawn_entity]: Loading entity XML from file /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/worlds/sliding_door.sdf
+[spawn_entity.py-21] [INFO] [1796312880.699505431] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-21] [INFO] [1796312880.699782390] [spawn_entity]: Waiting for service /spawn_entity
+[waypoint_follower-12] [INFO] [1796312880.823257837] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-14] [INFO] [1796312880.837385978] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796312880.841060275] [velocity_smoother]: Configuring velocity smoother
+[spawn_entity.py-20] [INFO] [1796312880.857086330] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-20] [INFO] [1796312880.867611459] [spawn_entity]: Loading entity XML from file /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/worlds/wheelchair.sdf
+[lifecycle_manager-14] [INFO] [1796312880.868424642] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-7] [INFO] [1796312880.869947182] [controller_server]: Activating
+[controller_server-7] [INFO] [1796312880.870031372] [local_costmap.local_costmap]: Activating
+[controller_server-7] [INFO] [1796312880.870046521] [local_costmap.local_costmap]: Checking transform
+[controller_server-7] [INFO] [1796312880.870073312] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-20] [INFO] [1796312880.872624362] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-20] [INFO] [1796312880.876777243] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-17] [INFO] [1796312880.891565355] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-17] [INFO] [1796312880.893514417] [spawn_entity]: Loading entity XML from file /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/worlds/chair.sdf
+[spawn_entity.py-17] [INFO] [1796312880.894088052] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-17] [INFO] [1796312880.894297983] [spawn_entity]: Waiting for service /spawn_entity
+[door-23] [INFO] [1796312880.956353205] [hospital_door]: Initial door mode: normal
+[door-23] [INFO] [1796312880.956957790] [hospital_door]: CLOSED
+[controller_server-7] [INFO] [1796312881.370607360] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[vision-16] [INFO] [1796312881.548935208] [hospital_vision]: Loaded /home/ros2/hospital_robot_ws/runtime/yolox-nano.onnx, CPU, input=416, requested rate=3.0 Hz
+[spawn_entity.py-21] [INFO] [1796312881.794050589] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1796312881.812273189] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1796312881.815604040] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-21] [INFO] [1796312881.847421390] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [hospital_sliding_door]
+[controller_server-7] [INFO] [1796312881.870671801] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-20] [INFO] [1796312881.916452666] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-17] [INFO] [1796312881.923665510] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-3] [INFO] [1796312881.942175911] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-22] [INFO] [1796312881.958422046] [spawn_entity]: Calling service /spawn_entity
+[spawn_entity.py-18] [INFO] [1796312881.959574446] [spawn_entity]: Calling service /spawn_entity
+[INFO] [spawn_entity.py-21]: process has finished cleanly [pid 62745]
+[spawn_entity.py-20] [INFO] [1796312882.081886114] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [hospital_wheelchair]
+[gzserver-1] [ERROR] [1796312882.091350440] [gazebo.gazebo_ros_state]: SetEntityState: entity [hospital_pedestrian] does not exist
+[INFO] [spawn_entity.py-20]: process has finished cleanly [pid 62736]
+[controller_server-7] [INFO] [1796312882.370683967] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-17] [INFO] [1796312882.455632636] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [hospital_chair]
+[pedestrian-19] [WARN] [1796312882.518793689] [hospital_pedestrian]: Gazebo rejected pedestrian state
+[gzserver-1] [ERROR] [1796312882.523829723] [gazebo.gazebo_ros_state]: SetEntityState: entity [hospital_pedestrian] does not exist
+[gzserver-1] [ERROR] [1796312882.678141310] [gazebo.gazebo_ros_state]: SetEntityState: entity [hospital_pedestrian] does not exist
+[INFO] [spawn_entity.py-17]: process has finished cleanly [pid 62724]
+[gzserver-1] [INFO] [1796312882.839097371] [turtlebot3_imu]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+[controller_server-7] [INFO] [1796312882.870592747] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796312883.371260510] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-3] [INFO] [1796312883.438555412] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [waffle_pi]
+[gzserver-1] [INFO] [1796312883.659290804] [camera_driver]: Publishing camera info to [/camera/camera_info]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 62655]
+[gzserver-1] [INFO] [1796312883.840429155] [turtlebot3_diff_drive]: Wheel pair 1 separation set to [0.287000m]
+[gzserver-1] [INFO] [1796312883.840494259] [turtlebot3_diff_drive]: Wheel pair 1 diameter set to [0.066000m]
+[gzserver-1] [INFO] [1796312883.855781370] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+[controller_server-7] [INFO] [1796312883.870299172] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [INFO] [1796312883.880585385] [turtlebot3_diff_drive]: Advertise odometry on [/odom]
+[gzserver-1] [INFO] [1796312883.893447555] [turtlebot3_diff_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[gzserver-1] [INFO] [1796312883.931221616] [turtlebot3_joint_state]: Going to publish joint [wheel_left_joint]
+[gzserver-1] [INFO] [1796312883.931255681] [turtlebot3_joint_state]: Going to publish joint [wheel_right_joint]
+[vision-16] [WARN] [1796312884.122817107] [hospital_vision]: TRAFFIC HOLD: camera or scan stale
+[gzserver-1] [ERROR] [1796312884.123648605] [gazebo.gazebo_ros_state]: SetEntityState: entity [hospital_pedestrian] does not exist
+[spawn_entity.py-22] [INFO] [1796312884.169913225] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [hospital_medicine]
+[gzserver-1] [ERROR] [1796312884.349646119] [gazebo.gazebo_ros_state]: SetEntityState: entity [hospital_pedestrian] does not exist
+[INFO] [spawn_entity.py-22]: process has finished cleanly [pid 62778]
+[controller_server-7] [INFO] [1796312884.370743965] [local_costmap.local_costmap]: start
+[spawn_entity.py-18] [INFO] [1796312884.395275237] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [hospital_pedestrian]
+[amcl-5] [INFO] [1796312884.399714984] [amcl]: createLaserObject
+[controller_server-7] [INFO] [1796312884.576963515] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[pedestrian-19] [WARN] [1796312884.589906359] [hospital_pedestrian]: Gazebo rejected pedestrian state
+[INFO] [spawn_entity.py-18]: process has finished cleanly [pid 62727]
+[lifecycle_manager-14] [INFO] [1796312884.692643141] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796312884.692709017] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796312884.693237616] [smoother_server]: Activating
+[smoother_server-8] [INFO] [1796312884.693270800] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796312884.809829064] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796312884.809922873] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-9] [INFO] [1796312884.810492842] [planner_server]: Activating
+[planner_server-9] [INFO] [1796312884.810535874] [global_costmap.global_costmap]: Activating
+[planner_server-9] [INFO] [1796312884.810546334] [global_costmap.global_costmap]: Checking transform
+[planner_server-9] [INFO] [1796312884.810632809] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation at time 0.686000, but only time 1.512000 is in the buffer, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] [INFO] [1796312885.311124360] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.958000 but the earliest data is at time 1.512000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] [INFO] [1796312885.811077697] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.196000 but the earliest data is at time 1.512000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] [INFO] [1796312886.310960343] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.468000 but the earliest data is at time 1.512000, when looking up transform from frame [base_link] to frame [map]
+[vision-16] [INFO] [1796312886.792675787] [hospital_vision]: TRAFFIC CLEAR front_scan_m=None
+[planner_server-9] [INFO] [1796312886.811649121] [global_costmap.global_costmap]: start
+[planner_server-9] [INFO] [1796312887.862753317] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796312887.867270342] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796312887.983349427] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796312887.983447494] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796312887.984651233] [behavior_server]: Activating
+[behavior_server-10] [INFO] [1796312887.984714844] [behavior_server]: Activating spin
+[behavior_server-10] [INFO] [1796312887.984726025] [behavior_server]: Activating backup
+[behavior_server-10] [INFO] [1796312887.984732908] [behavior_server]: Activating drive_on_heading
+[behavior_server-10] [INFO] [1796312887.984741835] [behavior_server]: Activating assisted_teleop
+[behavior_server-10] [INFO] [1796312887.984777834] [behavior_server]: Activating wait
+[behavior_server-10] [INFO] [1796312887.984791089] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796312888.094547805] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796312888.094606387] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796312888.095086145] [bt_navigator]: Activating
+[bt_navigator-11] [INFO] [1796312888.297760599] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796312888.416550061] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-14] [INFO] [1796312888.416603994] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796312888.417780019] [waypoint_follower]: Activating
+[waypoint_follower-12] [INFO] [1796312888.417816619] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796312888.533428064] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-14] [INFO] [1796312888.533463882] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796312888.534697134] [velocity_smoother]: Activating
+[velocity_smoother-13] [INFO] [1796312888.534755676] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796312888.650708444] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-14] [INFO] [1796312888.650761836] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-14] [INFO] [1796312888.650874902] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[mission_manager-15] [INFO] [1796312894.775925457] [mission_manager]: PATROL_STARTED patrol
+[mission_manager-15] [INFO] [1796312894.776563935] [mission_manager]: SENT patrol stage=1/3 area=ward_a
+[mission_manager-15] [INFO] [1796312894.780170629] [mission_manager]: ACTIVE patrol stage=1/3 area=ward_a
+[bt_navigator-11] [INFO] [1796312894.777950762] [bt_navigator]: Begin navigating from current location (-4.50, -0.00) to (-3.60, -2.45)
+[controller_server-7] [INFO] [1796312894.799615115] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796312894.799710818] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-7] [INFO] [1796312895.850402148] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312896.850119783] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796312897.138012238] [hospital_vision]: OBSERVED {"stamp": 6.502, "region": "corridor", "task_area": "ward_a", "class": "bench", "confidence": 0.5891, "bbox_xyxy": [2, 117, 81, 191]}
+[controller_server-7] [INFO] [1796312897.900454347] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312898.950622009] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312899.950265563] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312901.000618080] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312902.000244552] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312903.050454713] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312904.050896956] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312905.100474955] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312906.100175647] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312907.152631062] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312908.150340798] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312909.200129412] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312910.200099304] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312911.250366320] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312912.250319795] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312913.300077426] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312914.300387147] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312915.350600416] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312916.350285211] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312917.400030858] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312918.400160597] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312919.451300923] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312920.450304924] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312920.753110800] [controller_server]: Reached the goal!
+[mission_manager-15] [INFO] [1796312920.788827694] [mission_manager]: ARRIVED patrol stage=1/3 area=ward_a
+[planner_server-9] [WARN] [1796312920.789938252] [planner_server]: No planners specified in action call. Server will use only plugin GridBased  in server. This warning will appear once.
+[bt_navigator-11] [INFO] [1796312920.791487757] [bt_navigator]: Goal succeeded
+[mission_manager-15] [INFO] [1796312920.799862346] [mission_manager]: main length=10.007985 memory=0.000000 score=38.492249
+[mission_manager-15] [INFO] [1796312920.810451953] [mission_manager]: north length=14.667348 memory=0.000000 score=60.412878 conditional_on_door
+[mission_manager-15] [INFO] [1796312920.810492901] [mission_manager]: SELECTED main lowest_feasible_cost
+[mission_manager-15] [INFO] [1796312920.812986056] [mission_manager]: DETOUR_WAYPOINT main_west
+[mission_manager-15] [INFO] [1796312920.813088601] [mission_manager]: SENT patrol stage=2/3 area=ward_b
+[mission_manager-15] [INFO] [1796312920.814069201] [mission_manager]: ACTIVE patrol stage=2/3 area=ward_b
+[bt_navigator-11] [INFO] [1796312920.815551117] [bt_navigator]: Begin navigating from current location (-3.50, -2.24) to (-1.55, -0.84)
+[controller_server-7] [INFO] [1796312920.840641083] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796312921.891093318] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312922.941353110] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312923.941206060] [controller_server]: Passing new path to controller.
+[pedestrian-19] [INFO] [1796312924.316789136] [hospital_pedestrian]: start blocking
+[controller_server-7] [INFO] [1796312924.941066175] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312925.991111751] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312926.990975901] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796312927.215910312] [hospital_vision]: OBSERVED {"stamp": 21.502, "region": "ward_a", "task_area": "ward_b", "class": "chair", "confidence": 0.4992, "bbox_xyxy": [152, 5, 276, 211]}
+[vision-16] [INFO] [1796312927.825243266] [hospital_vision]: OBSERVED {"stamp": 21.75, "region": "ward_a", "task_area": "ward_b", "class": "person", "confidence": 0.3382, "bbox_xyxy": [56, 96, 160, 199]}
+[vision-16] [INFO] [1796312927.826960751] [hospital_vision]: OBSERVED {"stamp": 21.75, "region": "ward_a", "task_area": "ward_b", "class": "traffic_light", "confidence": 0.4128, "bbox_xyxy": [56, 96, 162, 199]}
+[controller_server-7] [INFO] [1796312928.041136327] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312929.041419330] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796312929.833011083] [hospital_vision]: OBSERVED {"stamp": 22.75, "region": "ward_a", "task_area": "ward_b", "class": "airplane", "confidence": 0.3002, "bbox_xyxy": [199, 74, 350, 199]}
+[controller_server-7] [INFO] [1796312930.091095528] [controller_server]: Passing new path to controller.
+[pedestrian-19] [INFO] [1796312930.601553319] [hospital_pedestrian]: AT_END
+[vision-16] [INFO] [1796312930.632680423] [hospital_vision]: TRAFFIC SLOW front_scan_m=1.7043101787567139
+[controller_server-7] [INFO] [1796312931.091410124] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796312931.840099087] [hospital_vision]: OBSERVED {"stamp": 23.75, "region": "ward_a", "task_area": "ward_b", "class": "person", "confidence": 0.4875, "bbox_xyxy": [324, 37, 478, 209]}
+[controller_server-7] [INFO] [1796312932.141422465] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796312932.629783559] [hospital_vision]: OBSERVED {"stamp": 24.25, "region": "ward_a", "task_area": "ward_b", "class": "traffic_light", "confidence": 0.34, "bbox_xyxy": [307, 35, 479, 209]}
+[controller_server-7] [INFO] [1796312933.141564450] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312934.191197382] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312935.241508546] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796312935.851096777] [hospital_vision]: OBSERVED {"stamp": 25.75, "region": "ward_a", "task_area": "ward_b", "class": "person", "confidence": 0.4694, "bbox_xyxy": [284, 27, 479, 212]}
+[controller_server-7] [INFO] [1796312936.241016339] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312937.291014231] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312938.291173295] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312939.341082934] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796312939.861025762] [hospital_vision]: TRAFFIC HOLD front_scan_m=1.299446702003479
+[vision-16] [INFO] [1796312939.862400562] [hospital_vision]: OBSERVED {"stamp": 27.75, "region": "ward_a", "task_area": "ward_b", "class": "person", "confidence": 0.7908, "bbox_xyxy": [292, 11, 479, 215]}
+[mission_manager-15] [INFO] [1796312939.861222216] [mission_manager]: PAUSING patrol stage=2/3 area=ward_b
+[controller_server-7] [INFO] [1796312939.890932231] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-7] [INFO] [1796312939.890983579] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796312939.891351380] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796312939.892254401] [bt_navigator]: Goal canceled
+[mission_manager-15] [INFO] [1796312940.275311030] [mission_manager]: PAUSED patrol stage=2/3 area=ward_b
+[mission_manager-15] [INFO] [1796312940.275387516] [mission_manager]: main BLOCKED person observations=1 t=28.200000 wait=0.200000
+[mission_manager-15] [INFO] [1796312940.275401302] [mission_manager]: DETECTED main t=28.200000 basis=person_lidar_hold
+[mission_manager-15] [INFO] [1796312940.275408927] [mission_manager]: WAITING_PASSAGE patrol stage=2/3 area=ward_b
+[vision-16] [INFO] [1796312943.869930617] [hospital_vision]: OBSERVED {"stamp": 29.75, "region": "ward_a", "task_area": "ward_b", "class": "person", "confidence": 0.7437, "bbox_xyxy": [299, 4, 479, 214]}
+[vision-16] [INFO] [1796312947.892694202] [hospital_vision]: OBSERVED {"stamp": 31.75, "region": "ward_a", "task_area": "ward_b", "class": "person", "confidence": 0.7821, "bbox_xyxy": [299, 4, 479, 215]}
+[vision-16] [INFO] [1796312951.899968911] [hospital_vision]: OBSERVED {"stamp": 33.75, "region": "ward_a", "task_area": "ward_b", "class": "person", "confidence": 0.7568, "bbox_xyxy": [299, 5, 479, 215]}
+[mission_manager-15] [INFO] [1796312955.889785428] [mission_manager]: main BLOCKED person observations=1 t=36.000000 wait=8.000000
+[mission_manager-15] [INFO] [1796312955.896307784] [mission_manager]: main length=10.806835 memory=31.000000 score=inf
+[mission_manager-15] [INFO] [1796312955.905429788] [mission_manager]: north length=13.833502 memory=0.000000 score=57.205776 conditional_on_door
+[mission_manager-15] [INFO] [1796312955.905492167] [mission_manager]: SELECTED north due_to_hold
+[mission_manager-15] [INFO] [1796312955.905529889] [mission_manager]: DETOUR_WAYPOINT north_west
+[mission_manager-15] [INFO] [1796312955.905561549] [mission_manager]: SENT patrol stage=2/3 area=ward_b
+[mission_manager-15] [INFO] [1796312955.907832234] [mission_manager]: ACTIVE patrol stage=2/3 area=ward_b
+[bt_navigator-11] [INFO] [1796312955.908190529] [bt_navigator]: Begin navigating from current location (-2.94, -1.44) to (-1.24, 2.75)
+[controller_server-7] [INFO] [1796312955.929421511] [controller_server]: Received a goal, begin computing control effort.
+[vision-16] [INFO] [1796312955.943948333] [hospital_vision]: OBSERVED {"stamp": 35.75, "region": "ward_a", "task_area": "ward_b", "class": "person", "confidence": 0.7585, "bbox_xyxy": [299, 6, 479, 216]}
+[controller_server-7] [INFO] [1796312956.982054200] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312957.982004541] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796312958.724909567] [hospital_vision]: OBSERVED {"stamp": 37.25, "region": "corridor", "task_area": "ward_b", "class": "person", "confidence": 0.7515, "bbox_xyxy": [312, 0, 479, 217]}
+[controller_server-7] [INFO] [1796312959.031765609] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312960.032326647] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312961.081801131] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312962.081612076] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796312962.730845102] [hospital_vision]: OBSERVED {"stamp": 39.25, "region": "corridor", "task_area": "ward_b", "class": "person", "confidence": 0.2669, "bbox_xyxy": [393, 78, 479, 228]}
+[controller_server-7] [INFO] [1796312963.131654993] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796312963.344128093] [hospital_vision]: TRAFFIC CLEAR front_scan_m=None
+[controller_server-7] [INFO] [1796312964.131775556] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312965.181844565] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312966.231629608] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312967.233948784] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312968.281954261] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312969.282396041] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312970.281664869] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312971.332056612] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312972.331758562] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312973.333792264] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312974.381928215] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312975.381900946] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312976.431990249] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312977.432065746] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312978.481837519] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312979.531817549] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312980.532424758] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312981.581621580] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312982.581889858] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312983.631938339] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312984.631652052] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312985.681684650] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312986.681804269] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312987.731531282] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312988.732131579] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312989.782354495] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312990.783153946] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312991.832125688] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312992.831760916] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312993.882067289] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312994.881896572] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312995.931980520] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312996.932013607] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312997.983086176] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796312999.031712979] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313000.031708500] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313001.082158040] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313002.081805574] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313003.132073973] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313003.433872250] [controller_server]: Reached the goal!
+[bt_navigator-11] [INFO] [1796313003.469096149] [bt_navigator]: Goal succeeded
+[mission_manager-15] [INFO] [1796313003.469677094] [mission_manager]: DETOUR_REACHED north_west
+[mission_manager-15] [INFO] [1796313003.469906981] [mission_manager]: DOOR_REQUESTED patrol stage=2/3 area=ward_b
+[door-23] [INFO] [1796313003.470822352] [hospital_door]: WAITING
+[door-23] [INFO] [1796313003.597924442] [hospital_door]: OPENING
+[door-23] [INFO] [1796313006.804402565] [hospital_door]: OPEN
+[controller_server-7] [INFO] [1796313007.830057472] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796313007.830708370] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[door-23] [INFO] [1796313007.831639721] [hospital_door]: Door scan clear; refreshing navigation costmaps
+[door-23] [INFO] [1796313009.027689264] [hospital_door]: READY
+[mission_manager-15] [INFO] [1796313009.032078041] [mission_manager]: DOOR_CLEAR_SCAN patrol stage=2/3 area=ward_b
+[mission_manager-15] [INFO] [1796313009.032127595] [mission_manager]: DETOUR_WAYPOINT north_east
+[mission_manager-15] [INFO] [1796313009.032137103] [mission_manager]: SENT patrol stage=2/3 area=ward_b
+[mission_manager-15] [INFO] [1796313009.034191971] [mission_manager]: ACTIVE patrol stage=2/3 area=ward_b
+[bt_navigator-11] [INFO] [1796313009.035238361] [bt_navigator]: Begin navigating from current location (-1.43, 2.63) to (1.24, 2.75)
+[controller_server-7] [INFO] [1796313009.055883382] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796313010.106755253] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313011.106784964] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313012.157213676] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313013.156334145] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796313013.459624436] [hospital_vision]: OBSERVED {"stamp": 64.508, "region": "supply_area", "task_area": "ward_b", "class": "airplane", "confidence": 0.3046, "bbox_xyxy": [67, 59, 385, 185]}
+[controller_server-7] [INFO] [1796313014.206304762] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313015.210121550] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313016.257233885] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313017.257774704] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313018.309672583] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313019.306355756] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313020.357024916] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313021.356799607] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313022.356541676] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313023.406332614] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313024.456598517] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313025.456755179] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313026.506718671] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313027.506295434] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313028.557018550] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313028.861433195] [controller_server]: Reached the goal!
+[bt_navigator-11] [INFO] [1796313028.895720858] [bt_navigator]: Goal succeeded
+[mission_manager-15] [INFO] [1796313028.896005429] [mission_manager]: DOOR_PASSED patrol stage=2/3 area=ward_b
+[mission_manager-15] [INFO] [1796313028.896124956] [mission_manager]: DETOUR_REACHED north_east
+[mission_manager-15] [INFO] [1796313028.896143140] [mission_manager]: DETOUR_COMPLETED patrol stage=2/3 area=ward_b
+[mission_manager-15] [INFO] [1796313028.896165493] [mission_manager]: SENT patrol stage=2/3 area=ward_b
+[door-23] [INFO] [1796313028.898005550] [hospital_door]: CLOSE_DEFERRED
+[mission_manager-15] [INFO] [1796313028.901661830] [mission_manager]: ACTIVE patrol stage=2/3 area=ward_b
+[bt_navigator-11] [INFO] [1796313028.901977781] [bt_navigator]: Begin navigating from current location (1.00, 2.69) to (3.60, -2.45)
+[controller_server-7] [INFO] [1796313028.922836448] [controller_server]: Received a goal, begin computing control effort.
+[door-23] [INFO] [1796313029.060901449] [hospital_door]: CLOSING
+[controller_server-7] [INFO] [1796313029.973313456] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313030.973355983] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313032.023225735] [controller_server]: Passing new path to controller.
+[door-23] [INFO] [1796313032.273797457] [hospital_door]: CLOSED
+[controller_server-7] [INFO] [1796313033.023378493] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796313033.492148254] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796313034.073626712] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313035.123407475] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313036.123327147] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313037.173446164] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313038.173160884] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313039.223163175] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313040.224424879] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313041.273297625] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313042.273544194] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313043.323652765] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313044.323859106] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313045.373391906] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313046.373582979] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313047.373454286] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313048.424090810] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313049.423330894] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313050.473676941] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313051.473440726] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313052.523124406] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796313052.963192913] [hospital_vision]: OBSERVED {"stamp": 84.264, "region": "corridor", "task_area": "ward_b", "class": "traffic_light", "confidence": 0.395, "bbox_xyxy": [192, 129, 215, 173]}
+[controller_server-7] [INFO] [1796313053.523410719] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313054.573514089] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313055.574286644] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313056.623326427] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796313056.972084049] [hospital_vision]: OBSERVED {"stamp": 86.264, "region": "corridor", "task_area": "ward_b", "class": "traffic_light", "confidence": 0.4518, "bbox_xyxy": [163, 117, 189, 169]}
+[controller_server-7] [INFO] [1796313057.623426522] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313058.673546591] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313059.674056086] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313060.723217876] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313061.723492415] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313062.774381821] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313063.773277639] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313064.823201584] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313065.823539192] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313066.873219533] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313067.873065496] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313068.923082631] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313069.923310760] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313070.973394588] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313071.973622646] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313073.023545633] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313074.023657363] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313075.026057549] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313076.073082660] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313077.073589152] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313078.123085044] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313079.173664816] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313080.173505700] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313081.223628355] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313082.223158610] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313082.674848365] [controller_server]: Reached the goal!
+[bt_navigator-11] [INFO] [1796313082.712408075] [bt_navigator]: Goal succeeded
+[bt_navigator-11] [INFO] [1796313082.717726159] [bt_navigator]: Begin navigating from current location (3.46, -2.24) to (3.60, 2.45)
+[mission_manager-15] [INFO] [1796313082.715007028] [mission_manager]: ARRIVED patrol stage=2/3 area=ward_b
+[mission_manager-15] [INFO] [1796313082.716755327] [mission_manager]: SENT patrol stage=3/3 area=nurse_station
+[mission_manager-15] [INFO] [1796313082.718665452] [mission_manager]: ACTIVE patrol stage=3/3 area=nurse_station
+[controller_server-7] [INFO] [1796313082.739308394] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796313083.789946159] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313084.789911210] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313085.839640101] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313086.839895926] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313087.889598185] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313088.890504028] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313089.939702572] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313090.940257524] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313091.989603807] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313092.989678893] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313094.040454658] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313095.039570068] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313096.040741733] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313097.090751537] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313098.089585872] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313099.139937868] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313100.140160165] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313101.189937050] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313102.189895502] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313103.239681986] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313104.289743465] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313105.290098029] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313106.339922820] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313107.340374666] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313108.389917966] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313109.439865214] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313110.440047039] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313111.489940638] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313112.489813926] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313113.540286639] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313114.539790685] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313115.589906425] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313116.589953701] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313117.640058666] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313118.689773463] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313119.690647399] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313120.689962766] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313121.740030591] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313122.739771355] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313123.789803698] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313124.790186258] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313125.789774954] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313126.840330501] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313127.691734653] [controller_server]: Reached the goal!
+[bt_navigator-11] [INFO] [1796313127.729028844] [bt_navigator]: Goal succeeded
+[mission_manager-15] [INFO] [1796313127.729992722] [mission_manager]: ARRIVED patrol stage=3/3 area=nurse_station
+[mission_manager-15] [INFO] [1796313127.730027297] [mission_manager]: SUCCEEDED patrol
+[mission_manager-15] [INFO] [1796313127.730034250] [mission_manager]: PATROL_FINISHED SUCCEEDED
+[mission_manager-15] [INFO] [1796313127.730053296] [mission_manager]: RECHECK_SCHEDULED main t=28.200000 view=inspect_main_west
+[vision-16] [INFO] [1796313127.736739644] [hospital_vision]: PATROL_REPORT {"result": "SUCCEEDED", "findings": [{"stamp": 6.502, "region": "corridor", "task_area": "ward_a", "class": "bench", "confidence": 0.5891, "bbox_xyxy": [2, 117, 81, 191]}, {"stamp": 21.75, "region": "ward_a", "task_area": "ward_b", "class": "chair", "confidence": 0.6693, "bbox_xyxy": [221, 3, 349, 215]}, {"stamp": 36.75, "region": "ward_a", "task_area": "ward_b", "class": "person", "confidence": 0.8073, "bbox_xyxy": [307, 0, 479, 217]}, {"stamp": 22.75, "region": "ward_a", "task_area": "ward_b", "class": "traffic_light", "confidence": 0.4485, "bbox_xyxy": [204, 75, 344, 199]}, {"stamp": 22.75, "region": "ward_a", "task_area": "ward_b", "class": "airplane", "confidence": 0.3002, "bbox_xyxy": [199, 74, 350, 199]}, {"stamp": 37.502, "region": "corridor", "task_area": "ward_b", "class": "person", "confidence": 0.8535, "bbox_xyxy": [322, 0, 479, 220]}, {"stamp": 64.508, "region": "supply_area", "task_area": "ward_b", "class": "airplane", "confidence": 0.3046, "bbox_xyxy": [67, 59, 385, 185]}, {"stamp": 86.764, "region": "corridor", "task_area": "ward_b", "class": "traffic_light", "confidence": 0.6393, "bbox_xyxy": [146, 118, 174, 174]}]}
+[mission_manager-15] [INFO] [1796313127.738306716] [mission_manager]: main length=9.228554 memory=14.236447 score=49.730887
+[mission_manager-15] [INFO] [1796313127.744171826] [mission_manager]: north length=8.420082 memory=0.000000 score=36.384933 conditional_on_door
+[mission_manager-15] [INFO] [1796313127.744327241] [mission_manager]: SELECTED north lowest_feasible_cost
+[mission_manager-15] [INFO] [1796313127.745006719] [mission_manager]: DETOUR_WAYPOINT north_east
+[mission_manager-15] [INFO] [1796313127.745999521] [mission_manager]: SENT recheck main stage=1/1 area=inspect_main_west
+[mission_manager-15] [INFO] [1796313127.751151018] [mission_manager]: ACTIVE recheck main stage=1/1 area=inspect_main_west
+[bt_navigator-11] [INFO] [1796313127.752425956] [bt_navigator]: Begin navigating from current location (3.50, 2.24) to (1.24, 2.75)
+[controller_server-7] [INFO] [1796313127.776297066] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796313128.827344796] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313129.826759816] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313130.876523169] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313131.877371667] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313132.926674193] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313133.927035579] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313134.976520011] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313135.977212749] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313137.027301642] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313138.026825448] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313139.076783741] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313140.127131827] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313141.127136723] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313142.126816803] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313143.176812465] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313144.176498288] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313145.228068757] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313146.226824264] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313146.230966163] [controller_server]: Reached the goal!
+[bt_navigator-11] [INFO] [1796313146.273331365] [bt_navigator]: Goal succeeded
+[mission_manager-15] [INFO] [1796313146.273813917] [mission_manager]: DETOUR_REACHED north_east
+[mission_manager-15] [INFO] [1796313146.273856749] [mission_manager]: DOOR_REQUESTED recheck main stage=1/1 area=inspect_main_west
+[door-23] [INFO] [1796313146.275036096] [hospital_door]: WAITING
+[door-23] [INFO] [1796313146.406110609] [hospital_door]: OPENING
+[vision-16] [INFO] [1796313147.235342790] [hospital_vision]: OBSERVED {"stamp": 131.27, "region": "nurse_station", "task_area": "inspect_main_west", "class": "bench", "confidence": 0.7436, "bbox_xyxy": [162, 147, 210, 185]}
+[vision-16] [INFO] [1796313147.839951813] [hospital_vision]: OBSERVED {"stamp": 131.52, "region": "nurse_station", "task_area": "inspect_main_west", "class": "chair", "confidence": 0.504, "bbox_xyxy": [161, 127, 211, 188]}
+[door-23] [INFO] [1796313149.620458672] [hospital_door]: OPEN
+[door-23] [INFO] [1796313150.649213986] [hospital_door]: Door scan clear; refreshing navigation costmaps
+[planner_server-9] [INFO] [1796313150.649706369] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-7] [INFO] [1796313150.650552663] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[door-23] [INFO] [1796313151.847286593] [hospital_door]: READY
+[mission_manager-15] [INFO] [1796313151.851536407] [mission_manager]: DOOR_CLEAR_SCAN recheck main stage=1/1 area=inspect_main_west
+[mission_manager-15] [INFO] [1796313151.852177652] [mission_manager]: DETOUR_WAYPOINT north_west
+[mission_manager-15] [INFO] [1796313151.852216746] [mission_manager]: SENT recheck main stage=1/1 area=inspect_main_west
+[vision-16] [INFO] [1796313151.852477272] [hospital_vision]: OBSERVED {"stamp": 133.52, "region": "nurse_station", "task_area": "inspect_main_west", "class": "chair", "confidence": 0.3717, "bbox_xyxy": [162, 126, 211, 188]}
+[bt_navigator-11] [INFO] [1796313151.856273834] [bt_navigator]: Begin navigating from current location (1.48, 2.68) to (-1.24, 2.75)
+[mission_manager-15] [INFO] [1796313151.858079085] [mission_manager]: ACTIVE recheck main stage=1/1 area=inspect_main_west
+[controller_server-7] [INFO] [1796313151.877684290] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796313152.928154749] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313153.928399136] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313154.978314385] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796313155.873761114] [hospital_vision]: OBSERVED {"stamp": 135.52, "region": "nurse_station", "task_area": "inspect_main_west", "class": "chair", "confidence": 0.4912, "bbox_xyxy": [219, 120, 268, 184]}
+[controller_server-7] [INFO] [1796313155.979604521] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313156.978116453] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313158.028552566] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313159.028449718] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796313159.881942247] [hospital_vision]: OBSERVED {"stamp": 137.52, "region": "nurse_station", "task_area": "inspect_main_west", "class": "bench", "confidence": 0.3002, "bbox_xyxy": [271, 114, 329, 187]}
+[vision-16] [INFO] [1796313159.882271481] [hospital_vision]: OBSERVED {"stamp": 137.52, "region": "nurse_station", "task_area": "inspect_main_west", "class": "chair", "confidence": 0.3435, "bbox_xyxy": [271, 114, 329, 186]}
+[controller_server-7] [INFO] [1796313160.078615811] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313161.078154871] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313162.128138532] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313163.178469886] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796313163.893616312] [hospital_vision]: OBSERVED {"stamp": 139.52, "region": "nurse_station", "task_area": "inspect_main_west", "class": "chair", "confidence": 0.4533, "bbox_xyxy": [262, 108, 325, 188]}
+[controller_server-7] [INFO] [1796313164.178210385] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313165.228079618] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796313165.292167009] [hospital_vision]: OBSERVED {"stamp": 140.27, "region": "supply_area", "task_area": "inspect_main_west", "class": "chair", "confidence": 0.5382, "bbox_xyxy": [261, 103, 330, 190]}
+[controller_server-7] [INFO] [1796313166.228263764] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313167.228074198] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313168.278105592] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796313169.299030394] [hospital_vision]: OBSERVED {"stamp": 142.27, "region": "supply_area", "task_area": "inspect_main_west", "class": "chair", "confidence": 0.7188, "bbox_xyxy": [224, 92, 299, 189]}
+[controller_server-7] [INFO] [1796313169.328124687] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313170.328522513] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313171.328327426] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313172.031861783] [controller_server]: Reached the goal!
+[bt_navigator-11] [INFO] [1796313172.067360082] [bt_navigator]: Goal succeeded
+[mission_manager-15] [INFO] [1796313172.069034333] [mission_manager]: DOOR_PASSED recheck main stage=1/1 area=inspect_main_west
+[mission_manager-15] [INFO] [1796313172.069405837] [mission_manager]: DETOUR_REACHED north_west
+[door-23] [INFO] [1796313172.070992282] [hospital_door]: CLOSE_DEFERRED
+[mission_manager-15] [INFO] [1796313172.073013080] [mission_manager]: DETOUR_COMPLETED recheck main stage=1/1 area=inspect_main_west
+[mission_manager-15] [INFO] [1796313172.074283276] [mission_manager]: SENT recheck main stage=1/1 area=inspect_main_west
+[bt_navigator-11] [INFO] [1796313172.075081257] [bt_navigator]: Begin navigating from current location (-1.00, 2.70) to (-3.60, 0.25)
+[mission_manager-15] [INFO] [1796313172.076605134] [mission_manager]: ACTIVE recheck main stage=1/1 area=inspect_main_west
+[door-23] [INFO] [1796313172.090917684] [hospital_door]: CLOSING
+[controller_server-7] [INFO] [1796313172.095720451] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796313173.146566982] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796313173.205259174] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796313173.215440219] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[vision-16] [INFO] [1796313173.432935311] [hospital_vision]: OBSERVED {"stamp": 144.274, "region": "supply_area", "task_area": "inspect_main_west", "class": "chair", "confidence": 0.352, "bbox_xyxy": [239, 78, 326, 188]}
+[controller_server-7] [INFO] [1796313174.146371784] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313175.196886341] [controller_server]: Passing new path to controller.
+[door-23] [INFO] [1796313175.353893672] [hospital_door]: CLOSED
+[controller_server-7] [INFO] [1796313176.196220793] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313177.246576547] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313178.246125612] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313179.296176194] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313180.296298726] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313181.296364741] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313182.347064286] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313183.396153419] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313184.396165322] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313185.446461899] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313186.446476335] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313187.496275579] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313188.496364479] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313189.546501144] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313190.546642469] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313191.546035696] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313192.596804278] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796313192.622361428] [hospital_vision]: OBSERVED {"stamp": 153.774, "region": "corridor", "task_area": "inspect_main_west", "class": "traffic_light", "confidence": 0.4555, "bbox_xyxy": [90, 132, 110, 173]}
+[controller_server-7] [INFO] [1796313193.596642780] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313194.646499544] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313195.646197232] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313196.696374230] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313197.746262922] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313198.746165972] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313199.746511371] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313200.796797123] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313201.797818474] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796313202.846724083] [controller_server]: Passing new path to controller.
+[vision-16] [INFO] [1796313203.456282518] [hospital_vision]: OBSERVED {"stamp": 159.274, "region": "corridor", "task_area": "inspect_main_west", "class": "traffic_light", "confidence": 0.3564, "bbox_xyxy": [405, 113, 424, 169]}
+[vision-16] [INFO] [1796313203.456750865] [hospital_vision]: OBSERVED {"stamp": 159.274, "region": "corridor", "task_area": "inspect_main_west", "class": "umbrella", "confidence": 0.341, "bbox_xyxy": [0, 14, 98, 209]}
+[controller_server-7] [INFO] [1796313203.846159266] [controller_server]: Passing new path to controller.
+[mission_manager-15] [INFO] [1796313204.666600907] [mission_manager]: PAUSING recheck main stage=1/1 area=inspect_main_west
+[vision-16] [INFO] [1796313204.667380883] [hospital_vision]: TRAFFIC HOLD front_scan_m=1.2298065423965454
+[vision-16] [INFO] [1796313204.671364514] [hospital_vision]: OBSERVED {"stamp": 159.774, "region": "corridor", "task_area": "inspect_main_west", "class": "person", "confidence": 0.671, "bbox_xyxy": [0, 0, 205, 218]}
+[controller_server-7] [INFO] [1796313204.696435643] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-7] [INFO] [1796313204.696505555] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796313204.697248431] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796313204.697549712] [bt_navigator]: Goal canceled
+[mission_manager-15] [INFO] [1796313206.622960856] [mission_manager]: PAUSED recheck main stage=1/1 area=inspect_main_west
+[mission_manager-15] [INFO] [1796313206.623144403] [mission_manager]: main BLOCKED person observations=1 t=160.900000 wait=0.900000
+[mission_manager-15] [INFO] [1796313206.623171234] [mission_manager]: WAITING_PASSAGE recheck main stage=1/1 area=inspect_main_west
+[vision-16] [INFO] [1796313208.665700239] [hospital_vision]: OBSERVED {"stamp": 161.774, "region": "corridor", "task_area": "inspect_main_west", "class": "person", "confidence": 0.9007, "bbox_xyxy": [0, 1, 274, 218]}
+[vision-16] [INFO] [1796313212.675732642] [hospital_vision]: OBSERVED {"stamp": 163.774, "region": "corridor", "task_area": "inspect_main_west", "class": "person", "confidence": 0.8766, "bbox_xyxy": [0, 1, 272, 217]}
+[vision-16] [INFO] [1796313216.762019812] [hospital_vision]: OBSERVED {"stamp": 165.774, "region": "corridor", "task_area": "inspect_main_west", "class": "person", "confidence": 0.8842, "bbox_xyxy": [0, 1, 279, 216]}
+[vision-16] [INFO] [1796313220.761535201] [hospital_vision]: OBSERVED {"stamp": 167.774, "region": "corridor", "task_area": "inspect_main_west", "class": "person", "confidence": 0.875, "bbox_xyxy": [0, 1, 278, 215]}
+[mission_manager-15] [INFO] [1796313220.887494601] [mission_manager]: main BLOCKED person observations=1 t=168.000000 wait=8.000000
+[mission_manager-15] [INFO] [1796313220.888898377] [mission_manager]: BLOCKED recheck main
+[mission_manager-15] [INFO] [1796313220.889092494] [mission_manager]: INSUFFICIENT main t=28.200000 navigation=BLOCKED
+[vision-16] [INFO] [1796313224.769242565] [hospital_vision]: OBSERVED {"stamp": 169.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8835, "bbox_xyxy": [0, 1, 282, 215]}
+[vision-16] [INFO] [1796313228.783719200] [hospital_vision]: OBSERVED {"stamp": 171.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8676, "bbox_xyxy": [0, 1, 280, 215]}
+[vision-16] [INFO] [1796313232.782455595] [hospital_vision]: OBSERVED {"stamp": 173.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8742, "bbox_xyxy": [0, 1, 277, 216]}
+[vision-16] [INFO] [1796313236.802928669] [hospital_vision]: OBSERVED {"stamp": 175.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8821, "bbox_xyxy": [0, 1, 277, 217]}
+[vision-16] [INFO] [1796313240.816578663] [hospital_vision]: OBSERVED {"stamp": 177.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8883, "bbox_xyxy": [0, 1, 273, 218]}
+[vision-16] [INFO] [1796313244.836452552] [hospital_vision]: OBSERVED {"stamp": 179.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8967, "bbox_xyxy": [0, 1, 270, 218]}
+[vision-16] [INFO] [1796313248.848855645] [hospital_vision]: OBSERVED {"stamp": 181.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8972, "bbox_xyxy": [0, 1, 268, 218]}
+[vision-16] [INFO] [1796313252.851471741] [hospital_vision]: OBSERVED {"stamp": 183.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8941, "bbox_xyxy": [0, 1, 269, 217]}
+[vision-16] [INFO] [1796313256.866857724] [hospital_vision]: OBSERVED {"stamp": 185.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8963, "bbox_xyxy": [0, 0, 269, 218]}
+[vision-16] [INFO] [1796313260.877004613] [hospital_vision]: OBSERVED {"stamp": 187.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8868, "bbox_xyxy": [0, 1, 268, 218]}
+[vision-16] [INFO] [1796313264.882017855] [hospital_vision]: OBSERVED {"stamp": 189.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8875, "bbox_xyxy": [0, 1, 271, 218]}
+[vision-16] [INFO] [1796313268.899326954] [hospital_vision]: OBSERVED {"stamp": 191.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8794, "bbox_xyxy": [0, 1, 274, 217]}
+[vision-16] [INFO] [1796313272.907832092] [hospital_vision]: OBSERVED {"stamp": 193.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8503, "bbox_xyxy": [0, 1, 273, 216]}
+[vision-16] [INFO] [1796313276.914695625] [hospital_vision]: OBSERVED {"stamp": 195.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8637, "bbox_xyxy": [0, 1, 278, 215]}
+[vision-16] [INFO] [1796313280.918439124] [hospital_vision]: OBSERVED {"stamp": 197.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8688, "bbox_xyxy": [0, 1, 280, 215]}
+[vision-16] [INFO] [1796313284.937323746] [hospital_vision]: OBSERVED {"stamp": 199.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8754, "bbox_xyxy": [0, 1, 280, 215]}
+[vision-16] [INFO] [1796313288.960491368] [hospital_vision]: OBSERVED {"stamp": 201.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8822, "bbox_xyxy": [0, 1, 280, 216]}
+[vision-16] [INFO] [1796313292.968470850] [hospital_vision]: OBSERVED {"stamp": 203.774, "region": "corridor", "task_area": "", "class": "person", "confidence": 0.8738, "bbox_xyxy": [0, 1, 273, 217]}
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[behavior_server-10] [INFO] [1796313296.246366566] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-10] [INFO] [1796313296.246463470] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-10] [INFO] [1796313296.246540655] [behavior_server]: Deactivating
+[behavior_server-10] [INFO] [1796313296.246572375] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[velocity_smoother-13] [INFO] [1796313296.246545244] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-13] [INFO] [1796313296.246672244] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-13] [INFO] [1796313296.246803723] [velocity_smoother]: Deactivating
+[velocity_smoother-13] [INFO] [1796313296.246831656] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[planner_server-9] [INFO] [1796313296.250307705] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-9] [INFO] [1796313296.250397284] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-9] [INFO] [1796313296.250445235] [planner_server]: Deactivating
+[planner_server-9] [INFO] [1796313296.250471484] [global_costmap.global_costmap]: Deactivating
+[mission_manager-15] [INFO] [1796313296.258272908] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1796313296.261072027] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-6] [INFO] [1796313296.276131447] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-6] [INFO] [1796313296.276250432] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-6] [INFO] [1796313296.276318570] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[smoother_server-8] [INFO] [1796313296.277687157] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-8] [INFO] [1796313296.277755767] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-8] [INFO] [1796313296.277838884] [smoother_server]: Deactivating
+[smoother_server-8] [INFO] [1796313296.277857799] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[waypoint_follower-12] [INFO] [1796313296.279784250] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-12] [INFO] [1796313296.279870683] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-12] [INFO] [1796313296.279923513] [waypoint_follower]: Deactivating
+[waypoint_follower-12] [INFO] [1796313296.279936858] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[behavior_server-10] [INFO] [1796313296.329248788] [behavior_server]: Cleaning up
+[behavior_server-10] [INFO] [1796313296.438269527] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796313296.288153506] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-7] [INFO] [1796313296.288288902] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-7] [INFO] [1796313296.288343575] [controller_server]: Deactivating
+[controller_server-7] [INFO] [1796313296.288394812] [local_costmap.local_costmap]: Deactivating
+[controller_server-7] [INFO] [1796313296.378302821] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796313296.485705422] [controller_server]: Cleaning up
+[controller_server-7] [INFO] [1796313296.486144291] [local_costmap.local_costmap]: Cleaning up
+[map_server-4] [INFO] [1796313296.306412031] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1796313296.306549541] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-4] [INFO] [1796313296.306611338] [map_server]: Deactivating
+[map_server-4] [INFO] [1796313296.306626666] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[map_server-4] [INFO] [1796313296.407241981] [map_server]: Cleaning up
+[map_server-4] [INFO] [1796313296.407291975] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[bt_navigator-11] [INFO] [1796313296.308818349] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-11] [INFO] [1796313296.309946168] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-11] [INFO] [1796313296.312639590] [bt_navigator]: Deactivating
+[bt_navigator-11] [INFO] [1796313296.312665349] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-11] [INFO] [1796313296.487134212] [bt_navigator]: Cleaning up
+[amcl-5] [INFO] [1796313296.311474378] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-5] [INFO] [1796313296.311541905] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-5] [INFO] [1796313296.311619372] [amcl]: Deactivating
+[amcl-5] [INFO] [1796313296.311637496] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[amcl-5] [INFO] [1796313296.404273921] [amcl]: Cleaning up
+[lifecycle_manager-14] [INFO] [1796313296.315166936] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-14] [INFO] [1796313296.315267657] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-14] [INFO] [1796313296.315298856] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[smoother_server-8] [INFO] [1796313296.338683107] [smoother_server]: Cleaning up
+[smoother_server-8] [INFO] [1796313296.492769181] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[velocity_smoother-13] [INFO] [1796313296.353234306] [velocity_smoother]: Cleaning up
+[velocity_smoother-13] [INFO] [1796313296.353276115] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[velocity_smoother-13] [INFO] [1796313296.406736596] [velocity_smoother]: Destroying
+[waypoint_follower-12] [INFO] [1796313296.369818497] [waypoint_follower]: Cleaning up
+[waypoint_follower-12] [INFO] [1796313296.432102011] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[map_server-4] [INFO] [1796313296.513248673] [map_server]: Destroying
+[smoother_server-8] [INFO] [1796313296.542130775] [smoother_server]: Destroying
+[amcl-5] [INFO] [1796313296.591180309] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[waypoint_follower-12] [INFO] [1796313296.647304543] [waypoint_follower]: Destroying
+[lifecycle_manager-6] [INFO] [1796313296.714427082] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[amcl-5] [INFO] [1796313296.769861603] [amcl]: Destroying
+[controller_server-7] [INFO] [1796313296.793022051] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[planner_server-9] [INFO] [1796313296.815754722] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796313296.816022999] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-9] [INFO] [1796313296.832517611] [planner_server]: Cleaning up
+[lifecycle_manager-14] [INFO] [1796313296.862578440] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[controller_server-7] [INFO] [1796313296.879041973] [local_costmap.local_costmap]: Destroying
+[INFO] [map_server-4]: process has finished cleanly [pid 62657]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 62653]
+[INFO] [waypoint_follower-12]: process has finished cleanly [pid 62700]
+[INFO] [velocity_smoother-13]: process has finished cleanly [pid 62709]
+[behavior_server-10] [INFO] [1796313296.987004950] [behavior_server]: Destroying
+[INFO] [smoother_server-8]: process has finished cleanly [pid 62671]
+[controller_server-7] [INFO] [1796313297.016356831] [controller_server]: Destroying
+[planner_server-9] [INFO] [1796313297.020001720] [global_costmap.global_costmap]: Cleaning up
+[planner_server-9] [INFO] [1796313297.048432167] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796313297.049815451] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[INFO] [lifecycle_manager-6]: process has finished cleanly [pid 62663]
+[planner_server-9] [INFO] [1796313297.055105558] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-9] [INFO] [1796313297.081794374] [global_costmap.global_costmap]: Destroying
+[INFO] [amcl-5]: process has finished cleanly [pid 62659]
+[INFO] [door-23]: process has finished cleanly [pid 62800]
+[INFO] [lifecycle_manager-14]: process has finished cleanly [pid 62712]
+[INFO] [mission_manager-15]: process has finished cleanly [pid 62714]
+[planner_server-9] [INFO] [1796313297.128684476] [planner_server]: Destroying
+[INFO] [behavior_server-10]: process has finished cleanly [pid 62679]
+[INFO] [pedestrian-19]: process has finished cleanly [pid 62730]
+[bt_navigator-11] [INFO] [1796313297.197515542] [bt_navigator]: Completed Cleaning up
+[bt_navigator-11] [INFO] [1796313297.197596825] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [controller_server-7]: process has finished cleanly [pid 62666]
+[bt_navigator-11] [INFO] [1796313297.206844932] [bt_navigator]: Destroying
+[INFO] [planner_server-9]: process has finished cleanly [pid 62676]
+[INFO] [bt_navigator-11]: process has finished cleanly [pid 62685]
+[INFO] [vision-16]: process has finished cleanly [pid 62717]
+[INFO] [gzserver-1]: process has finished cleanly [pid 62651]

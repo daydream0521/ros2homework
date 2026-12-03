@@ -190,6 +190,10 @@ public:
           }
           paused_ = true;
           report("PAUSED", label());
+          if (held_ && !detour_active_ && task_.rfind("recheck ", 0) == 0) {
+            begin_recheck_observation();
+            return;
+          }
           if (dynamic_ && held_) {
             if (route_selection_) {
               remember_person();
@@ -244,7 +248,7 @@ public:
             if (goal_ && !departure_) {
               cancel_goal();
             } else if (!route_.empty() && !sending_ && !waiting_stop_ && !was_held &&
-            handoff_ticket_.empty()) {
+            handoff_ticket_.empty() && !recheck_observing_) {
               report("PAUSED", label());
               paused_ = true;
             }
@@ -349,6 +353,17 @@ private:
   {
     return state + (index ? " north" : " main") + " t=" +
       std::to_string(memory_[index].incident_at.seconds());
+  }
+
+  void begin_recheck_observation()
+  {
+    paused_ = false;
+    recheck_observing_ = true;
+    recheck_start_ = now();
+    recheck_until_ = recheck_start_ + rclcpp::Duration::from_seconds(5.);
+    recheck_matches_ = 0;
+    memory_[recheck_lane_].clear = 0;
+    traffic_notice(incidents_, incident_label("RECHECK_OBSERVING", recheck_lane_));
   }
 
   void complete_recheck(const std::string & state)
@@ -1045,12 +1060,7 @@ private:
         stop_deadline_ = std::chrono::steady_clock::now() + std::chrono::seconds(8);
       } else if (result.code == rclcpp_action::ResultCode::SUCCEEDED) {
         if (!detour_active_ && task_.rfind("recheck ", 0) == 0) {
-          recheck_observing_ = true;
-          recheck_start_ = now();
-          recheck_until_ = now() + rclcpp::Duration::from_seconds(5.);
-          recheck_matches_ = 0;
-          memory_[recheck_lane_].clear = 0;
-          traffic_notice(incidents_, incident_label("RECHECK_OBSERVING", recheck_lane_));
+          begin_recheck_observation();
           return;
         }
         if (facility_door_) {

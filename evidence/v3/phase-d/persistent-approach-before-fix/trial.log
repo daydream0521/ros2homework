@@ -1,0 +1,66 @@
+0.00 INPUT patrol
+0.00 PATROL_STARTED patrol
+0.00 SENT patrol stage=1/3 area=ward_a
+0.00 ACTIVE patrol stage=1/3 area=ward_a
+13.00 ARRIVED patrol stage=1/3 area=ward_a
+13.00 DETOUR_WAYPOINT main_west
+13.00 SENT patrol stage=2/3 area=ward_b
+13.00 ACTIVE patrol stage=2/3 area=ward_b
+14.70 INPUT start blocking
+22.50 PAUSING patrol stage=2/3 area=ward_b
+22.70 PAUSED patrol stage=2/3 area=ward_b
+22.70 WAITING_PASSAGE patrol stage=2/3 area=ward_b
+30.50 DETOUR_WAYPOINT north_west
+30.50 SENT patrol stage=2/3 area=ward_b
+30.50 ACTIVE patrol stage=2/3 area=ward_b
+54.20 DETOUR_REACHED north_west
+54.20 DOOR_REQUESTED patrol stage=2/3 area=ward_b
+57.00 DOOR_CLEAR_SCAN patrol stage=2/3 area=ward_b
+57.00 DETOUR_WAYPOINT north_east
+57.00 SENT patrol stage=2/3 area=ward_b
+57.00 ACTIVE patrol stage=2/3 area=ward_b
+66.90 DOOR_PASSED patrol stage=2/3 area=ward_b
+66.90 DETOUR_REACHED north_east
+66.90 DETOUR_COMPLETED patrol stage=2/3 area=ward_b
+66.90 SENT patrol stage=2/3 area=ward_b
+66.90 ACTIVE patrol stage=2/3 area=ward_b
+93.70 ARRIVED patrol stage=2/3 area=ward_b
+93.70 SENT patrol stage=3/3 area=nurse_station
+93.70 ACTIVE patrol stage=3/3 area=nurse_station
+116.10 ARRIVED patrol stage=3/3 area=nurse_station
+116.10 SUCCEEDED patrol
+116.10 PATROL_FINISHED SUCCEEDED
+116.10 DETOUR_WAYPOINT north_east
+116.10 SENT recheck main stage=1/1 area=inspect_main_west
+116.20 ACTIVE recheck main stage=1/1 area=inspect_main_west
+125.40 DETOUR_REACHED north_east
+125.40 DOOR_REQUESTED recheck main stage=1/1 area=inspect_main_west
+128.20 DOOR_CLEAR_SCAN recheck main stage=1/1 area=inspect_main_west
+128.20 DETOUR_WAYPOINT north_west
+128.20 SENT recheck main stage=1/1 area=inspect_main_west
+128.20 ACTIVE recheck main stage=1/1 area=inspect_main_west
+138.20 DOOR_PASSED recheck main stage=1/1 area=inspect_main_west
+138.20 DETOUR_REACHED north_west
+138.20 DETOUR_COMPLETED recheck main stage=1/1 area=inspect_main_west
+138.20 SENT recheck main stage=1/1 area=inspect_main_west
+138.20 ACTIVE recheck main stage=1/1 area=inspect_main_west
+154.50 PAUSING recheck main stage=1/1 area=inspect_main_west
+155.40 PAUSED recheck main stage=1/1 area=inspect_main_west
+155.40 WAITING_PASSAGE recheck main stage=1/1 area=inspect_main_west
+162.50 BLOCKED recheck main
+Traceback (most recent call last):
+  File "/home/ros2/hospital_robot_ws/scripts/run_v2_trial.py", line 179, in <module>
+    node.destroy_node()
+  File "/home/ros2/hospital_robot_ws/scripts/run_v2_trial.py", line 95, in main
+    try:
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 208, in spin_once
+    executor.spin_once(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+    wait_set.wait(timeout_nsec)
+KeyboardInterrupt
