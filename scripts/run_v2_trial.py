@@ -8,7 +8,7 @@ from nav_msgs.msg import Odometry
 from nav2_msgs.action import NavigateToPose
 import rclpy
 from rclpy.action import ActionClient
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from std_msgs.msg import String
 
 
@@ -46,6 +46,7 @@ def main():
     node.set_parameters([rclpy.parameter.Parameter('use_sim_time', value=True)])
     statuses, odom = [], None
     active = None
+    patrol_anomaly = False
     begin = clock.now()
     sent = False
     triggered = False
@@ -71,7 +72,14 @@ def main():
         nonlocal odom
         odom = msg
 
+    def anomaly(msg):
+        nonlocal patrol_anomaly
+        if msg.data.startswith('DETECTED '):
+            patrol_anomaly = True
+
     node.create_subscription(String, '/mission/status', status, 10)
+    node.create_subscription(String, '/patrol/anomaly', anomaly,
+                             QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
     node.create_subscription(Odometry, '/odom', pose, qos_profile_sensor_data)
     try:
         deadline = time.monotonic() + args.timeout
@@ -105,8 +113,8 @@ def main():
                     triggered = released = True
                     print(f'{elapsed():.2f} INPUT release', flush=True)
             if (args.urgent and not preempted and 'ACTIVE patrol stage=2/3 area=ward_b' in statuses
-                    and (not args.urgent_after_hold or any(
-                        state.startswith('PAUSED patrol ') for state in statuses))):
+                    and (not args.urgent_after_hold or (patrol_anomaly and any(
+                        state.startswith('PAUSED patrol stage=2/3 ') for state in statuses)))):
                 urgent.publish(String(data='urgent ' + args.urgent))
                 preempted = True
                 print(f'{elapsed():.2f} INPUT urgent {args.urgent}', flush=True)
