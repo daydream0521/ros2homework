@@ -71,6 +71,8 @@ def summarize(folder):
         if close else None,
         pauses=sum(e['status'].startswith('PAUSED ') for e in commands),
         resumes=sum(e['status'].startswith('RESUMING ') for e in commands),
+        detour_restarts=sum(e['status'].startswith('DETOUR_STARTED ') for e in commands) +
+        sum(e['kind'] == 'decision' and e['status'].endswith('due_to_hold') for e in data),
         waiting_s=round(sum(waits), 2),
         detour_completed=any(e['status'].startswith('DETOUR_COMPLETED ') for e in commands),
         north_connector_samples=sum(abs(e['robot'][0]) < .35 and e['robot'][1] > 2.1 for e in samples),
