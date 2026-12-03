@@ -1,0 +1,30 @@
+0.00 INPUT patrol
+0.00 PATROL_STARTED patrol
+0.00 SENT patrol stage=1/3 area=ward_a
+0.00 ACTIVE patrol stage=1/3 area=ward_a
+12.70 ARRIVED patrol stage=1/3 area=ward_a
+12.70 DETOUR_WAYPOINT main_west
+12.70 SENT patrol stage=2/3 area=ward_b
+12.70 ACTIVE patrol stage=2/3 area=ward_b
+14.60 INPUT start blocking
+22.00 PAUSING patrol stage=2/3 area=ward_b
+22.20 PAUSED patrol stage=2/3 area=ward_b
+22.20 INPUT urgent ward_b
+22.20 WAITING_PASSAGE patrol stage=2/3 area=ward_b
+22.20 URGENT_QUEUED urgent ward_b
+30.00 DETOUR_WAYPOINT north_west
+30.00 SENT patrol stage=2/3 area=ward_b
+30.00 ACTIVE patrol stage=2/3 area=ward_b
+54.70 DETOUR_REACHED north_west
+54.70 TASK_SUSPENDED patrol stage=2/3 area=ward_b
+54.70 URGENT_STARTED urgent ward_b
+54.70 SENT urgent ward_b stage=1/3 area=supply_area
+54.70 ACTIVE urgent ward_b stage=1/3 area=supply_area
+68.60 ARRIVED urgent ward_b stage=1/3 area=supply_area
+68.60 CARGO_LOADED urgent ward_b
+68.60 DETOUR_WAYPOINT north_west
+68.60 SENT urgent ward_b stage=2/3 area=ward_b
+68.60 ACTIVE urgent ward_b stage=2/3 area=ward_b
+189.10 CANCEL_REQUESTED urgent ward_b stage=2/3 area=ward_b
+189.80 CANCELED urgent ward_b
+189.80 CANCELED_SUSPENDED patrol

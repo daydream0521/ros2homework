@@ -1,0 +1,1251 @@
+[INFO] [launch]: All log files can be found below /dev/shm/hospital-v3-resume/ros/2026-12-03-23-11-41-948588-ros2-virtual-machine-50721
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [50774]
+[INFO] [robot_state_publisher-2]: process started with pid [50776]
+[INFO] [spawn_entity.py-3]: process started with pid [50778]
+[INFO] [map_server-4]: process started with pid [50780]
+[INFO] [amcl-5]: process started with pid [50782]
+[INFO] [lifecycle_manager-6]: process started with pid [50784]
+[INFO] [controller_server-7]: process started with pid [50786]
+[INFO] [smoother_server-8]: process started with pid [50788]
+[INFO] [planner_server-9]: process started with pid [50790]
+[INFO] [behavior_server-10]: process started with pid [50792]
+[INFO] [bt_navigator-11]: process started with pid [50794]
+[INFO] [waypoint_follower-12]: process started with pid [50796]
+[INFO] [velocity_smoother-13]: process started with pid [50798]
+[INFO] [lifecycle_manager-14]: process started with pid [50802]
+[INFO] [mission_manager-15]: process started with pid [50804]
+[INFO] [vision-16]: process started with pid [50806]
+[INFO] [spawn_entity.py-17]: process started with pid [50810]
+[lifecycle_manager-6] [INFO] [1796310708.028509554] [lifecycle_manager_localization]: Creating
+[robot_state_publisher-2] [INFO] [1796310708.213683387] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1796310708.214042977] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1796310708.214063446] [robot_state_publisher]: got segment base_scan
+[robot_state_publisher-2] [INFO] [1796310708.214072263] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1796310708.214079627] [robot_state_publisher]: got segment camera_rgb_frame
+[robot_state_publisher-2] [INFO] [1796310708.214086761] [robot_state_publisher]: got segment camera_rgb_optical_frame
+[robot_state_publisher-2] [INFO] [1796310708.214094005] [robot_state_publisher]: got segment caster_back_left_link
+[robot_state_publisher-2] [INFO] [1796310708.214100978] [robot_state_publisher]: got segment caster_back_right_link
+[robot_state_publisher-2] [INFO] [1796310708.214107751] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-2] [INFO] [1796310708.214114805] [robot_state_publisher]: got segment wheel_left_link
+[robot_state_publisher-2] [INFO] [1796310708.214121678] [robot_state_publisher]: got segment wheel_right_link
+[lifecycle_manager-6] [INFO] [1796310708.223865009] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[amcl-5] [INFO] [1796310708.504598181] [amcl]:
+[amcl-5] 	amcl lifecycle node launched.
+[amcl-5] 	Waiting on external lifecycle transitions to activate
+[amcl-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-5] [INFO] [1796310708.534110475] [amcl]: Creating
+[map_server-4] [INFO] [1796310708.672091107] [map_server]:
+[map_server-4] 	map_server lifecycle node launched.
+[map_server-4] 	Waiting on external lifecycle transitions to activate
+[map_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-4] [INFO] [1796310708.672300839] [map_server]: Creating
+[lifecycle_manager-14] [INFO] [1796310708.768559921] [lifecycle_manager_navigation]: Creating
+[planner_server-9] [INFO] [1796310708.812043533] [planner_server]:
+[planner_server-9] 	planner_server lifecycle node launched.
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1796310708.839817160] [smoother_server]:
+[smoother_server-8] 	smoother_server lifecycle node launched.
+[smoother_server-8] 	Waiting on external lifecycle transitions to activate
+[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796310708.878214447] [planner_server]: Creating
+[smoother_server-8] [INFO] [1796310708.902104631] [smoother_server]: Creating smoother server
+[lifecycle_manager-14] [INFO] [1796310708.932103809] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-7] [INFO] [1796310708.935723594] [controller_server]:
+[controller_server-7] 	controller_server lifecycle node launched.
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-12] [INFO] [1796310708.981085880] [waypoint_follower]:
+[waypoint_follower-12] 	waypoint_follower lifecycle node launched.
+[waypoint_follower-12] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-12] [INFO] [1796310709.005157211] [waypoint_follower]: Creating
+[bt_navigator-11] [INFO] [1796310708.993300574] [bt_navigator]:
+[bt_navigator-11] 	bt_navigator lifecycle node launched.
+[bt_navigator-11] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1796310709.009642018] [bt_navigator]: Creating
+[lifecycle_manager-6] [INFO] [1796310709.024875926] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-6] [INFO] [1796310709.024943706] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-4] [INFO] [1796310709.032278846] [map_server]: Configuring
+[map_server-4] [INFO] [1796310709.038308629] [map_io]: Loading yaml file: /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/maps/hospital_dynamic.yaml
+[map_server-4] [INFO] [1796310709.038952043] [map_io]: resolution: 0.05
+[map_server-4] [INFO] [1796310709.038971411] [map_io]: origin[0]: -5.95
+[map_server-4] [INFO] [1796310709.038979326] [map_io]: origin[1]: -3.99
+[map_server-4] [INFO] [1796310709.038985798] [map_io]: origin[2]: 0
+[map_server-4] [INFO] [1796310709.038992531] [map_io]: free_thresh: 0.25
+[map_server-4] [INFO] [1796310709.038999174] [map_io]: occupied_thresh: 0.65
+[map_server-4] [INFO] [1796310709.039006548] [map_io]: mode: trinary
+[map_server-4] [INFO] [1796310709.039013491] [map_io]: negate: 0
+[behavior_server-10] [INFO] [1796310709.055108211] [behavior_server]:
+[behavior_server-10] 	behavior_server lifecycle node launched.
+[behavior_server-10] 	Waiting on external lifecycle transitions to activate
+[behavior_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-4] [INFO] [1796310709.059252485] [map_io]: Loading image_file: /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/maps/hospital_dynamic.pgm
+[velocity_smoother-13] [INFO] [1796310709.101449842] [velocity_smoother]:
+[velocity_smoother-13] 	velocity_smoother lifecycle node launched.
+[velocity_smoother-13] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796310709.105699488] [controller_server]: Creating controller server
+[map_server-4] [INFO] [1796310709.168308640] [map_io]: Read map /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/maps/hospital_dynamic.pgm: 239 X 159 map @ 0.05 m/cell
+[lifecycle_manager-6] [INFO] [1796310709.320141082] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-5] [INFO] [1796310709.326511579] [amcl]: Configuring
+[amcl-5] [INFO] [1796310709.326626800] [amcl]: initTransforms
+[planner_server-9] [INFO] [1796310709.388039374] [global_costmap.global_costmap]:
+[planner_server-9] 	global_costmap lifecycle node launched.
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796310709.393808917] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-14] [INFO] [1796310709.462740646] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-14] [INFO] [1796310709.462937594] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[mission_manager-15] [INFO] [1796310709.485993413] [mission_manager]: Loaded 6 locations
+[amcl-5] [INFO] [1796310709.514536244] [amcl]: initPubSub
+[amcl-5] [INFO] [1796310709.562800985] [amcl]: Subscribed to map topic.
+[controller_server-7] [INFO] [1796310709.582149620] [local_costmap.local_costmap]:
+[controller_server-7] 	local_costmap lifecycle node launched.
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796310709.586711856] [local_costmap.local_costmap]: Creating Costmap
+[controller_server-7] [INFO] [1796310709.603043701] [controller_server]: Configuring controller interface
+[controller_server-7] [INFO] [1796310709.609329402] [controller_server]: getting goal checker plugins..
+[controller_server-7] [INFO] [1796310709.611509857] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-7] [INFO] [1796310709.611569441] [local_costmap.local_costmap]: Configuring
+[lifecycle_manager-6] [INFO] [1796310709.642402808] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-4] [INFO] [1796310709.646856345] [map_server]: Activating
+[map_server-4] [INFO] [1796310709.647205866] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-5] [INFO] [1796310709.648671311] [amcl]: Received a 239 X 159 map @ 0.050 m/pix
+[controller_server-7] [INFO] [1796310709.704803693] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-7] [INFO] [1796310709.747530435] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-7] [INFO] [1796310709.788478925] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-7] [INFO] [1796310709.788570591] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[lifecycle_manager-6] [INFO] [1796310709.790276896] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796310709.790325469] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-5] [INFO] [1796310709.793638257] [amcl]: Activating
+[amcl-5] [INFO] [1796310709.793683895] [amcl]: initialPoseReceived
+[amcl-5] [INFO] [1796310709.793889239] [amcl]: Setting pose (0.000000): -4.500 0.000 0.000
+[amcl-5] [INFO] [1796310709.802500426] [amcl]: Creating bond (amcl) to lifecycle manager.
+[controller_server-7] [INFO] [1796310709.818028368] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[lifecycle_manager-6] [INFO] [1796310709.946656747] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-6] [INFO] [1796310709.946759213] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-6] [INFO] [1796310709.946788449] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[controller_server-7] [INFO] [1796310709.963312764] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-7] [INFO] [1796310709.979022104] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-7] [INFO] [1796310709.979581307] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-7] [INFO] [1796310709.992941258] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-7] [INFO] [1796310710.011915132] [controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-7] [INFO] [1796310710.089664504] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-7] [INFO] [1796310710.097678043] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796310710.098488128] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-7] [INFO] [1796310710.105335910] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796310710.106106028] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-7] [INFO] [1796310710.106372530] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796310710.106657346] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-7] [INFO] [1796310710.121727748] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796310710.122838700] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-7] [INFO] [1796310710.127305803] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796310710.138078187] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-7] [INFO] [1796310710.141521004] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796310710.141770824] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-7] [INFO] [1796310710.142084927] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796310710.142119643] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-14] [INFO] [1796310710.255600469] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796310710.258585518] [smoother_server]: Configuring smoother server
+[smoother_server-8] [INFO] [1796310710.342750482] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-8] [INFO] [1796310710.343328651] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-14] [INFO] [1796310710.426585763] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-9] [INFO] [1796310710.428813989] [planner_server]: Configuring
+[planner_server-9] [INFO] [1796310710.428877681] [global_costmap.global_costmap]: Configuring
+[planner_server-9] [INFO] [1796310710.480212029] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-9] [INFO] [1796310710.501464145] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-9] [INFO] [1796310710.514903928] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-9] [INFO] [1796310710.514947241] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796310710.518984649] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-9] [INFO] [1796310710.544899564] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796310710.544952686] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-9] [INFO] [1796310710.551606125] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-9] [INFO] [1796310710.648163492] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-9] [INFO] [1796310710.649798770] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796310710.648738175] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 239 X 159 at 0.050000 m/pix
+[planner_server-9] [INFO] [1796310710.654374472] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-14] [INFO] [1796310710.763574963] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796310710.766091821] [behavior_server]: Configuring
+[behavior_server-10] [INFO] [1796310710.856425203] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-10] [INFO] [1796310710.863292713] [behavior_server]: Configuring spin
+[behavior_server-10] [INFO] [1796310710.940537607] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-10] [INFO] [1796310710.944162984] [behavior_server]: Configuring backup
+[behavior_server-10] [INFO] [1796310711.005314684] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-10] [INFO] [1796310711.012379189] [behavior_server]: Configuring drive_on_heading
+[behavior_server-10] [INFO] [1796310711.087494218] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-10] [INFO] [1796310711.097671108] [behavior_server]: Configuring assisted_teleop
+[behavior_server-10] [INFO] [1796310711.179226539] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-10] [INFO] [1796310711.192704093] [behavior_server]: Configuring wait
+[lifecycle_manager-14] [INFO] [1796310711.244453542] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796310711.245829142] [bt_navigator]: Configuring
+[lifecycle_manager-14] [INFO] [1796310712.077915341] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796310712.079822360] [waypoint_follower]: Configuring
+[waypoint_follower-12] [INFO] [1796310712.203884087] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-14] [INFO] [1796310712.219425891] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796310712.219812954] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-14] [INFO] [1796310712.267249131] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-7] [INFO] [1796310712.269298123] [controller_server]: Activating
+[controller_server-7] [INFO] [1796310712.269355984] [local_costmap.local_costmap]: Activating
+[controller_server-7] [INFO] [1796310712.269373908] [local_costmap.local_costmap]: Checking transform
+[controller_server-7] [INFO] [1796310712.269403956] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796310712.769711417] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796310713.269619644] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796310713.770761164] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-17] [INFO] [1796310714.045884247] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-17] [INFO] [1796310714.052263648] [spawn_entity]: Loading entity XML from file /home/ros2/hospital_robot_ws/install/hospital_bringup/share/hospital_bringup/worlds/chair.sdf
+[spawn_entity.py-17] [INFO] [1796310714.064873854] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-17] [INFO] [1796310714.065856078] [spawn_entity]: Waiting for service /spawn_entity
+[controller_server-7] [INFO] [1796310714.269563510] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-3] [INFO] [1796310714.391787196] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1796310714.404748846] [spawn_entity]: Loading entity XML from file /dev/shm/hospital-v3-resume/tmp/hospital-waffle-j3gw9lh5.sdf
+[spawn_entity.py-3] [INFO] [1796310714.416190489] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-3] [INFO] [1796310714.433848591] [spawn_entity]: Waiting for service /spawn_entity
+[controller_server-7] [INFO] [1796310714.770183689] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796310715.270409318] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[vision-16] [INFO] [1796310715.417961589] [hospital_vision]: Loaded /home/ros2/hospital_robot_ws/runtime/yolox-nano.onnx, CPU, input=416, requested rate=3.0 Hz
+[controller_server-7] [INFO] [1796310716.098221635] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796310716.272027668] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-17] [INFO] [1796310716.362059911] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1796310716.503650048] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1796310716.510085705] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-17] [INFO] [1796310716.632634380] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [hospital_chair]
+[controller_server-7] [INFO] [1796310716.770732277] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-3] [INFO] [1796310716.867821966] [spawn_entity]: Calling service /spawn_entity
+[INFO] [spawn_entity.py-17]: process has finished cleanly [pid 50810]
+[controller_server-7] [INFO] [1796310717.269916224] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [INFO] [1796310717.513280328] [turtlebot3_imu]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+[controller_server-7] [INFO] [1796310717.772974076] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796310718.273249040] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796310718.773455581] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796310719.269582087] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawn_entity.py-3] [INFO] [1796310719.548846606] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [waffle_pi]
+[controller_server-7] [INFO] [1796310719.770105698] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 50778]
+[gzserver-1] [INFO] [1796310720.015368658] [camera_driver]: Publishing camera info to [/camera/camera_info]
+[gzserver-1] [INFO] [1796310720.253496175] [turtlebot3_diff_drive]: Wheel pair 1 separation set to [0.287000m]
+[gzserver-1] [INFO] [1796310720.253870212] [turtlebot3_diff_drive]: Wheel pair 1 diameter set to [0.066000m]
+[controller_server-7] [INFO] [1796310720.269967829] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [INFO] [1796310720.281918793] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+[gzserver-1] [INFO] [1796310720.304673891] [turtlebot3_diff_drive]: Advertise odometry on [/odom]
+[gzserver-1] [INFO] [1796310720.356708531] [turtlebot3_diff_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[gzserver-1] [INFO] [1796310720.550053336] [turtlebot3_joint_state]: Going to publish joint [wheel_left_joint]
+[gzserver-1] [INFO] [1796310720.564587595] [turtlebot3_joint_state]: Going to publish joint [wheel_right_joint]
+[controller_server-7] [INFO] [1796310720.770137301] [local_costmap.local_costmap]: start
+[controller_server-7] [INFO] [1796310720.979686227] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[amcl-5] [INFO] [1796310721.048873816] [amcl]: createLaserObject
+[lifecycle_manager-14] [INFO] [1796310721.118626977] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796310721.118757267] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796310721.123735844] [smoother_server]: Activating
+[smoother_server-8] [INFO] [1796310721.123815717] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[vision-16] [INFO] [1796310721.217077990] [hospital_vision]: OBSERVED {"stamp": 0.34, "region": "unknown", "task_area": "", "class": "chair", "confidence": 0.4882, "bbox_xyxy": [209, 126, 272, 192]}
+[lifecycle_manager-14] [INFO] [1796310721.256275534] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796310721.256409912] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-9] [INFO] [1796310721.258319455] [planner_server]: Activating
+[planner_server-9] [INFO] [1796310721.258969722] [global_costmap.global_costmap]: Activating
+[planner_server-9] [INFO] [1796310721.259217848] [global_costmap.global_costmap]: Checking transform
+[planner_server-9] [INFO] [1796310721.259313682] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation at time 0.494000, but only time 1.388000 is in the buffer, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] [INFO] [1796310721.759726406] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.732000 but the earliest data is at time 1.388000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] [INFO] [1796310722.259579559] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.970000 but the earliest data is at time 1.388000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] [INFO] [1796310722.759521939] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.242000 but the earliest data is at time 1.388000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] [INFO] [1796310723.260828857] [global_costmap.global_costmap]: start
+[planner_server-9] [INFO] [1796310724.318704392] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796310724.326714023] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796310724.456510070] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796310724.456589733] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796310724.457331135] [behavior_server]: Activating
+[behavior_server-10] [INFO] [1796310724.457432479] [behavior_server]: Activating spin
+[behavior_server-10] [INFO] [1796310724.457460363] [behavior_server]: Activating backup
+[behavior_server-10] [INFO] [1796310724.457473709] [behavior_server]: Activating drive_on_heading
+[behavior_server-10] [INFO] [1796310724.457486563] [behavior_server]: Activating assisted_teleop
+[behavior_server-10] [INFO] [1796310724.457498807] [behavior_server]: Activating wait
+[behavior_server-10] [INFO] [1796310724.457515929] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796310724.592913100] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796310724.592990217] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796310724.593816853] [bt_navigator]: Activating
+[bt_navigator-11] [INFO] [1796310725.276516612] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796310725.404907432] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-14] [INFO] [1796310725.405013175] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796310725.406543911] [waypoint_follower]: Activating
+[waypoint_follower-12] [INFO] [1796310725.406660895] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796310725.537466717] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-14] [INFO] [1796310725.537572730] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796310725.541280400] [velocity_smoother]: Activating
+[velocity_smoother-13] [INFO] [1796310725.541427593] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796310725.670170910] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-14] [INFO] [1796310725.670278426] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-14] [INFO] [1796310725.670296520] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[mission_manager-15] [INFO] [1796310734.889098211] [mission_manager]: SENT nurse_station
+[bt_navigator-11] [INFO] [1796310734.931123786] [bt_navigator]: Begin navigating from current location (-4.50, -0.00) to (3.60, 2.45)
+[mission_manager-15] [INFO] [1796310734.936675157] [mission_manager]: ACTIVE nurse_station
+[bt_navigator-11] [WARN] [1796310735.055769391] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310735.087188432] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796310735.087998425] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[bt_navigator-11] [WARN] [1796310735.116640323] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310735.140247130] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1796310735.163488385] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-11] [WARN] [1796310735.166712586] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310735.217767654] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1796310735.218937757] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796310735.260850071] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-11] [WARN] [1796310736.048874076] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.069366893] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.092443081] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.098293582] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.119759124] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.128588877] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.151198252] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.170871115] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.198719412] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.224569657] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1796310736.218732630] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-11] [WARN] [1796310736.271059651] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310736.332174604] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310736.334210787] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.344593005] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.376840702] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1796310736.378946737] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-11] [WARN] [1796310736.409609456] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.437824964] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.567975452] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1796310736.573940044] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-11] [WARN] [1796310736.579599581] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.630081977] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1796310736.648897238] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [WARN] [1796310736.690247610] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-11] [WARN] [1796310736.712956926] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.725591642] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1796310736.726517205] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-11] [WARN] [1796310736.756399528] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.897338824] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310736.963766479] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310737.129827091] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310737.194469048] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310737.272701040] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310737.383953157] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310738.319451264] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796310739.371886521] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310739.481028182] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310739.887406256] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310740.364001304] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310740.385525309] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310740.423640497] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310740.423815572] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1796310740.435465817] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796310740.435572531] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310741.400458571] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310741.417875554] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310741.469623158] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310741.619326753] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310742.457306286] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310742.465254536] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310742.519594954] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310743.533852075] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310743.551182249] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310743.564332003] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310743.571896499] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310744.555610115] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310744.595013196] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310744.604436920] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1796310744.619477877] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796310744.619587096] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310744.690444379] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310745.594519405] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [WARN] [1796310745.595818102] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[bt_navigator-11] [WARN] [1796310745.616603753] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310745.624756982] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310745.636479300] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310746.243992881] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310746.646505911] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310746.670961953] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310747.594563879] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310747.675228739] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796310748.719560202] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796310749.769993750] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310750.465469368] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310750.473993985] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310750.765167463] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310750.774146020] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310751.296241902] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310751.819544378] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796310752.819276088] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310753.346572904] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310753.777627785] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310753.785607156] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310753.871241335] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796310754.871578930] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796310755.918843359] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310756.589636711] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310756.622622320] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310756.694061448] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [WARN] [1796310756.726984999] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796310756.919731630] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310757.936086292] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310757.970033680] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310758.776358839] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310758.969804031] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796310760.019223385] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310761.014076807] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310761.019433493] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796310762.070108890] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310762.587695250] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310762.597962324] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310762.635904874] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310763.045919332] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310763.119205441] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310763.535298031] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310763.815873526] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310764.119210909] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [WARN] [1796310764.774986180] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310765.104889946] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310765.169565460] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796310765.201166773] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.203723918] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.233060717] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.233143936] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.274686947] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.274742022] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.325590283] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.325636772] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.374547494] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.374635422] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.429141313] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.429394438] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.472853115] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.472948718] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.527687474] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.531094224] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.572863788] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.572945054] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.628805307] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.628852257] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.681797832] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.681887173] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.727281855] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.727327753] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.773746626] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.773880903] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.828425177] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.828512554] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.874385944] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.874469524] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.939539804] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.944767770] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310765.978229253] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310765.978280822] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.036413251] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.036461433] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.073492234] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.073533373] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.133277894] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.134619753] [tf_help]: Data time: 20s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [INFO] [1796310766.172105094] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796310766.185403155] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.185482947] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.223977220] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.224014702] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.272402939] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.272488583] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.327869074] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.327969456] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.382047493] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.382138757] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.430741095] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.430833602] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.474605475] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.474696509] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.531975232] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.532123856] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.581486770] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.581529933] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.631398994] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.631450242] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.685610675] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.685657475] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.729916713] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.733508094] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310766.737613693] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310766.773698564] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.773782805] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.825299831] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.825574417] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.874885972] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.874976966] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.928884475] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.933341607] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310766.986740314] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310766.986831579] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.025934634] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.026033343] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.075093162] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.075186541] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.133059626] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.133154066] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.199204942] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.199296347] [tf_help]: Data time: 20s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [INFO] [1796310767.219979369] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796310767.238109706] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.238193657] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.273055113] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.273099678] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.335533882] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.335588286] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.388275615] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.388321793] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.427535942] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.427576710] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.475585087] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.475673596] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.524391781] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.524470842] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.581244794] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.581963199] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.629803544] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.629898345] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.675925601] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.676315056] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.722643968] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.722695477] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310767.776111031] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310767.784055423] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.784137049] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.825426099] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.825471916] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.873866412] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.874040865] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310767.924798723] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310767.924886632] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310767.985518635] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310768.001037885] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.001133998] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.027867300] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.028092580] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.083529519] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.086395624] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.124515801] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.124567410] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.174864452] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.174990593] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310768.214790229] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310768.225320710] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.225355938] [tf_help]: Data time: 21s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [INFO] [1796310768.269373082] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796310768.281361383] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.281395569] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.325379811] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.325420508] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.376549402] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.376602253] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.424310719] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.424625912] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.491925341] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.492011666] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.524454944] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.524978836] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.576222047] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.576310025] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.630942546] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.630987652] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.676317268] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.677021396] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310768.695812606] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310768.731125303] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.731166231] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310768.736781627] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310768.779052620] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.779094340] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.826099753] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.826139549] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.877497150] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.880050977] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.925019272] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.925056463] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310768.975398782] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310768.976781426] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.025670431] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.025713834] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.073172470] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.073415097] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.122884047] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.122920868] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.176325123] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.176366362] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.224359088] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.224708396] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310769.278026467] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310769.293659049] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.293744713] [tf_help]: Data time: 21s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [INFO] [1796310769.319417931] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796310769.325270750] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.325416059] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.378649455] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.378708748] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.429934435] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.430029878] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.475905583] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.475980165] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.523856831] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.523942325] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.573669482] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.573763161] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.621853909] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.622066916] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.676756810] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.682273707] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.724805183] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.724885196] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.773452373] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.773547174] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.825159561] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.831175633] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.875314035] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.875398627] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.922769335] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.922858295] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310769.986081668] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310769.986169597] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.025036067] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.025080893] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.081998918] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.082043012] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.125201964] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.132826182] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.180887169] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.180982992] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.222162717] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.222482569] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.281147366] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.281235805] [tf_help]: Data time: 22s 0ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310770.289130119] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310770.310091470] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310770.320219330] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796310770.331385754] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.332041880] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.376664896] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.376750590] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.427267034] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.427900176] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.475141129] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.475183089] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.525324838] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.525370926] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.575527600] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.575609517] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.624756019] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.625389070] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.694050323] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.694111821] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.732973723] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.733016505] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.789806272] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.789902917] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310770.825843940] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310770.834198446] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.834235587] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.876063414] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.876109402] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.935389672] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.935849873] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310770.987073190] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310770.987180025] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.024833121] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.024882435] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.074144694] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.074182797] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.124954494] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.124994410] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.175499547] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.175541918] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.225576084] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.225616541] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.273995910] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.274088287] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310771.319076147] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310771.329895118] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310771.338048489] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310771.363972261] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310771.368774821] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310771.370430428] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.370463872] [tf_help]: Data time: 22s 500000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [WARN] [1796310771.370479643] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796310771.370512125] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796310771.378705883] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.378741771] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310771.428783782] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310771.434956072] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.437794182] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.482064248] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.482161324] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.524159892] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.524199759] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.585368349] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.585454544] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.624791855] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.624836079] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.676583784] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.676666873] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.723867376] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.723957709] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.780839256] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.781012608] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.829381267] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.829423397] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.876327283] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.876556282] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.931965452] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.932055084] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310771.981045552] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310771.981129663] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.024837592] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.025066801] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.074572570] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.074660479] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.124288513] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.126383381] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.176823268] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.176867974] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.233187571] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.233236134] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.275324843] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.275384948] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.324396583] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.324483199] [tf_help]: Data time: 23s 0ns, Transform time: 19s 412000000ns
+[controller_server-7] [INFO] [1796310772.370449156] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796310772.376995932] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.377032492] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.426721333] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.426766319] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.477938427] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.478013401] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.522999844] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.524298369] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.575109506] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.575316432] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.626617575] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.626791187] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.674292865] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.674376525] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.726124385] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.726199329] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.781472273] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.781511258] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.838632860] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.839524516] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.876781450] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.876873997] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.932902637] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.932949988] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310772.981163145] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310772.981206648] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.024975860] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.025022659] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.075770782] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.075818063] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.123055449] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.123095325] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.176040171] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.177040745] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.224368484] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.224410484] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.281987091] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.284781217] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.322791159] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.322874559] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.391016930] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.391059441] [tf_help]: Data time: 23s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [INFO] [1796310773.419092766] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796310773.424183034] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.424214635] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310773.478203829] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310773.487281196] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.487427476] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.530971515] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.531014097] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.582314646] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.582510691] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.626164300] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.626204928] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.684342539] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.684964058] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.726492431] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.726535584] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.777490652] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.779099460] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.830582569] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.830679314] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.887410274] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.887490798] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.931397792] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.931615238] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310773.982150844] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310773.982197864] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.024059482] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.024114217] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.083372496] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.088432406] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.124673511] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.124824259] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.175971581] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.176019352] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.223959268] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.224005457] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.294835685] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.294926699] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.338225556] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.338271514] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.376401201] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.376451387] [tf_help]: Data time: 23s 900000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310774.416178390] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [INFO] [1796310774.420493165] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796310774.447004766] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.447094247] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.477397441] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.477445913] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.527665621] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.527715857] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.575996214] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.576227115] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.624969817] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.625018220] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.673126808] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.673450167] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.729896006] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.729987701] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310774.737539088] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310774.760994983] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310774.788271035] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310774.807244945] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.807291605] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.825807859] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.825854518] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.876528414] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.876571306] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.925777794] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.925865472] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310774.980819113] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310774.981972032] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.032996797] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.033104172] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.093921750] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.095447799] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.133896784] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.133981456] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.177909052] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.179134977] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.224966696] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.225018274] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.276548815] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.276597158] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.326022130] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.326118164] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.375920828] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.376013015] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.431280595] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.431322795] [tf_help]: Data time: 24s 400000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [INFO] [1796310775.471145829] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796310775.481441375] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.481801393] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.524769263] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.524862321] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.589354649] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.589403502] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.625716822] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.627811990] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310775.658812295] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310775.676906169] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.676952157] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.724295587] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.724513314] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.775910148] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.776000321] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.829396721] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.829440515] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310775.913725647] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.913766104] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310775.944370522] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310775.951291583] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310775.951325417] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310776.013124068] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.018760941] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [WARN] [1796310776.018780729] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [ERROR] [1796310776.036428690] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.036510296] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310776.045421614] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310776.068594432] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310776.099302376] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.112481848] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310776.130893849] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310776.139336129] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310776.177426112] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.177516525] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [WARN] [1796310776.177535291] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-11] [WARN] [1796310776.182143626] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310776.196032798] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310776.207807392] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310776.222754816] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310776.233425018] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310776.246453381] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.246487335] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [WARN] [1796310776.246502885] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-11] [WARN] [1796310776.250904465] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310776.301254924] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.301349154] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [WARN] [1796310776.301367149] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [ERROR] [1796310776.322426995] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.322460159] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [WARN] [1796310776.322475478] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-11] [WARN] [1796310776.303821804] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310776.315232052] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310776.334947497] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.334977093] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310776.327117949] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310776.339403350] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310776.345284901] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310776.354430767] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310776.396146919] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310776.401432691] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.401468068] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310776.463625052] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310776.492320506] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310776.536787237] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.536877009] [tf_help]: Data time: 24s 900000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [WARN] [1796310776.536894251] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-7] [INFO] [1796310776.536927104] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796310776.563552250] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.563714871] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310776.629056026] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.629097114] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310776.699678111] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.703039935] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310776.763801199] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.763842457] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310776.792446316] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310776.817918303] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310776.828759732] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310776.831090140] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.831126339] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310776.834379322] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310776.862229669] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.863727895] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310776.893597735] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.893644715] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310776.953218297] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310776.953265227] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.005225252] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.005276229] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.048408105] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.052810268] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.091717701] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.091758389] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.149417293] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.149599081] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.190493339] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.190538976] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.242001999] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.244425004] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.295706880] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.295748519] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.344939022] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.345071095] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.391572569] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.391616493] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.444213793] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.446517309] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.493132147] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.493216929] [tf_help]: Data time: 25s 200000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [INFO] [1796310777.540821070] [controller_server]: Passing new path to controller.
+[controller_server-7] [ERROR] [1796310777.549983940] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.552381123] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.601265105] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.601307556] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.642931645] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.642980328] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.691420859] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.691616022] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.746542011] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.746585164] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.790882497] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.790926872] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.853863795] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.853906296] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.891701651] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.891879732] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310777.942446042] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310777.950908068] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.952550971] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310777.999532691] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310777.999578408] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.057304895] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.057413533] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.090754960] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.090840824] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.143935712] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.143984254] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.190689151] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.190739197] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.249074381] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.249260558] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.291462011] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.291508940] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.345776032] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.345832530] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.392589866] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.392636125] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.444822246] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.444927968] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.491960670] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.492059709] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[planner_server-9] [WARN] [1796310778.525773368] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796310778.525911332] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[planner_server-9] [WARN] [1796310778.525936019] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-7] [ERROR] [1796310778.543796453] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.543882447] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[planner_server-9] [INFO] [1796310778.544903310] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-11] [WARN] [1796310778.553340729] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310778.593791934] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.597044265] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.644378425] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.645265271] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.692195850] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.692243431] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310778.735780929] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310778.751992498] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.752038706] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.820444811] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.820487542] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[bt_navigator-11] [WARN] [1796310778.848847330] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310778.853797459] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-7] [ERROR] [1796310778.861668194] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.861913463] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.891342613] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.891435050] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.942506479] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.942594377] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310778.990722468] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310778.990989589] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310779.046577522] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310779.046672654] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310779.090096832] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310779.090195921] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310779.141984627] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310779.142079679] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310779.199669431] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310779.199716281] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[controller_server-7] [ERROR] [1796310779.243210061] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-7] [ERROR] [1796310779.243258694] [tf_help]: Data time: 25s 700000000ns, Transform time: 19s 412000000ns
+[planner_server-9] [WARN] [1796310779.271866100] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796310779.271940412] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[planner_server-9] [WARN] [1796310779.271958316] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796310779.287483433] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-7] [INFO] [1796310779.287543608] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-7] [INFO] [1796310779.289144039] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796310779.291828163] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-11] [WARN] [1796310779.294842900] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [WARN] [1796310780.274977491] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796310780.275107289] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[planner_server-9] [WARN] [1796310780.275129251] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796310780.292924897] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-11] [WARN] [1796310780.856434976] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310780.867888833] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [WARN] [1796310781.266251454] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796310781.266403074] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[planner_server-9] [WARN] [1796310781.266486994] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796310781.292340730] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796310781.292613712] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-10] [ERROR] [1796310781.395053952] [behavior_server]: Pose Goes Off Grid.
+[behavior_server-10] [WARN] [1796310781.395225229] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-10] [WARN] [1796310781.395250828] [behavior_server]: spin failed
+[behavior_server-10] [WARN] [1796310781.395268131] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796310781.428739877] [behavior_server]: Running wait
+[bt_navigator-11] [WARN] [1796310783.613708706] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310786.563077336] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310787.693813805] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310790.395521439] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-10] [INFO] [1796310791.829706436] [behavior_server]: wait completed successfully
+[planner_server-9] [WARN] [1796310791.853557320] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796310791.853701045] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[planner_server-9] [WARN] [1796310791.853727486] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796310791.875088160] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796310792.266885534] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796310792.266967961] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[planner_server-9] [WARN] [1796310792.267092499] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796310792.290640203] [behavior_server]: Running backup
+[behavior_server-10] [INFO] [1796310792.291128857] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[behavior_server-10] [ERROR] [1796310792.291236894] [behavior_server]: Pose Goes Off Grid.
+[behavior_server-10] [WARN] [1796310792.295257109] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-10] [WARN] [1796310792.295297045] [behavior_server]: backup failed
+[behavior_server-10] [WARN] [1796310792.295313597] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796310792.313088725] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796310792.317655215] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-11] [WARN] [1796310792.372396186] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310792.955795323] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [WARN] [1796310793.271826529] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796310793.271916711] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[planner_server-9] [WARN] [1796310793.271934946] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796310793.286783539] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-11] [WARN] [1796310793.294919391] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [WARN] [1796310794.273359594] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796310794.273436862] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[planner_server-9] [WARN] [1796310794.273454115] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796310794.294001990] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796310794.294153039] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-10] [ERROR] [1796310794.394633729] [behavior_server]: Pose Goes Off Grid.
+[behavior_server-10] [WARN] [1796310794.394769839] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-10] [WARN] [1796310794.394784367] [behavior_server]: spin failed
+[behavior_server-10] [WARN] [1796310794.394796620] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796310794.428130245] [behavior_server]: Running wait
+[bt_navigator-11] [WARN] [1796310795.013576665] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310799.353720782] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310800.202637319] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310801.093951480] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-10] [INFO] [1796310804.829637863] [behavior_server]: wait completed successfully
+[planner_server-9] [WARN] [1796310804.861774414] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796310804.861922197] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[planner_server-9] [WARN] [1796310804.861950160] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796310804.876816181] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-11] [WARN] [1796310804.889857888] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [WARN] [1796310805.269511352] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796310805.269637733] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[planner_server-9] [WARN] [1796310805.269659134] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796310805.284865646] [behavior_server]: Running backup
+[behavior_server-10] [ERROR] [1796310805.285227888] [behavior_server]: Pose Goes Off Grid.
+[behavior_server-10] [WARN] [1796310805.285303653] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-10] [WARN] [1796310805.285315445] [behavior_server]: backup failed
+[behavior_server-10] [WARN] [1796310805.285476142] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796310805.313263251] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796310805.315159001] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796310806.267768823] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796310806.267857222] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[planner_server-9] [WARN] [1796310806.267875988] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796310806.295738638] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-11] [WARN] [1796310806.893644393] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-9] [WARN] [1796310807.270491504] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796310807.270610501] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[planner_server-9] [WARN] [1796310807.270631762] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796310807.283977744] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796310807.284985620] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-10] [ERROR] [1796310807.389933186] [behavior_server]: Pose Goes Off Grid.
+[behavior_server-10] [WARN] [1796310807.390072863] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-10] [WARN] [1796310807.390087010] [behavior_server]: spin failed
+[behavior_server-10] [WARN] [1796310807.390099674] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796310807.415111014] [behavior_server]: Running wait
+[bt_navigator-11] [WARN] [1796310810.518790724] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310811.144030500] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310811.854271868] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310812.153416412] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310813.803441666] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-11] [WARN] [1796310814.004458062] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-10] [INFO] [1796310817.516425097] [behavior_server]: wait completed successfully
+[planner_server-9] [WARN] [1796310817.544865565] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796310817.545124009] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[planner_server-9] [WARN] [1796310817.545150649] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796310817.563369338] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796310818.265751261] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796310818.265896198] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.60, 2.45)
+[planner_server-9] [WARN] [1796310818.265917318] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-11] [WARN] [1796310818.292711029] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-11] [ERROR] [1796310818.295640332] [bt_navigator]: Goal failed
+[mission_manager-15] [INFO] [1796310818.297287257] [mission_manager]: ABORTED nurse_station
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[waypoint_follower-12] [INFO] [1796310820.629854063] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-12] [INFO] [1796310820.630071929] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-12] [INFO] [1796310820.638094988] [waypoint_follower]: Deactivating
+[waypoint_follower-12] [INFO] [1796310820.638134824] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[controller_server-7] [INFO] [1796310820.630233350] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-7] [INFO] [1796310820.630340875] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-7] [INFO] [1796310820.630416830] [controller_server]: Deactivating
+[controller_server-7] [INFO] [1796310820.630625037] [local_costmap.local_costmap]: Deactivating
+[amcl-5] [INFO] [1796310820.631189874] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[amcl-5] [INFO] [1796310820.631288873] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[amcl-5] [INFO] [1796310820.631415254] [amcl]: Deactivating
+[amcl-5] [INFO] [1796310820.631447576] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[map_server-4] [INFO] [1796310820.631216807] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1796310820.631321006] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-4] [INFO] [1796310820.631482935] [map_server]: Deactivating
+[map_server-4] [INFO] [1796310820.631514816] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796310820.632480310] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-14] [INFO] [1796310820.632760525] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-14] [INFO] [1796310820.632813546] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[bt_navigator-11] [INFO] [1796310820.633990473] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-11] [INFO] [1796310820.634072019] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-11] [INFO] [1796310820.634312618] [bt_navigator]: Deactivating
+[bt_navigator-11] [INFO] [1796310820.634369607] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[mission_manager-15] [INFO] [1796310820.634380526] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-13] [INFO] [1796310820.635324029] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-13] [INFO] [1796310820.635443237] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-13] [INFO] [1796310820.635503612] [velocity_smoother]: Deactivating
+[velocity_smoother-13] [INFO] [1796310820.635535002] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[behavior_server-10] [INFO] [1796310820.635929425] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-10] [INFO] [1796310820.636008065] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-10] [INFO] [1796310820.636062930] [behavior_server]: Deactivating
+[behavior_server-10] [INFO] [1796310820.636105662] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[planner_server-9] [INFO] [1796310820.636686080] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-9] [INFO] [1796310820.639469843] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-9] [INFO] [1796310820.639544365] [planner_server]: Deactivating
+[planner_server-9] [INFO] [1796310820.639580474] [global_costmap.global_costmap]: Deactivating
+[lifecycle_manager-6] [INFO] [1796310820.642775586] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-6] [INFO] [1796310820.642892119] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-6] [INFO] [1796310820.642935582] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[smoother_server-8] [INFO] [1796310820.657242127] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-8] [INFO] [1796310820.657374299] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-8] [INFO] [1796310820.657446747] [smoother_server]: Deactivating
+[smoother_server-8] [INFO] [1796310820.657558461] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[robot_state_publisher-2] [INFO] [1796310820.658558550] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-4] [INFO] [1796310820.732174032] [map_server]: Cleaning up
+[map_server-4] [INFO] [1796310820.732234166] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-5] [INFO] [1796310820.734855482] [amcl]: Cleaning up
+[bt_navigator-11] [INFO] [1796310820.740853774] [bt_navigator]: Cleaning up
+[waypoint_follower-12] [INFO] [1796310820.758752594] [waypoint_follower]: Cleaning up
+[waypoint_follower-12] [INFO] [1796310820.793875145] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[smoother_server-8] [INFO] [1796310820.764431931] [smoother_server]: Cleaning up
+[behavior_server-10] [INFO] [1796310820.774017122] [behavior_server]: Cleaning up
+[behavior_server-10] [INFO] [1796310820.803777983] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796310820.792370684] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-7] [INFO] [1796310820.894573045] [controller_server]: Cleaning up
+[controller_server-7] [INFO] [1796310820.894839584] [local_costmap.local_costmap]: Cleaning up
+[velocity_smoother-13] [INFO] [1796310820.826020590] [velocity_smoother]: Cleaning up
+[velocity_smoother-13] [INFO] [1796310820.826075565] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[waypoint_follower-12] [INFO] [1796310820.952555689] [waypoint_follower]: Destroying
+[velocity_smoother-13] [INFO] [1796310820.975092889] [velocity_smoother]: Destroying
+[map_server-4] [INFO] [1796310820.983623534] [map_server]: Destroying
+[lifecycle_manager-6] [INFO] [1796310821.044690837] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[amcl-5] [INFO] [1796310821.055043931] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[smoother_server-8] [INFO] [1796310821.061758933] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[amcl-5] [INFO] [1796310821.118500220] [amcl]: Destroying
+[smoother_server-8] [INFO] [1796310821.151263662] [smoother_server]: Destroying
+[planner_server-9] [INFO] [1796310821.262891461] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796310821.263422234] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-9] [INFO] [1796310821.287837430] [planner_server]: Cleaning up
+[planner_server-9] [INFO] [1796310821.514716562] [global_costmap.global_costmap]: Cleaning up
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 50776]
+[planner_server-9] [INFO] [1796310821.572159473] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796310821.572600535] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[INFO] [lifecycle_manager-6]: process has finished cleanly [pid 50784]
+[INFO] [waypoint_follower-12]: process has finished cleanly [pid 50796]
+[planner_server-9] [INFO] [1796310821.657063070] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[behavior_server-10] [INFO] [1796310821.662547601] [behavior_server]: Destroying
+[planner_server-9] [INFO] [1796310821.683580036] [global_costmap.global_costmap]: Destroying
+[lifecycle_manager-14] [INFO] [1796310821.705735384] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [map_server-4]: process has finished cleanly [pid 50780]
+[INFO] [smoother_server-8]: process has finished cleanly [pid 50788]
+[INFO] [velocity_smoother-13]: process has finished cleanly [pid 50798]
+[INFO] [mission_manager-15]: process has finished cleanly [pid 50804]
+[INFO] [amcl-5]: process has finished cleanly [pid 50782]
+[planner_server-9] [INFO] [1796310821.837585181] [planner_server]: Destroying
+[INFO] [behavior_server-10]: process has finished cleanly [pid 50792]
+[INFO] [lifecycle_manager-14]: process has finished cleanly [pid 50802]
+[bt_navigator-11] [INFO] [1796310821.970507705] [bt_navigator]: Completed Cleaning up
+[bt_navigator-11] [INFO] [1796310821.970600572] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-11] [INFO] [1796310821.997662126] [bt_navigator]: Destroying
+[INFO] [planner_server-9]: process has finished cleanly [pid 50790]
+[INFO] [vision-16]: process has finished cleanly [pid 50806]
+[INFO] [bt_navigator-11]: process has finished cleanly [pid 50794]
+[INFO] [gzserver-1]: process has finished cleanly [pid 50774]
+[ERROR] [controller_server-7]: process[controller_server-7] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [controller_server-7]: sending signal 'SIGTERM' to process[controller_server-7]
+[ERROR] [controller_server-7]: process[controller_server-7] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[INFO] [controller_server-7]: sending signal 'SIGKILL' to process[controller_server-7]
+[ERROR] [controller_server-7]: process has died [pid 50786, exit code -9, cmd '/opt/ros/humble/lib/nav2_controller/controller_server --ros-args --log-level info --ros-args --params-file /dev/shm/hospital-v3-resume/tmp/launch_params_dh6yqp5i -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav'].
