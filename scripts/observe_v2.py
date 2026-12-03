@@ -23,9 +23,10 @@ def yaw(pose):
 
 
 class Observer(Node):
-    def __init__(self, output):
+    def __init__(self, output, metrics_only):
         super().__init__('hospital_v2_observer')
         self.output = output
+        self.metrics_only = metrics_only
         output.mkdir(parents=True, exist_ok=True)
         self.log = (output / 'events.jsonl').open('w', buffering=1)
         self.models = self.odom = self.scan = self.cost = self.frame = None
@@ -39,12 +40,13 @@ class Observer(Node):
         self.create_subscription(LaserScan, '/scan', self.scan_cb, qos_profile_sensor_data)
         self.create_subscription(OccupancyGrid, '/local_costmap/costmap', self.cost_cb, 10)
         self.create_subscription(NavPath, '/plan', self.plan_cb, 10)
-        self.create_subscription(Image, '/vision/image', self.vision_cb, qos_profile_sensor_data)
+        if not metrics_only:
+            self.create_subscription(Image, '/vision/image', self.vision_cb, qos_profile_sensor_data)
         self.create_subscription(TFMessage, '/tf', self.tf_cb, qos_profile_sensor_data)
         self.create_subscription(String, '/mission/status', self.mission_cb, 10)
         self.create_subscription(String, '/scenario/status', self.scenario_cb, 10)
         self.create_subscription(String, '/vision/detections', self.detections_cb, 10)
-        sticky = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        sticky = QoSProfile(depth=20, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         for topic, kind in (('/traffic/decision','decision'),('/traffic/memory','memory'),
                             ('/patrol/anomaly','anomaly'),('/facility/door/status','door'),
                             ('/facility/cargo/status','cargo')):
@@ -79,7 +81,8 @@ class Observer(Node):
     def mission_cb(self, msg):
         self.phase = msg.data
         self.write('mission', status=msg.data)
-        self.image_events[msg.data.split()[0]] = msg.data
+        if not self.metrics_only:
+            self.image_events[msg.data.split()[0]] = msg.data
 
     def scenario_cb(self, msg):
         self.scenario = msg.data
@@ -87,7 +90,7 @@ class Observer(Node):
 
     def detections_cb(self, msg):
         data = json.loads(msg.data)
-        if self.traffic != data['traffic']:
+        if not self.metrics_only and self.traffic != data['traffic']:
             self.image_events['TRAFFIC_' + data['traffic']] = 'TRAFFIC ' + data['traffic']
         self.traffic = data['traffic']
         self.write('vision', detections=data['detections'], distance=data['front_scan_m'], traffic=self.traffic)
@@ -163,9 +166,10 @@ class Observer(Node):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('output', type=Path)
+    parser.add_argument('--metrics-only', action='store_true')
     args = parser.parse_args()
     rclpy.init()
-    node = Observer(args.output)
+    node = Observer(args.output, args.metrics_only)
     node.set_parameters([rclpy.parameter.Parameter('use_sim_time', value=True)])
     try:
         rclpy.spin(node)

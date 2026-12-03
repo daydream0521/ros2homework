@@ -35,7 +35,7 @@ stop() {
 trap stop EXIT
 launch_args=(gui:="$gui" rviz:="$rviz")
 dds=()
-for key in RMW_IMPLEMENTATION ROS_LOCALHOST_ONLY FASTRTPS_DEFAULT_PROFILES_FILE; do
+for key in RMW_IMPLEMENTATION ROS_LOCALHOST_ONLY FASTRTPS_DEFAULT_PROFILES_FILE ROS_LOG_DIR; do
   if [[ -v "$key" ]]; then
     dds+=(-e "$key=${!key}")
   fi
@@ -68,7 +68,11 @@ else
     launch_args+=(pedestrian_config:="$V2_PEDESTRIAN_CONFIG")
   fi
 fi
-printf -v launch '%q ' "${render[@]}" bash scripts/ros-env ros2 launch hospital_bringup "$entry" "${launch_args[@]}"
+ros_launch=(ros2)
+if [[ -n "${V2_MISSION_PREFIX:-}" ]]; then
+  ros_launch=(bash -c 'export AMENT_PREFIX_PATH="$1:$AMENT_PREFIX_PATH"; shift; exec ros2 "$@"' _ "$V2_MISSION_PREFIX")
+fi
+printf -v launch '%q ' "${render[@]}" bash scripts/ros-env "${ros_launch[@]}" launch hospital_bringup "$entry" "${launch_args[@]}"
 tmux new-session -d "${dds[@]}" -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -e "QT_QPA_PLATFORM=xcb" -e GAZEBO_MODEL_DATABASE_URI= -s "$session" "$launch > $(printf '%q' "$out/system.log") 2>&1"
 for _ in $(seq 1 60); do
   if grep -q 'lifecycle_manager_navigation.*Managed nodes are active' "$out/system.log" &&
@@ -83,7 +87,9 @@ for _ in $(seq 1 60); do
 done
 grep -q 'lifecycle_manager_navigation.*Managed nodes are active' "$out/system.log"
 grep -q 'Loaded .*CPU' "$out/system.log"
-printf -v observe '%q ' bash scripts/ros-env python3 -u scripts/observe_v2.py "$out"
+observe_args=()
+if [[ "${HOSPITAL_METRICS_ONLY:-false}" == true ]]; then observe_args+=(--metrics-only); fi
+printf -v observe '%q ' bash scripts/ros-env python3 -u scripts/observe_v2.py "$out" "${observe_args[@]}"
 tmux new-session -d "${dds[@]}" -e "ROS_DOMAIN_ID=$ROS_DOMAIN_ID" -s "$session-observe" "$observe > $(printf '%q' "$out/observer.log") 2>&1"
 sleep 4
 bash scripts/ros-env python3 -u scripts/run_v2_trial.py "$@" > "$out/trial.log" 2>&1

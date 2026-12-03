@@ -11,8 +11,15 @@ def summarize(folder):
     commands = [e for e in data if e['kind'] == 'mission']
     first = next((e['t'] for e in commands if e['status'].startswith(('SENT ', 'PAUSED '))), None)
     terminal = [e for e in commands if e['status'].split()[0] in
-                ('SUCCEEDED', 'ABORTED', 'CANCELED', 'CANCELED_SUSPENDED', 'BLOCKED', 'FAILED_HANDOFF_TIMEOUT')]
-    end = terminal[-1]['t'] if terminal else data[-1]['t']
+                ('SUCCEEDED', 'ABORTED', 'CANCELED', 'CANCELED_SUSPENDED', 'BLOCKED',
+                 'NO_CANDIDATE_PATH', 'NO_ROUTE_INFORMATION', 'REJECTED_BY_NAV2',
+                 'REJECTED_NAV_UNAVAILABLE') or e['status'].startswith('FAILED_')]
+    if terminal:
+        last = terminal[-1]
+        ongoing = any(e['t'] > last['t'] and e['status'].startswith('SENT ') for e in commands)
+    else:
+        ongoing = True
+    end = terminal[-1]['t'] if not ongoing else data[-1]['t']
     samples = [e for e in data if e['kind'] == 'sample' and
                (first is None or first <= e['t'] <= end)]
     close = [e for e in samples if 'center_distance' in e]
@@ -29,6 +36,8 @@ def summarize(folder):
     waits = []
     paused = None
     for row in data:
+        if row['t'] > end:
+            break
         if row['kind'] == 'decision' and row['status'].endswith('due_to_hold'):
             if paused is not None:
                 waits.append(row['t'] - paused)
@@ -38,14 +47,16 @@ def summarize(folder):
         state = row['status'].split()[0]
         if state == 'PAUSED':
             paused = row['t']
-        elif paused is not None and state in ('RESUMING', 'DETOUR_STARTED', 'BLOCKED', 'CANCELED', 'ABORTED'):
+        elif paused is not None and (state in ('RESUMING', 'DETOUR_STARTED') or row in terminal):
             waits.append(row['t'] - paused)
             paused = None
     if paused is not None:
         waits.append(end - paused)
     return dict(
-        result=terminal[-1]['status'] if terminal else 'no mission terminal observed',
-        duration_s=round(end-first, 2) if first is not None and terminal else None,
+        result=terminal[-1]['status'] if not ongoing else 'no final mission terminal observed',
+        terminal_results=[e['status'] for e in terminal],
+        completed_tasks=sum(e['status'].startswith('SUCCEEDED ') for e in terminal),
+        duration_s=round(end-first, 2) if first is not None and not ongoing else None,
         min_center_distance_m=min((round(e['center_distance'], 3) for e in close), default=None),
         approx_min_surface_gap_m=min(
             (round(e['center_distance'] - .23 - .22, 3) for e in close), default=None),
