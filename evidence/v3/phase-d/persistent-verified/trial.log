@@ -1,0 +1,49 @@
+0.00 INPUT patrol
+0.00 PATROL_STARTED patrol
+0.00 SENT patrol stage=1/3 area=ward_a
+0.00 ACTIVE patrol stage=1/3 area=ward_a
+12.20 ARRIVED patrol stage=1/3 area=ward_a
+12.20 DETOUR_WAYPOINT main_west
+12.20 SENT patrol stage=2/3 area=ward_b
+12.20 ACTIVE patrol stage=2/3 area=ward_b
+13.70 INPUT start blocking
+21.30 PAUSING patrol stage=2/3 area=ward_b
+21.50 PAUSED patrol stage=2/3 area=ward_b
+21.50 WAITING_PASSAGE patrol stage=2/3 area=ward_b
+29.30 DETOUR_WAYPOINT north_west
+29.30 SENT patrol stage=2/3 area=ward_b
+29.30 ACTIVE patrol stage=2/3 area=ward_b
+53.50 DETOUR_REACHED north_west
+53.50 DOOR_REQUESTED patrol stage=2/3 area=ward_b
+56.30 DOOR_CLEAR_SCAN patrol stage=2/3 area=ward_b
+56.30 DETOUR_WAYPOINT north_east
+56.30 SENT patrol stage=2/3 area=ward_b
+56.30 ACTIVE patrol stage=2/3 area=ward_b
+66.50 DOOR_PASSED patrol stage=2/3 area=ward_b
+66.50 DETOUR_REACHED north_east
+66.50 DETOUR_COMPLETED patrol stage=2/3 area=ward_b
+66.50 SENT patrol stage=2/3 area=ward_b
+66.50 ACTIVE patrol stage=2/3 area=ward_b
+92.70 ARRIVED patrol stage=2/3 area=ward_b
+92.70 SENT patrol stage=3/3 area=nurse_station
+92.80 ACTIVE patrol stage=3/3 area=nurse_station
+115.40 ARRIVED patrol stage=3/3 area=nurse_station
+115.40 SUCCEEDED patrol
+115.40 PATROL_FINISHED SUCCEEDED
+115.40 DETOUR_WAYPOINT north_east
+115.40 SENT recheck main stage=1/1 area=inspect_main_west
+115.40 ACTIVE recheck main stage=1/1 area=inspect_main_west
+124.90 DETOUR_REACHED north_east
+124.90 DOOR_REQUESTED recheck main stage=1/1 area=inspect_main_west
+127.70 DOOR_CLEAR_SCAN recheck main stage=1/1 area=inspect_main_west
+127.70 DETOUR_WAYPOINT north_west
+127.70 SENT recheck main stage=1/1 area=inspect_main_west
+127.70 ACTIVE recheck main stage=1/1 area=inspect_main_west
+138.30 DOOR_PASSED recheck main stage=1/1 area=inspect_main_west
+138.30 DETOUR_REACHED north_west
+138.30 DETOUR_COMPLETED recheck main stage=1/1 area=inspect_main_west
+138.40 SENT recheck main stage=1/1 area=inspect_main_west
+138.40 ACTIVE recheck main stage=1/1 area=inspect_main_west
+154.30 PAUSING recheck main stage=1/1 area=inspect_main_west
+154.90 PAUSED recheck main stage=1/1 area=inspect_main_west
+155.70 RECHECK_FINISHED recheck main
