@@ -24,6 +24,8 @@ bash scripts/ros-env ros2 launch hospital_bringup hospital_v3.launch.py door:=tr
 
 ## 对照复现
 
+[18 组对照数据和汇总](../evidence/v3/phase-c/benchmark/对照结果.md)。
+
 先在有 Git 仓库的主机执行 `git archive --format=tar --output=v2-mission.tar 91dff9b src/hospital_mission`。将归档复制到 Ubuntu 的 `/dev/shm/v2-mission.tar`，在 Ubuntu 工作区执行以下命令。
 
 ```bash
