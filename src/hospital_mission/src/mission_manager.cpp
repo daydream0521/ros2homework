@@ -14,6 +14,7 @@
 #include "geometry_msgs/msg/point_stamped.hpp"
 #include "nav_msgs/msg/odometry.hpp"
 #include "nav_msgs/msg/path.hpp"
+#include "nav_msgs/msg/occupancy_grid.hpp"
 #include "nav2_msgs/action/compute_path_to_pose.hpp"
 #include "nav2_msgs/action/compute_path_through_poses.hpp"
 #include "sensor_msgs/msg/laser_scan.hpp"
@@ -72,6 +73,12 @@ public:
     memory_enabled_ = declare_parameter("traffic_memory", true);
     memory_tau_ = declare_parameter("memory_decay_s", 110.0);
     if (route_selection_) {
+      policy_ = declare_parameter<std::string>("recheck_policy", "A");
+      if (policy_ != "A") {
+        map_sub_ = create_subscription<nav_msgs::msg::OccupancyGrid>(
+          "/map", rclcpp::QoS(1).transient_local(),
+          [this](nav_msgs::msg::OccupancyGrid::ConstSharedPtr map) {map_ = map;});
+      }
       through_ = rclcpp_action::create_client<Through>(this, "compute_path_through_poses");
       tf_ = std::make_unique<tf2_ros::Buffer>(get_clock());
       listener_ = std::make_unique<tf2_ros::TransformListener>(*tf_);
@@ -320,11 +327,20 @@ private:
     const double y = pose.position.y + person_.point.x*std::sin(yaw) + person_.point.y*std::cos(yaw);
     const auto lane = y > 1.6 ? 1u : 0u;
     auto & m = memory_[lane];
+    // A second HOLD during the same bypass can project the pedestrian onto a wall.
+    // Keep the original incident until the blockage clears or a new leg encounters one.
+    const bool same_hold = policy_ != "A" && m.blocked && m.incident && m.person && detour_active_ &&
+      task_ == "patrol" && m.event_step == step_ && std::hypot(x-m.event_x, y-m.event_y) >= .66;
     if (!m.blocked) {
       ++m.count;
     }
-    m.x = x;
-    m.y = y;
+    if (same_hold) {
+      RCLCPP_INFO(get_logger(), "Preserved %s during bypass, projected=(%.3f,%.3f)",
+        incident_label("DETECTED", lane).c_str(), x, y);
+    } else {
+      m.x = x;
+      m.y = y;
+    }
     m.blocked = true;
     m.clear = 0;
     m.seen = now();
@@ -341,12 +357,22 @@ private:
   void record_incident(unsigned index, const std::string & basis)
   {
     auto & m = memory_[index];
-    if (m.incident) {
+    const bool person = basis == "person_lidar_hold";
+    if (m.incident && m.person == person && std::hypot(m.x-m.event_x, m.y-m.event_y) < .66) {
       return;
     }
     m.incident = true;
+    m.person = person;
+    m.event_step = step_;
+    m.event_x = m.x;
+    m.event_y = m.y;
+    m.origin_x = feedback_pose_.pose.position.x;
+    m.origin_y = feedback_pose_.pose.position.y;
+    m.departed = m.logged_hit = false;
+    m.fresh = 0;
     m.incident_at = now();
-    traffic_notice(incidents_, incident_label("DETECTED", index) + " basis=" + basis);
+    traffic_notice(incidents_, incident_label("DETECTED", index) + " basis=" + basis +
+      " x=" + std::to_string(m.x) + " y=" + std::to_string(m.y));
   }
 
   std::string incident_label(const std::string & state, unsigned index) const
@@ -373,9 +399,18 @@ private:
     finish(state == "INSUFFICIENT" ? "RECHECK_INSUFFICIENT" : "RECHECK_FINISHED");
   }
 
+  bool pending(unsigned i) const
+  {
+    return policy_ != "A" && memory_[i].incident && memory_[i].person;
+  }
+
   void observe_clearance(const sensor_msgs::msg::LaserScan & scan)
   {
-    if (!memory_[0].blocked && !memory_[1].blocked && !recheck_observing_) {
+    if (policy_ != "A") {
+      lidar_limit_ = scan.range_max - .55;
+    }
+    if (!memory_[0].blocked && !memory_[1].blocked && !recheck_observing_ &&
+      !pending(0) && !pending(1)) {
       return;
     }
     const auto time = rclcpp::Time(scan.header.stamp);
@@ -395,15 +430,26 @@ private:
     for (unsigned i = 0; i < memory_.size(); ++i) {
       auto & m = memory_[i];
       const bool recheck = recheck_observing_ && i == recheck_lane_;
-      if ((!m.blocked && !recheck) || (time - m.seen).seconds() < 1.5 ||
+      const bool enroute = pending(i) && !task_.empty() && task_.rfind("recheck ", 0) != 0;
+      if ((!m.blocked && !recheck && !enroute) || time <= m.last_scan || (time - m.seen).seconds() < 1.5 ||
         (recheck && time < recheck_start_))
       {
         continue;
       }
-      const double dx = m.x - pose.translation.x, dy = m.y - pose.translation.y;
+      if ((time - m.last_scan).seconds() > .7) {
+        m.clear = m.fresh = 0;
+        if (recheck) {recheck_matches_ = 0;}
+      }
+      m.last_scan = time;
+      if (enroute && std::hypot(pose.translation.x-m.origin_x, pose.translation.y-m.origin_y) >= .8) {
+        m.departed = true;
+      }
+      const double dx = (enroute ? m.event_x : m.x) - pose.translation.x;
+      const double dy = (enroute ? m.event_y : m.y) - pose.translation.y;
       const double distance = std::hypot(dx, dy);
       if (distance < .6 || distance > scan.range_max - .55) {
-        m.clear = 0;
+        m.clear = m.fresh = 0;
+        if (recheck) {recheck_matches_ = 0;}
         continue;
       }
       const double angle = std::atan2(dy, dx) - heading(pose.rotation);
@@ -432,8 +478,24 @@ private:
           return;
         }
       }
-      m.clear = observed >= 5 && clear == observed ? m.clear + 1 : 0;
-      if (m.clear >= 4) {
+      const bool free = observed >= 5 && clear == observed;
+      if (enroute && m.departed) {
+        m.fresh = free ? m.fresh + 1 : 0;
+        if (m.fresh || (observed >= 5 && matches >= 3 && !m.logged_hit)) {
+          RCLCPP_INFO(get_logger(), "VIEW %s stamp=%.3f xy=%.3f,%.3f rays=%u/%u hit=%u streak=%u",
+            incident_label("SCAN", i).c_str(), time.seconds(), pose.translation.x,
+            pose.translation.y, clear, observed, matches, m.fresh);
+          if (matches >= 3) {m.logged_hit = true;}
+        }
+        if (m.fresh == 4) {
+          m.incident = false;
+          resolved_ = true;
+          traffic_notice(incidents_, incident_label("CLEARED", i) +
+            " enroute stamp=" + std::to_string(time.seconds()) + " task=" + task_);
+        }
+      }
+      m.clear = free ? m.clear + 1 : 0;
+      if (m.clear >= 4 && (m.blocked || recheck)) {
         m.blocked = false;
         traffic_notice(memory_status_, std::string(i ? "north" : "main") + " CLEARED scan");
         if (recheck) {
@@ -469,6 +531,8 @@ private:
     checking_path_ = true;
     choice_west_ = pose.translation.x < 0.;
     reactive_choice_ = reactive;
+    lengths_.fill(0.);
+    views_.fill(false);
     choices_.fill(std::numeric_limits<double>::infinity());
     request_candidate(0);
     return true;
@@ -602,6 +666,7 @@ private:
           }
         }
       }
+      views_[1] = views_[1] || observation_window(result.result->path);
       if (approach) {
         estimate_door_candidate(false, length);
       } else {
@@ -609,6 +674,7 @@ private:
           locations_.at(detour_route_.front())[0] - locations_.at(detour_route_.back())[0]);
         const double total = first_length + gate_length + length;
         const double penalty = memory_cost(1);
+        lengths_[1] = total;
         choices_[1] = total / .26 + penalty + 4.;
         traffic_notice(route_status_, "north length=" + std::to_string(total) +
           " memory=" + std::to_string(penalty) + " score=" + std::to_string(choices_[1]) +
@@ -651,6 +717,44 @@ private:
     through_->async_send_goal(request, options);
   }
 
+  // Hospital map is axis-aligned. Check the centre and both edges of the scan sector.
+  bool observation_window(const nav_msgs::msg::Path & path) const
+  {
+    if (!map_ || reactive_choice_ || (!pending(0) && !pending(1))) {return false;}
+    const auto & grid = map_->info;
+    const auto & m = memory_[pending(0) ? 0 : 1];
+    double run = 0.;
+    bool previous = false;
+    for (size_t j = 0; j < path.poses.size(); ++j) {
+      const auto & p = path.poses[j].pose.position;
+      const double dx = m.event_x-p.x, dy = m.event_y-p.y, d = std::hypot(dx, dy);
+      bool visible = d >= .6 && d <= lidar_limit_;
+      for (double r = 0.; visible && r <= d+.4; r += grid.resolution*.5) {
+        for (double edge : {-.22, 0., .22}) {
+          const double x = p.x + r*(dx-edge*dy/d)/d;
+          const double y = p.y + r*(dy+edge*dx/d)/d;
+          const int u = std::floor((x-grid.origin.position.x)/grid.resolution);
+          const int v = std::floor((y-grid.origin.position.y)/grid.resolution);
+          if (u < 0 || v < 0 || u >= int(grid.width) || v >= int(grid.height) ||
+            map_->data[v*grid.width+u] != 0)
+          {
+            visible = false;
+            break;
+          }
+        }
+      }
+      if (visible && previous) {
+        const auto & a = path.poses[j-1].pose.position;
+        run += std::hypot(p.x-a.x, p.y-a.y);
+        if (run >= .26) {return true;}  // one second at nominal speed
+      } else {
+        run = 0.;
+      }
+      previous = visible;
+    }
+    return false;
+  }
+
   void score_candidate(unsigned index, const nav_msgs::msg::Path & path)
   {
     const double length = path_length(path);
@@ -673,6 +777,8 @@ private:
     }
     const double penalty = memory_cost(index);
     if (valid && crossed && !(reactive_choice_ && index == 0)) {
+      lengths_[index] = length;
+      views_[index] = observation_window(path);
       choices_[index] = length / .26 + penalty;
     }
     traffic_notice(route_status_, std::string(index ? "north" : "main") +
@@ -695,11 +801,27 @@ private:
       finish("CANCELED");
       return;
     }
-    const unsigned best = choices_[0] <= choices_[1] ? 0u : 1u;
+    unsigned best = choices_[0] <= choices_[1] ? 0u : 1u;
     if (!std::isfinite(choices_[best])) {
       finish(door_failure_.empty() ?
         (reactive_choice_ ? "BLOCKED" : "NO_CANDIDATE_PATH") : door_failure_);
       return;
+    }
+    if (!reactive_choice_ && task_.rfind("urgent ", 0) != 0 &&
+      task_.rfind("recheck ", 0) != 0 && queued_urgent_.empty() && !held_ &&
+      (pending(0) || pending(1)) && std::isfinite(choices_[1-best]))
+    {
+      const unsigned base = best, other = 1-base;
+      if (policy_ == "C" && !views_[base] && views_[other] &&
+        lengths_[other] <= 1.10*lengths_[base] && choices_[other] <= 1.10*choices_[base])
+      {
+        best = other;
+      }
+      traffic_notice(route_status_, "OBSERVE policy=" + policy_ +
+        " map=" + std::to_string(bool(map_)) + " range=" + std::to_string(lidar_limit_) +
+        " main=" + std::to_string(views_[0]) + " north=" + std::to_string(views_[1]) +
+        " base=" + std::to_string(base) + " chosen=" + std::to_string(best) +
+        " extra_m=" + std::to_string(lengths_[best]-lengths_[base]));
     }
     bypass_ = candidate(best);
     bypass_step_ = 0;
@@ -707,7 +829,8 @@ private:
     departure_ = reactive_choice_ && held_;
     departure_started_ = now();
     traffic_notice(route_status_, std::string("SELECTED ") + (best ? "north" : "main") +
-      (reactive_choice_ ? " due_to_hold" : " lowest_feasible_cost"));
+      (reactive_choice_ ? " due_to_hold" :
+      (choices_[best] > choices_[1-best] ? " observation_window" : " lowest_feasible_cost")));
     send();
   }
 
@@ -809,6 +932,7 @@ private:
       for (auto & m : memory_) {
         m.incident = false;
       }
+      resolved_ = false;
       report("PATROL_STARTED", task_);
     }
     send();
@@ -957,9 +1081,10 @@ private:
             (memory_[i].x < 0. ? "inspect_main_west" : "inspect_main_east");
           traffic_notice(incidents_, incident_label("RECHECK_SCHEDULED", i) + " view=" + name);
           start(i ? "recheck north" : "recheck main", {name});
-          break;
+          return;
         }
       }
+      if (resolved_) {report("RECHECK_SKIPPED", "patrol");}
     }
   }
 
@@ -1150,12 +1275,23 @@ private:
   rclcpp::Subscription<String>::SharedPtr confirmation_;
   struct TrafficMemory
   {
-    bool blocked{false}, incident{false};
+    bool blocked{false}, incident{false}, person{}, departed{}, logged_hit{};
+    double origin_x{}, origin_y{}, event_x{}, event_y{};
+    std::size_t event_step{};
+    unsigned fresh{};
+    rclcpp::Time last_scan{0, 0, RCL_ROS_TIME};
     rclcpp::Time incident_at{0, 0, RCL_ROS_TIME};
     double x{}, y{}, wait{};
     unsigned count{}, clear{};
     rclcpp::Time seen{0, 0, RCL_ROS_TIME};
   };
+  std::array<double, 2> lengths_{};
+  std::array<bool, 2> views_{};
+  bool resolved_{false};
+  std::string policy_;
+  double lidar_limit_{};
+  nav_msgs::msg::OccupancyGrid::ConstSharedPtr map_;
+  rclcpp::Subscription<nav_msgs::msg::OccupancyGrid>::SharedPtr map_sub_;
   bool recheck_observing_{false};
   unsigned recheck_lane_{0}, recheck_matches_{0};
   rclcpp::Time recheck_start_{0, 0, RCL_ROS_TIME}, recheck_until_{0, 0, RCL_ROS_TIME};

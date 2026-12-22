@@ -22,6 +22,7 @@ def main():
     parser.add_argument('--trigger-x', type=float, default=-4.06)
     parser.add_argument('--scenario-when-active')
     parser.add_argument('--release-after-stop', action='store_true')
+    parser.add_argument('--release-on-bypass', action='store_true')
     parser.add_argument('--await-recheck', action='store_true')
     parser.add_argument('--wait-for-traffic', action='store_true')
     parser.add_argument('--timeout', type=float, default=240.)
@@ -118,6 +119,10 @@ def main():
                 scenario.publish(String(data='start ' + args.scenario))
                 triggered = True
                 print(f'{elapsed():.2f} INPUT start {args.scenario}', flush=True)
+            if args.release_on_bypass and not released and 'DETOUR_WAYPOINT north_west' in statuses:
+                scenario.publish(String(data='release'))
+                released = True
+                print(f'{elapsed():.2f} INPUT release on bypass', flush=True)
             if args.release_after_stop and not released and elapsed() > 1.5:
                 if release_at is None and any(s.startswith('PAUSED ') for s in statuses):
                     release_at = elapsed() + 1.5
@@ -157,7 +162,7 @@ def main():
                                                     'REJECTED_NAV_UNAVAILABLE'}), None)
             if terminal:
                 if args.await_recheck and terminal == 'SUCCEEDED patrol':
-                    if not (recheck_navigation_failed or any(
+                    if not (recheck_navigation_failed or 'RECHECK_SKIPPED patrol' in statuses or any(
                         x.startswith(('RECHECK_FINISHED ', 'RECHECK_INSUFFICIENT ')) for x in statuses
                     )):
                         continue
