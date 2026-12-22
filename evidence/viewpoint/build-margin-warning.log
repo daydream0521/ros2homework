@@ -1,0 +1,25 @@
+[1.413s] WARNING:colcon.colcon_ros.prefix_path.ament:The path '/home/ros2/hospital_robot_ws/upstream/opt/ros/humble' in the environment variable AMENT_PREFIX_PATH doesn't contain any 'local_setup.*' files.
+[1.539s] WARNING:colcon.colcon_core.package_selection:Some selected packages are already built in one or more underlay workspaces:
+	'hospital_mission' is in: /home/ros2/hospital_robot_ws/install/hospital_mission
+If a package in a merged underlay workspace is overridden and it installs headers, then all packages in the overlay must sort their include directories by workspace order. Failure to do so may result in build failures or undefined behavior at run time.
+If the overridden package is used by another package in any underlay, then the overriding package in the overlay must be API and ABI compatible or undefined behavior at run time may occur.
+
+If you understand the risks and want to override a package anyways, add the following to the command line:
+	--allow-overriding hospital_mission
+
+This may be promoted to an error in a future release of colcon-override-check.
+Starting >>> hospital_mission
+--- stderr: hospital_mission
+/home/ros2/hospital_robot_ws/src/hospital_mission/src/mission_manager.cpp: In member function ‘double MissionManager::observation_window(const Path&, bool) const’:
+/home/ros2/hospital_robot_ws/src/hospital_mission/src/mission_manager.cpp:760:68: warning: unused parameter ‘margin’ [-Wunused-parameter]
+  760 |   double observation_window(const nav_msgs::msg::Path & path, bool margin = false) const
+      |                                                               ~~~~~^~~~~~~~~~~~~~
+---
+[Processing: hospital_mission]
+[Processing: hospital_mission]
+[Processing: hospital_mission]
+[Processing: hospital_mission]
+Finished <<< hospital_mission [2min 7s]
+
+Summary: 1 package finished [2min 9s]
+  1 package had stderr output: hospital_mission

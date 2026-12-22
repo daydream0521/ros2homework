@@ -22,6 +22,7 @@ def main():
     parser.add_argument('--trigger-x', type=float, default=-4.06)
     parser.add_argument('--scenario-when-active')
     parser.add_argument('--release-after-stop', action='store_true')
+    parser.add_argument('--release-at-east', action='store_true')
     parser.add_argument('--release-on-bypass', action='store_true')
     parser.add_argument('--await-recheck', action='store_true')
     parser.add_argument('--wait-for-traffic', action='store_true')
@@ -119,6 +120,11 @@ def main():
                 scenario.publish(String(data='start ' + args.scenario))
                 triggered = True
                 print(f'{elapsed():.2f} INPUT start {args.scenario}', flush=True)
+            if args.release_at_east and not released and any(
+                    s.startswith('ARRIVED patrol ') and s.endswith('area=hall_east') for s in statuses):
+                scenario.publish(String(data='release'))
+                released = True
+                print(f'{elapsed():.2f} INPUT release at east', flush=True)
             if args.release_on_bypass and not released and 'DETOUR_WAYPOINT north_west' in statuses:
                 scenario.publish(String(data='release'))
                 released = True
@@ -161,7 +167,7 @@ def main():
                                                     'BLOCKED', 'NO_CANDIDATE_PATH', 'NO_ROUTE_INFORMATION', 'FAILED_DOOR_NOT_CROSSED', 'FAILED_DOOR_ROUTE', 'FAILED_DOOR', 'FAILED_DOOR_TIMEOUT', 'REJECTED_BY_NAV2',
                                                     'REJECTED_NAV_UNAVAILABLE'}), None)
             if terminal:
-                if args.await_recheck and terminal == 'SUCCEEDED patrol':
+                if args.await_recheck and terminal == 'SUCCEEDED patrol' and patrol_anomaly:
                     if not (recheck_navigation_failed or 'RECHECK_SKIPPED patrol' in statuses or any(
                         x.startswith(('RECHECK_FINISHED ', 'RECHECK_INSUFFICIENT ')) for x in statuses
                     )):

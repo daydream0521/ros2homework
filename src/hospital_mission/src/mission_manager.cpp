@@ -293,7 +293,7 @@ private:
 
   geometry_msgs::msg::PoseStamped location(const std::string & name)
   {
-    const auto & pose = locations_.at(name);
+    const auto & pose = name == "@view" ? viewpoint_ : locations_.at(name);
     geometry_msgs::msg::PoseStamped goal;
     goal.header.frame_id = "map";
     goal.header.stamp = now();
@@ -533,6 +533,8 @@ private:
     reactive_choice_ = reactive;
     lengths_.fill(0.);
     views_.fill(false);
+    windows_.fill(0.);
+    robust_.fill(0.);
     choices_.fill(std::numeric_limits<double>::infinity());
     request_candidate(0);
     return true;
@@ -666,7 +668,11 @@ private:
           }
         }
       }
-      views_[1] = views_[1] || observation_window(result.result->path);
+      windows_[1] = std::max(windows_[1], observation_window(result.result->path));
+      views_[1] = windows_[1] >= .26;
+      if (policy_ == "D") {
+        robust_[1] = std::max(robust_[1], observation_window(result.result->path,true));
+      }
       if (approach) {
         estimate_door_candidate(false, length);
       } else {
@@ -674,6 +680,7 @@ private:
           locations_.at(detour_route_.front())[0] - locations_.at(detour_route_.back())[0]);
         const double total = first_length + gate_length + length;
         const double penalty = memory_cost(1);
+        tail_[1] = length;
         lengths_[1] = total;
         choices_[1] = total / .26 + penalty + 4.;
         traffic_notice(route_status_, "north length=" + std::to_string(total) +
@@ -718,41 +725,135 @@ private:
   }
 
   // Hospital map is axis-aligned. Check the centre and both edges of the scan sector.
-  bool observation_window(const nav_msgs::msg::Path & path) const
+  bool free_cell(double x, double y) const
   {
-    if (!map_ || reactive_choice_ || (!pending(0) && !pending(1))) {return false;}
-    const auto & grid = map_->info;
-    const auto & m = memory_[pending(0) ? 0 : 1];
-    double run = 0.;
+    const auto & g = map_->info;
+    const int u = std::floor((x-g.origin.position.x)/g.resolution);
+    const int v = std::floor((y-g.origin.position.y)/g.resolution);
+    return u >= 0 && v >= 0 && u < int(g.width) && v < int(g.height) &&
+           map_->data[v*g.width+u] == 0;
+  }
+
+  bool visible(double x, double y, unsigned lane) const
+  {
+    const auto & m = memory_[lane];
+    const double dx = m.event_x-x, dy = m.event_y-y, d = std::hypot(dx, dy);
+    if (d < .6 || d > lidar_limit_) {return false;}
+    for (double r = 0.; r <= d+.4; r += map_->info.resolution*.5) {
+      for (double edge : {-.22, 0., .22}) {
+        if (!free_cell(x+r*(dx-edge*dy/d)/d, y+r*(dy+edge*dx/d)/d)) {return false;}
+      }
+    }
+    return true;
+  }
+
+  unsigned margin_hits(double x, double y, unsigned lane) const
+  {
+    unsigned hits = 0;
+    for (unsigned k = 0; k < 12; ++k) {
+      const double theta = k*std::acos(-1.)/6.;
+      hits += visible(x+.35*std::cos(theta),y+.35*std::sin(theta),lane);
+    }
+    return hits;
+  }
+
+  double observation_window(const nav_msgs::msg::Path & path, bool margin = false) const
+  {
+    if (!map_ || reactive_choice_ || (!pending(0) && !pending(1))) {return 0.;}
+    const unsigned lane = pending(0) ? 0 : 1;
+    double run = 0., longest = 0.;
     bool previous = false;
     for (size_t j = 0; j < path.poses.size(); ++j) {
       const auto & p = path.poses[j].pose.position;
-      const double dx = m.event_x-p.x, dy = m.event_y-p.y, d = std::hypot(dx, dy);
-      bool visible = d >= .6 && d <= lidar_limit_;
-      for (double r = 0.; visible && r <= d+.4; r += grid.resolution*.5) {
-        for (double edge : {-.22, 0., .22}) {
-          const double x = p.x + r*(dx-edge*dy/d)/d;
-          const double y = p.y + r*(dy+edge*dx/d)/d;
-          const int u = std::floor((x-grid.origin.position.x)/grid.resolution);
-          const int v = std::floor((y-grid.origin.position.y)/grid.resolution);
-          if (u < 0 || v < 0 || u >= int(grid.width) || v >= int(grid.height) ||
-            map_->data[v*grid.width+u] != 0)
-          {
-            visible = false;
-            break;
-          }
-        }
-      }
-      if (visible && previous) {
+      const bool seen = visible(p.x, p.y, lane) &&
+        (!margin || margin_hits(p.x,p.y,lane) >= 10);
+      if (seen && previous) {
         const auto & a = path.poses[j-1].pose.position;
         run += std::hypot(p.x-a.x, p.y-a.y);
-        if (run >= .26) {return true;}  // one second at nominal speed
+        longest = std::max(longest, run);
       } else {
         run = 0.;
       }
-      previous = visible;
+      previous = seen;
     }
-    return false;
+    return longest;
+  }
+
+  // Keep the crossing and its door protocol intact. Only replace the last leg.
+  bool plan_view(unsigned best)
+  {
+    const auto gates = candidate(best);
+    const auto & a = locations_.at(gates.back());
+    const auto & b = locations_.at(route_[step_]);
+    const unsigned lane = pending(0) ? 0 : 1;
+    const auto stamp = memory_[lane].incident_at;
+    const double budget = std::min(.10*lengths_[best], .026*choices_[best]);
+    double min_cost = std::numeric_limits<double>::infinity();
+    unsigned count = 0, occluded = 0, out_of_range = 0;
+    // Sample near the final planned segment. Prefer margin over centimetres saved.
+    for (double x = std::min(a[0],b[0])-1.; x <= std::max(a[0],b[0])+1.; x += .10) {
+      for (double y = std::min(a[1],b[1])-1.; y <= std::max(a[1],b[1])+1.; y += .10) {
+        const double before = std::hypot(x-a[0],y-a[1]), after = std::hypot(x-b[0],y-b[1]);
+        const double extra = before+after-tail_[best];
+        if (before < .45 || after < .45 || extra > budget || x*a[0] <= 0) {continue;}
+        const auto & m = memory_[lane];
+        if (std::hypot(x-m.event_x,y-m.event_y) > lidar_limit_) {++out_of_range; continue;}
+        if (!visible(x,y,lane)) {++occluded; continue;}
+        const unsigned hits = margin_hits(x,y,lane);
+        if (hits < 11) {continue;}
+        bool open = true;
+        for (int u = -7; u <= 7 && open; ++u) {
+          for (int v = -7; v <= 7; ++v) {
+            if (u*u+v*v <= 49 && !free_cell(x+.05*u,y+.05*v)) {open = false; break;}
+          }
+        }
+        if (!open) {continue;}
+        const double cost = extra + .20*(12-hits);
+        ++count;
+        RCLCPP_INFO(get_logger(), "VIEWPOINT x=%.3f y=%.3f visible=%u/12 extra=%.3f rank=%.3f",
+          x,y,hits,extra,cost);
+        if (cost < min_cost) {
+          min_cost = cost;
+          viewpoint_ = {x,y,0.};
+        }
+      }
+    }
+    RCLCPP_INFO(get_logger(), "LOCAL candidates=%u tail=%.3f budget=%.3f outside=%u occluded_or_near=%u",
+      count,tail_[best],budget,out_of_range,occluded);
+    if (!count) {return false;}
+    Through::Goal request;
+    request.start = location(gates.back());
+    request.use_start = true;
+    request.goals = {location("@view"), location(route_[step_])};
+    checking_path_ = true;
+    rclcpp_action::Client<Through>::SendGoalOptions options;
+    options.goal_response_callback = [this,best](auto handle) {
+      if (!handle) {execute_route(best,false);}
+    };
+    options.result_callback = [this,best,lane,stamp](const auto & result) {
+      if (result.code != rclcpp_action::ResultCode::SUCCEEDED) {
+        execute_route(best,false);
+        return;
+      }
+      const auto & path = result.result->path;
+      const double delta = path_length(path)-tail_[best];
+      const double window = observation_window(path);
+      const double reliable = observation_window(path,true);
+      const double length = lengths_[best]+delta, cost = choices_[best]+delta/.26;
+      const bool same_side = std::all_of(path.poses.begin(),path.poses.end(),
+        [this](const auto & p) {return p.pose.position.x*viewpoint_[0] > 0.;});
+      const bool accept = pending(lane) && memory_[lane].incident_at == stamp &&
+        !held_ && queued_urgent_.empty() && same_side && window >= .52 && reliable >= .26 &&
+        length <= 1.10*lengths_[best] && cost <= 1.10*choices_[best];
+      traffic_notice(route_status_, "LOCAL x=" + std::to_string(viewpoint_[0]) +
+        " y=" + std::to_string(viewpoint_[1]) + " window=" + std::to_string(window) +
+        " robust=" + std::to_string(reliable) +
+        " length=" + std::to_string(length) + " score=" + std::to_string(cost) +
+        " extra=" + std::to_string(delta) + (accept ? " accepted" : " rejected"));
+      execute_route(best,accept);
+    };
+    through_->async_send_goal(request,options);
+    return true;
   }
 
   void score_candidate(unsigned index, const nav_msgs::msg::Path & path)
@@ -778,7 +879,20 @@ private:
     const double penalty = memory_cost(index);
     if (valid && crossed && !(reactive_choice_ && index == 0)) {
       lengths_[index] = length;
-      views_[index] = observation_window(path);
+      windows_[index] = observation_window(path);
+      views_[index] = windows_[index] >= .26;
+      if (policy_ == "D" && !reactive_choice_ && (pending(0) || pending(1))) {
+        robust_[index] = observation_window(path,true);
+        const auto & gate = locations_.at(candidate(index).back());
+        double nearest = std::numeric_limits<double>::infinity(), remaining = 0.;
+        for (size_t i = path.poses.size()-1; i > 0; --i) {
+          const auto & p = path.poses[i].pose.position;
+          const auto & prev = path.poses[i-1].pose.position;
+          const double d = std::hypot(p.x-gate[0],p.y-gate[1]);
+          if (d < nearest) {nearest = d; tail_[index] = remaining;}
+          remaining += std::hypot(p.x-prev.x,p.y-prev.y);
+        }
+      }
       choices_[index] = length / .26 + penalty;
     }
     traffic_notice(route_status_, std::string(index ? "north" : "main") +
@@ -807,12 +921,13 @@ private:
         (reactive_choice_ ? "BLOCKED" : "NO_CANDIDATE_PATH") : door_failure_);
       return;
     }
-    if (!reactive_choice_ && task_.rfind("urgent ", 0) != 0 &&
+    const bool can_observe = !reactive_choice_ && task_.rfind("urgent ", 0) != 0 &&
       task_.rfind("recheck ", 0) != 0 && queued_urgent_.empty() && !held_ &&
-      (pending(0) || pending(1)) && std::isfinite(choices_[1-best]))
+      (pending(0) || pending(1));
+    if (can_observe && std::isfinite(choices_[1-best]))
     {
       const unsigned base = best, other = 1-base;
-      if (policy_ == "C" && !views_[base] && views_[other] &&
+      if ((policy_ == "C" || policy_ == "D") && !views_[base] && views_[other] &&
         lengths_[other] <= 1.10*lengths_[base] && choices_[other] <= 1.10*choices_[base])
       {
         best = other;
@@ -820,16 +935,33 @@ private:
       traffic_notice(route_status_, "OBSERVE policy=" + policy_ +
         " map=" + std::to_string(bool(map_)) + " range=" + std::to_string(lidar_limit_) +
         " main=" + std::to_string(views_[0]) + " north=" + std::to_string(views_[1]) +
+        " main_m=" + std::to_string(windows_[0]) + " north_m=" + std::to_string(windows_[1]) +
         " base=" + std::to_string(base) + " chosen=" + std::to_string(best) +
         " extra_m=" + std::to_string(lengths_[best]-lengths_[base]));
     }
+    if (policy_ == "D" && can_observe && map_ &&
+      best == (choices_[0] <= choices_[1] ? 0u : 1u))
+    {
+      traffic_notice(route_status_, "LOCAL base_window=" + std::to_string(windows_[best]) +
+        " robust=" + std::to_string(robust_[best]));
+      if (robust_[best] < .26 && plan_view(best)) {return;}
+    }
+    execute_route(best,false);
+  }
+
+  void execute_route(unsigned best, bool local)
+  {
+    checking_path_ = false;
+    if (user_cancel_) {finish("CANCELED"); return;}
+    if (policy_ == "D" && !reactive_choice_ && activate_urgent()) {return;}
     bypass_ = candidate(best);
+    if (local) {bypass_.push_back("@view");}
     bypass_step_ = 0;
     detour_active_ = true;
     departure_ = reactive_choice_ && held_;
     departure_started_ = now();
     traffic_notice(route_status_, std::string("SELECTED ") + (best ? "north" : "main") +
-      (reactive_choice_ ? " due_to_hold" :
+      (local ? " local_view" : reactive_choice_ ? " due_to_hold" :
       (choices_[best] > choices_[1-best] ? " observation_window" : " lowest_feasible_cost")));
     send();
   }
@@ -1131,9 +1263,9 @@ private:
     }
     goal.pose = location(destination);
     if (route_selection_ && detour_active_ && (!facility_door_ || !door_waypoint)) {
-      const auto & from = locations_.at(destination);
-      const auto & to = locations_.at(
-        bypass_step_ + 1 < bypass_.size() ? bypass_[bypass_step_ + 1] : route_[step_]);
+      const auto & from = destination == "@view" ? viewpoint_ : locations_.at(destination);
+      const auto & next = bypass_step_ + 1 < bypass_.size() ? bypass_[bypass_step_ + 1] : route_[step_];
+      const auto & to = next == "@view" ? viewpoint_ : locations_.at(next);
       const double yaw = std::atan2(to[1] - from[1], to[0] - from[0]);
       goal.pose.pose.orientation.z = std::sin(yaw / 2);
       goal.pose.pose.orientation.w = std::cos(yaw / 2);
@@ -1285,6 +1417,8 @@ private:
     unsigned count{}, clear{};
     rclcpp::Time seen{0, 0, RCL_ROS_TIME};
   };
+  std::array<double, 2> windows_{}, robust_{}, tail_{};
+  std::vector<double> viewpoint_;
   std::array<double, 2> lengths_{};
   std::array<bool, 2> views_{};
   bool resolved_{false};

@@ -1,0 +1,45 @@
+0.00 INPUT patrol
+0.00 PATROL_STARTED patrol
+0.00 DETOUR_WAYPOINT main_west
+0.00 SENT patrol stage=1/2 area=hall_east
+0.10 ACTIVE patrol stage=1/2 area=hall_east
+2.00 INPUT start blocking
+10.80 PAUSING patrol stage=1/2 area=hall_east
+11.00 PAUSED patrol stage=1/2 area=hall_east
+11.00 WAITING_PASSAGE patrol stage=1/2 area=hall_east
+18.80 DETOUR_WAYPOINT north_west
+18.80 SENT patrol stage=1/2 area=hall_east
+18.80 ACTIVE patrol stage=1/2 area=hall_east
+23.90 PAUSING patrol stage=1/2 area=hall_east
+24.60 PAUSED patrol stage=1/2 area=hall_east
+24.60 RESUMING patrol stage=1/2 area=hall_east
+24.60 DETOUR_WAYPOINT north_west
+24.60 SENT patrol stage=1/2 area=hall_east
+24.60 ACTIVE patrol stage=1/2 area=hall_east
+50.30 DETOUR_REACHED north_west
+50.30 DETOUR_WAYPOINT north_east
+50.30 SENT patrol stage=1/2 area=hall_east
+50.30 ACTIVE patrol stage=1/2 area=hall_east
+63.10 DETOUR_REACHED north_east
+63.10 DETOUR_COMPLETED patrol stage=1/2 area=hall_east
+63.10 SENT patrol stage=1/2 area=hall_east
+63.10 ACTIVE patrol stage=1/2 area=hall_east
+84.00 ARRIVED patrol stage=1/2 area=hall_east
+84.00 INPUT release at east
+84.00 DETOUR_WAYPOINT north_east
+84.00 SENT patrol stage=2/2 area=supply_area
+84.00 ACTIVE patrol stage=2/2 area=supply_area
+101.70 DETOUR_REACHED north_east
+101.70 DETOUR_WAYPOINT north_west
+101.70 SENT patrol stage=2/2 area=supply_area
+101.70 ACTIVE patrol stage=2/2 area=supply_area
+111.90 DETOUR_REACHED north_west
+111.90 DETOUR_COMPLETED patrol stage=2/2 area=supply_area
+111.90 SENT patrol stage=2/2 area=supply_area
+111.90 ACTIVE patrol stage=2/2 area=supply_area
+125.60 ARRIVED patrol stage=2/2 area=supply_area
+125.60 SUCCEEDED patrol
+125.60 PATROL_FINISHED SUCCEEDED
+125.60 SENT recheck main stage=1/1 area=inspect_main_west
+125.60 ACTIVE recheck main stage=1/1 area=inspect_main_west
+142.50 RECHECK_FINISHED recheck main
