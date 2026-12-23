@@ -119,7 +119,9 @@ def main():
                         odom.twist.twist.linear.x, odom.twist.twist.linear.y) >= .10):
                 scenario.publish(String(data='start ' + args.scenario))
                 triggered = True
-                print(f'{elapsed():.2f} INPUT start {args.scenario}', flush=True)
+                print(f'{elapsed():.2f} INPUT start {args.scenario} sim={clock.now().nanoseconds / 1e9} '
+                      f'x={odom.pose.pose.position.x} y={odom.pose.pose.position.y} '
+                      f'v={odom.twist.twist.linear.x}', flush=True)
             if args.release_at_east and not released and any(
                     s.startswith('ARRIVED patrol ') and s.endswith('area=hall_east') for s in statuses):
                 scenario.publish(String(data='release'))

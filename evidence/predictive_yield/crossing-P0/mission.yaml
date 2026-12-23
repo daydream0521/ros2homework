@@ -1,0 +1,22 @@
+mission_manager:
+  ros__parameters:
+    use_sim_time: true
+    locations: [supply_area, nurse_station, ward_a, ward_b, north_west, north_east, main_west, main_east, inspect_main_west, inspect_main_east, hall_west, hall_east]
+    supply_area: [-3.6, 2.45, 1.57]
+    nurse_station: [3.6, 2.45, 1.57]
+    ward_a: [-3.6, -2.45, -1.57]
+    ward_b: [3.6, -2.45, -1.57]
+    north_west: [-1.24, 2.75, 0.0]
+    north_east: [1.24, 2.75, 0.0]
+    patrol_route: [ward_a, ward_b, nurse_station]
+    detour_route: [north_west, north_east]
+    blockage_wait_s: 8.0
+    confirmation_timeout_s: 18.0
+    main_west: [-1.55, -0.84, 0.0]
+    main_east: [1.55, -0.84, 0.0]
+    memory_decay_s: 110.0
+    inspect_main_west: [-3.60, 0.25, 0.0]
+    inspect_main_east: [3.55, 0.25, 3.14]
+    hall_west: [-4.44, 0.0, 0.0]
+    hall_east: [4.40, 0.0, 3.14159]
+    recheck_policy: 'D'

@@ -2,6 +2,7 @@
 """YOLOX Nano on the Gazebo camera, with scan-corroborated traffic observations."""
 import json
 import math
+import os
 from pathlib import Path
 import time
 
@@ -15,6 +16,10 @@ from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from sensor_msgs.msg import CameraInfo, Image, LaserScan
 from std_msgs.msg import String
+from rclpy.time import Time
+from rclpy.duration import Duration
+from tf2_ros import Buffer, TransformListener, TransformException
+from yield_track import SurfaceTrack
 
 LABELS = (
     'person bicycle car motorcycle airplane bus train truck boat traffic_light fire_hydrant '
@@ -35,6 +40,13 @@ class Vision(Node):
     def __init__(self):
         super().__init__('hospital_vision')
         self.dynamic = self.declare_parameter('dynamic_passage', False).value
+        self.predictive = self.declare_parameter(
+            'predictive_yield', os.environ.get('PREDICTIVE_YIELD') == 'true').value
+        self.capped_at = None
+        if self.dynamic:
+            self.tf = Buffer()
+            self.listener = TransformListener(self.tf, self)
+            self.track = SurfaceTrack()
         capture = self.declare_parameter('anomaly_capture', '').value
         self.anomaly_capture = Path(capture).expanduser() if capture else None
         self.anomaly_frames = []
@@ -241,7 +253,39 @@ class Vision(Node):
             self.traffic = wanted
             self.guard.publish(String(data=wanted))
             self.get_logger().info(f'TRAFFIC {wanted} front_scan_m={distance}')
-        speed = 0.0 if self.traffic == 'CLEAR' else .09
+
+    def predict(self, distance, now):
+        scan = self.scan
+        t = stamp(scan.header)
+        if distance is None:
+            return dict(valid=False, risk=False, reason='no_match')
+        if not (0 <= now-t <= self.scan_age and 0 <= now-self.last_frame <= self.scan_age):
+            return dict(valid=False, risk=False, reason='stale')
+        low, high = self.person_sector
+        a = scan.angle_min + np.arange(len(scan.ranges))*scan.angle_increment
+        a = (a + np.pi) % (2*np.pi) - np.pi
+        beams = a[(low <= a) & (a <= high) & (np.abs(np.asarray(scan.ranges)-distance) <= .06)]
+        if len(beams) < 3 or np.ptp(beams)*distance > .55:
+            return dict(valid=False, risk=False, reason='ambiguous')
+        when = Time.from_msg(scan.header.stamp)
+
+        def base(at):
+            p = self.tf.lookup_transform('odom', 'base_footprint', at).transform.translation
+            return np.array([p.x, p.y])
+
+        try:
+            laser = self.tf.lookup_transform('odom', scan.header.frame_id, when).transform
+            robot = base(when)
+            velocity = (robot - base(when - Duration(seconds=.12))) / .12
+        except TransformException:
+            return dict(valid=False, risk=False, reason='tf_unavailable')
+        q = laser.rotation
+        angle = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z)) + np.mean(beams)
+        point = np.array([laser.translation.x + distance*math.cos(angle),
+                          laser.translation.y + distance*math.sin(angle)])
+        return self.track.observe(t, point, robot, velocity)
+
+    def publish_limit(self, speed):
         self.limit.publish(SpeedLimit(header=self.image.header, percentage=False, speed_limit=speed))
 
     def infer(self):
@@ -255,12 +299,14 @@ class Vision(Node):
                 self.guard.publish(String(data='HOLD'))
                 self.get_logger().warn('TRAFFIC HOLD: camera or scan stale')
             return
-        if msg is None or stamp(msg.header) == self.last_frame:
+        if msg is None or stamp(msg.header) == self.last_frame or msg.encoding not in ('rgb8', 'bgr8'):
+            if self.capped_at is not None and current-self.capped_at > self.scan_age:
+                self.publish_limit(0. if self.traffic == 'CLEAR' else .09)
+                self.capped_at = None
+            if msg is not None and msg.encoding not in ('rgb8', 'bgr8'):
+                self.get_logger().error(f'Unsupported camera encoding {msg.encoding}', throttle_duration_sec=5.)
             return
         self.last_frame = stamp(msg.header)
-        if msg.encoding not in ('rgb8', 'bgr8'):
-            self.get_logger().error(f'Unsupported camera encoding {msg.encoding}', throttle_duration_sec=5.)
-            return
         frame = np.frombuffer(msg.data, np.uint8).reshape(msg.height, msg.step)
         frame = frame[:, :msg.width*3].reshape(msg.height, msg.width, 3)
         frame = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR) if msg.encoding == 'rgb8' else frame.copy()
@@ -283,8 +329,24 @@ class Vision(Node):
             point.point.y = tracked * math.sin(bearing)
             self.person_point.publish(point)
         self.update_traffic(tracked, any(item['class'] == 'person' for item in detections))
+        base = 0. if self.traffic == 'CLEAR' else .09
+        speed = base
+        decision = {}
+        if self.dynamic:
+            info = self.predict(distance, self.get_clock().now().nanoseconds / 1e9)
+            extra = self.predictive and not base and info['risk']
+            self.capped_at = stamp(self.scan.header) if extra else None
+            if extra:
+                speed = .09
+            action = ('traffic' if base else 'predict' if extra else
+                      'shadow' if info['risk'] else 'clear')
+            decision['yield_info'] = dict(**info, scan=stamp(self.scan.header),
+                                          enabled=self.predictive, tracked=tracked,
+                                          base=base, limit=speed, action=action,
+                                          published=self.get_clock().now().nanoseconds / 1e9)
+        self.publish_limit(speed)
         region = self.region()
-        data = {'stamp': self.last_frame, 'frame_id': msg.header.frame_id,
+        data = {**decision, 'stamp': self.last_frame, 'frame_id': msg.header.frame_id,
                 'region': region, 'task_area': self.task_area, 'detections': detections,
                 'front_scan_m': distance, 'traffic': self.traffic,
                 'inference_ms': round((time.monotonic() - started) * 1000, 2)}

@@ -8,6 +8,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 import rclpy
+from geometry_msgs.msg import Twist
+from nav2_msgs.msg import SpeedLimit
 from gazebo_msgs.msg import ModelStates
 from nav_msgs.msg import OccupancyGrid, Odometry, Path as NavPath
 from rclpy.node import Node
@@ -51,6 +53,14 @@ class Observer(Node):
                             ('/patrol/anomaly','anomaly'),('/facility/door/status','door'),
                             ('/facility/cargo/status','cargo')):
             self.create_subscription(String, topic, lambda msg, k=kind: self.write(k, status=msg.data), sticky)
+        self.record_speed = (output / 'yield.env').exists()
+        if self.record_speed:
+            for name in ('cmd_vel_nav', 'cmd_vel'):
+                self.create_subscription(Twist, '/' + name, lambda m, k=name:
+                                         self.write(k, v=m.linear.x, w=m.angular.z), qos_profile_sensor_data)
+            self.create_subscription(SpeedLimit, '/speed_limit', lambda m:
+                                     self.write('limit', value=m.speed_limit,
+                                                image=m.header.stamp.sec+m.header.stamp.nanosec/1e9), 10)
         self.create_timer(.2, self.sample)
 
     def write(self, kind, **data):
@@ -62,6 +72,9 @@ class Observer(Node):
 
     def odom_cb(self, msg):
         self.odom = msg.twist.twist
+        if self.record_speed:
+            self.write('odom', stamp=msg.header.stamp.sec+msg.header.stamp.nanosec/1e9,
+                       v=self.odom.linear.x, w=self.odom.angular.z)
 
     def scan_cb(self, msg):
         self.scan = msg
@@ -93,7 +106,8 @@ class Observer(Node):
         if not self.metrics_only and self.traffic != data['traffic']:
             self.image_events['TRAFFIC_' + data['traffic']] = 'TRAFFIC ' + data['traffic']
         self.traffic = data['traffic']
-        self.write('vision', detections=data['detections'], distance=data['front_scan_m'], traffic=self.traffic)
+        self.write('vision', **(dict(image=data['stamp'], **data.get('yield_info', {}))
+                               if self.record_speed else {}), detections=data['detections'], distance=data['front_scan_m'], traffic=self.traffic)
 
     def vision_cb(self, msg):
         self.camera_at = msg.header.stamp.sec + msg.header.stamp.nanosec / 1e9
